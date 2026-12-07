@@ -140,14 +140,22 @@
     object-fit: contain;
 }
 
+.dual-word-card .card-word-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px auto;
+    max-width: 100%;
+}
+
 .dual-word-card .word-en {
     font-size: 1.8em;
-    margin: 10px 0 5px;
+    margin: 0;
 }
 
 .dual-word-card .word-ta {
     font-size: 1.6em;
-    margin: 5px 0;
+    margin: 0;
     opacity: 0;
     filter: blur(5px);
     /* Transition removed from here to allow instant hiding */
@@ -303,19 +311,28 @@
     display: flex;
 }
 
+.ai-text-ta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
 .ai-text-ta {
     font-size: 1.1em;
     color: #333;
     font-weight: 600;
     line-height: 1.4;
-    margin-bottom: 4px;
+    margin-bottom: 0;
     text-align: left;
     white-space: normal !important;
     word-wrap: break-word !important;
     overflow-wrap: break-word !important;
     overflow: visible !important;
     max-width: 100%;
-    flex-shrink: 0;
+    flex: 1;
     display: block !important;
 }
 

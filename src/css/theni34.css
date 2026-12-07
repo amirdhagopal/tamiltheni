@@ -32,11 +32,22 @@
     transition: var(--transition);
 }
 
+.sentence-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+}
+
+.sentence-row--en {
+    margin-bottom: 28px;
+}
+
 .word-en {
     font-size: 2.2rem;
     color: #2c3e50;
     line-height: 1.5;
-    margin-bottom: 30px;
+    margin-bottom: 0;
     font-weight: 500;
 }
 

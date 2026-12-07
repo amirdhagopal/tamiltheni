@@ -105,6 +105,22 @@
     line-height: 1.2;
 }
 
+.word-en-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+}
+
+/* Tamil Word Row */
+.word-ta-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    max-width: 100%;
+}
+
 /* Tamil Word */
 .word-ta {
     font-size: 2.5em;
@@ -115,8 +131,8 @@
     transform: translateY(10px);
     filter: blur(5px);
     cursor: pointer;
-    margin-top: 5px;
-    margin-bottom: 0px;
+    margin-top: 0;
+    margin-bottom: 0;
     /* Base state is hidden to prevent flash on load */
     transition:
         opacity 0s,

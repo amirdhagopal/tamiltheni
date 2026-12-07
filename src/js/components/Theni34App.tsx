@@ -1,6 +1,8 @@
 import { Fragment } from 'preact';
 import { useState, useCallback, useEffect } from 'preact/hooks';
 import { Controls } from './Controls';
+import { SpeakButton } from './SpeakButton';
+import { AudioManager } from '../audio_manager';
 import { useTheniModule } from '../hooks/useTheniModule';
 import { config } from '../config';
 import { loadTheniWords } from '../data_loader';
@@ -48,6 +50,8 @@ export default function Theni34App() {
         currentIndex,
         revealed,
         setRevealed,
+        audioEnabled,
+        setAudioEnabled,
         showTimer,
         setShowTimer,
         filteredWords,
@@ -109,7 +113,7 @@ export default function Theni34App() {
 
         const handleGlobalClick = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
-            if (!target.closest('.navigation, .control-panel')) {
+            if (!target.closest('.navigation, .control-panel, .speak-btn')) {
                 triggerConfetti();
             }
         };
@@ -127,6 +131,28 @@ export default function Theni34App() {
     const timerLabel = `Timer (${level === 3 ? '15s' : '40s'})`;
     const enText = currentWord ? currentWord.sentence_en || currentWord.word_en : '';
     const taText = currentWord ? currentWord.sentence_ta || currentWord.word_ta : '';
+
+    // Audio Playback: English sentence on slide display, Tamil sentence on reveal
+    useEffect(() => {
+        if (!audioEnabled || !currentWord) {
+            AudioManager.stop();
+            return;
+        }
+
+        const text = revealed ? taText : enText;
+        const lang = revealed ? 'ta-IN' : 'en-US';
+        const id = revealed ? `t34-ta-${currentWord.id}` : `t34-en-${currentWord.id}`;
+        const delayMs = revealed ? 150 : 300;
+
+        const timer = setTimeout(() => {
+            AudioManager.speak(text, lang, { id });
+        }, delayMs);
+
+        return () => {
+            clearTimeout(timer);
+            AudioManager.stop();
+        };
+    }, [currentIndex, revealed, audioEnabled, currentWord, enText, taText]);
 
     return (
         <Fragment>
@@ -154,6 +180,8 @@ export default function Theni34App() {
                 reset={resetSelection}
                 level={level}
                 setLevel={setLevel}
+                audioEnabled={audioEnabled}
+                setAudioEnabled={setAudioEnabled}
                 showTimer={showTimer}
                 setShowTimer={setShowTimer}
                 timerLabel={timerLabel}
@@ -169,7 +197,8 @@ export default function Theni34App() {
                 <div
                     className="slide-container"
                     onClick={(e) => {
-                        if (!(e.target as HTMLElement).closest('.navigation, .control-panel')) handleAction();
+                        if (!(e.target as HTMLElement).closest('.navigation, .control-panel, .speak-btn'))
+                            handleAction();
                     }}
                     style={{ cursor: 'pointer' }}
                 >
@@ -180,7 +209,7 @@ export default function Theni34App() {
                         <div
                             id={`slide-${currentIndex}`}
                             className={`slide active ${revealed ? 'revealed' : ''}`}
-                            key={currentWord.word_en}
+                            key={`${currentWord.id}-${currentIndex}`}
                             style={{ display: 'flex' }}
                         >
                             <div className="slide-header">
@@ -193,12 +222,38 @@ export default function Theni34App() {
 
                             <div className="slide-content">
                                 <div className="focus-card">
-                                    <div className="word-en" dangerouslySetInnerHTML={{ __html: enText }}></div>
-                                    <div
-                                        className={`word-ta ${revealed ? 'revealed' : ''}`}
-                                        dangerouslySetInnerHTML={{ __html: taText }}
-                                        style={{ visibility: revealed ? 'visible' : 'hidden' }}
-                                    ></div>
+                                    <div className="sentence-row sentence-row--en speak-trigger">
+                                        <div className="word-en" dangerouslySetInnerHTML={{ __html: enText }}></div>
+                                        {audioEnabled && (
+                                            <SpeakButton
+                                                id={`t34-en-${currentWord.id}`}
+                                                text={enText}
+                                                lang="en-US"
+                                                label="Listen to English sentence"
+                                                variant="english"
+                                                size="md"
+                                            />
+                                        )}
+                                    </div>
+                                    <div className="sentence-row sentence-row--ta speak-trigger">
+                                        <div
+                                            className={`word-ta ${revealed ? 'revealed' : ''}`}
+                                            lang="ta"
+                                            dangerouslySetInnerHTML={{ __html: taText }}
+                                            style={{ visibility: revealed ? 'visible' : 'hidden' }}
+                                        ></div>
+                                        {audioEnabled && (
+                                            <SpeakButton
+                                                id={`t34-ta-${currentWord.id}`}
+                                                text={taText}
+                                                lang="ta-IN"
+                                                label="Listen to Tamil sentence"
+                                                variant="tamil"
+                                                size="md"
+                                                hidden={!revealed}
+                                            />
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         </div>

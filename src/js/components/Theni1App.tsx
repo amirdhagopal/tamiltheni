@@ -1,6 +1,7 @@
 import { Fragment } from 'preact';
 import { useState, useEffect, useCallback } from 'preact/hooks';
 import { Controls } from './Controls';
+import { SpeakButton } from './SpeakButton';
 import { Utils } from '../utils';
 import { AudioManager } from '../audio_manager';
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
@@ -125,7 +126,7 @@ export default function Theni1App() {
         const handleGlobalClick = (e: MouseEvent) => {
             // Only trigger if not clicking on navigation or controls
             const target = e.target as HTMLElement;
-            if (!target.closest('.navigation, .mic-button-inline, .control-panel')) {
+            if (!target.closest('.navigation, .mic-button-inline, .control-panel, .speak-btn')) {
                 triggerConfetti();
             }
         };
@@ -165,31 +166,27 @@ export default function Theni1App() {
         }
     };
 
-    // Audio Playback
+    // Audio Playback: English on slide display, Tamil on reveal
     useEffect(() => {
-        if (audioEnabled && currentWord) {
-            const speakWord = () => {
-                if (audioEnabled && currentWord) AudioManager.speak(currentWord.word_en, 'en-US');
-            };
-
-            const t = setTimeout(speakWord, 300);
-
-            // Special handling for first slide: Ensure audio plays if allowed
-            if (currentIndex === 0) {
-                const autoSpeak = () => {
-                    speakWord();
-                    document.removeEventListener('click', autoSpeak);
-                };
-                document.addEventListener('click', autoSpeak);
-                return () => {
-                    clearTimeout(t);
-                    document.removeEventListener('click', autoSpeak);
-                };
-            }
-
-            return () => clearTimeout(t);
+        if (!audioEnabled || !currentWord) {
+            AudioManager.stop();
+            return;
         }
-    }, [currentIndex, audioEnabled, currentWord]);
+
+        const text = revealed ? currentWord.word_ta : currentWord.word_en;
+        const lang = revealed ? 'ta-IN' : 'en-US';
+        const id = revealed ? `t1-ta-${currentWord.id}` : `t1-en-${currentWord.id}`;
+        const delayMs = revealed ? 150 : 300;
+
+        const timer = setTimeout(() => {
+            AudioManager.speak(text, lang, { id });
+        }, delayMs);
+
+        return () => {
+            clearTimeout(timer);
+            AudioManager.stop();
+        };
+    }, [currentIndex, revealed, audioEnabled, currentWord]);
 
     // Progress Bar Logic
     useEffect(() => {
@@ -242,7 +239,11 @@ export default function Theni1App() {
                     className="slide-container"
                     onClick={(e) => {
                         // Only trigger if click is on the slide itself, not interactive elements
-                        if (!(e.target as HTMLElement).closest('.navigation, .mic-button-inline, .control-panel')) {
+                        if (
+                            !(e.target as HTMLElement).closest(
+                                '.navigation, .mic-button-inline, .control-panel, .speak-btn'
+                            )
+                        ) {
                             handleAction();
                         }
                     }}
@@ -275,15 +276,30 @@ export default function Theni1App() {
                                     />
                                 </div>
                                 <div className="word-row">
-                                    <div
-                                        className="word-en"
-                                        dangerouslySetInnerHTML={{ __html: currentWord.word_en }}
-                                    ></div>
+                                    <div className="word-en-group speak-trigger">
+                                        <div
+                                            className="word-en"
+                                            dangerouslySetInnerHTML={{ __html: currentWord.word_en }}
+                                        ></div>
+                                        {audioEnabled && (
+                                            <SpeakButton
+                                                id={`t1-en-${currentWord.id}`}
+                                                text={currentWord.word_en}
+                                                lang="en-US"
+                                                label={`Listen to English word ${AudioManager.cleanTextForSpeech(currentWord.word_en)}`}
+                                                variant="english"
+                                                size="sm"
+                                            />
+                                        )}
+                                    </div>
                                     {voiceEnabled && (
                                         <Fragment>
                                             <button
                                                 className={`mic-button-inline ${isRecording ? 'recording' : ''}`}
-                                                onClick={() => toggleRecording(handleVoiceResult)}
+                                                onClick={() => {
+                                                    AudioManager.stop();
+                                                    toggleRecording(handleVoiceResult);
+                                                }}
                                                 title={isRecording ? 'Stop Listening' : 'Start Voice Validation'}
                                                 style={{ display: 'inline-flex', marginLeft: '10px' }}
                                             >
@@ -296,8 +312,25 @@ export default function Theni1App() {
                                     )}
                                 </div>
 
-                                <div id="wordTa" className={`word-ta ${revealed ? 'revealed' : ''}`.trim()}>
-                                    {currentWord.word_ta}
+                                <div className="word-ta-row speak-trigger">
+                                    <div
+                                        id="wordTa"
+                                        lang="ta"
+                                        className={`word-ta ${revealed ? 'revealed' : ''}`.trim()}
+                                    >
+                                        {currentWord.word_ta}
+                                    </div>
+                                    {audioEnabled && (
+                                        <SpeakButton
+                                            id={`t1-ta-${currentWord.id}`}
+                                            text={currentWord.word_ta}
+                                            lang="ta-IN"
+                                            label={`Listen to Tamil pronunciation of ${AudioManager.cleanTextForSpeech(currentWord.word_ta)}`}
+                                            variant="tamil"
+                                            size="sm"
+                                            hidden={!revealed}
+                                        />
+                                    )}
                                 </div>
                             </div>
                         </div>

@@ -348,6 +348,7 @@ export function useTheniModule<T extends FilterableWord>({
         const handleKey = (e: KeyboardEvent) => {
             const target = e.target as HTMLElement;
             if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
+            if ((e.key === ' ' || e.key === 'Enter') && target.closest('.speak-btn')) return;
             switch (e.key) {
                 case 'ArrowLeft':
                     handlePrev();

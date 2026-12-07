@@ -16,7 +16,7 @@
 .words-list-centered {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 24px 35px; /* Increased horizontal gap for better breathability */
+    gap: 24px 20px;
     width: 100%;
     align-content: center;
     padding-bottom: 50px;
@@ -28,7 +28,8 @@
     aspect-ratio: 1.8 / 1;
     background: #ffffff;
     border-radius: 16px;
-    padding: 15px;
+    padding: 34px 14px 16px;
+    box-sizing: border-box;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     display: flex;
     align-items: center;
@@ -36,8 +37,16 @@
     transition: var(--transition);
     border: 1px solid #f0f0f0;
     width: 100%;
-    max-width: 250px; /* Optimized width to maintain gaps in 900px container */
+    max-width: 264px;
     justify-self: center;
+    cursor: pointer;
+}
+
+.card-speak-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
 }
 
 .word-row-card:nth-child(4) {
@@ -65,7 +74,7 @@
 
 .word-text-ta {
     font-family: 'Hind Madurai', sans-serif;
-    font-size: 2rem; /* Slightly reduced from 2.2rem for better fit */
+    font-size: 1.85rem;
     color: #5d4037;
     /* Dark brownish purple often used in Tamil UI */
     font-weight: 700;
@@ -154,7 +163,21 @@ body.panel-expanded .slide-container {
         max-width: 100%;
         aspect-ratio: auto;
         min-height: 70px;
-        padding: 12px 20px;
+        padding: 12px 52px 12px 36px;
+    }
+
+    .card-speak-btn {
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+    }
+
+    .card-speak-btn:hover:not(.is-hidden) {
+        transform: translateY(-50%) scale(1.05);
+    }
+
+    .card-speak-btn:active:not(.is-hidden) {
+        transform: translateY(-50%) scale(0.95);
     }
 
     .word-text-ta {

@@ -2,6 +2,8 @@ import { Fragment } from 'preact';
 import { useState, useEffect, useMemo, useCallback } from 'preact/hooks';
 import confetti from 'canvas-confetti';
 import { Controls } from './Controls';
+import { SpeakButton } from './SpeakButton';
+import { AudioManager } from '../audio_manager';
 import { useTheniModule } from '../hooks/useTheniModule';
 import { Timer } from '../timer';
 import { loadTheni5Words } from '../data_loader';
@@ -116,6 +118,8 @@ export default function Theni5App() {
         setShuffle,
         currentIndex: currentPage,
         setCurrentIndex: setCurrentPage,
+        audioEnabled,
+        setAudioEnabled,
         showTimer,
         setShowTimer,
         resetSelection,
@@ -233,6 +237,15 @@ export default function Theni5App() {
         }
     }, [currentPage, setCurrentPage]);
 
+    // Stop any playing Tamil pronunciation on page change or unmount
+    useEffect(() => {
+        return () => AudioManager.stop();
+    }, [currentPage]);
+
+    useEffect(() => {
+        if (!audioEnabled) AudioManager.stop();
+    }, [audioEnabled]);
+
     // Global Click Trigger for Final Page
     useEffect(() => {
         const isLastPage = totalPages > 0 && currentPage === totalPages - 1;
@@ -240,7 +253,7 @@ export default function Theni5App() {
 
         const handleGlobalClick = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
-            if (!target.closest('.navigation, .control-panel')) {
+            if (!target.closest('.navigation, .control-panel, .speak-btn, .word-row-card')) {
                 triggerConfetti();
             }
         };
@@ -259,6 +272,7 @@ export default function Theni5App() {
         const handleKey = (e: KeyboardEvent) => {
             const target = e.target as HTMLElement;
             if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
+            if ((e.key === ' ' || e.key === 'Enter') && target.closest('.speak-btn')) return;
 
             switch (e.key) {
                 case 'ArrowLeft':
@@ -317,6 +331,8 @@ export default function Theni5App() {
                 selectedYearRounds={selectedYearRounds}
                 onToggleYearRound={handleToggleYearRound}
                 onToggleAllYearRounds={handleToggleAllYearRounds}
+                audioEnabled={audioEnabled}
+                setAudioEnabled={setAudioEnabled}
                 showTimer={showTimer}
                 setShowTimer={setShowTimer}
                 showColor={showColor}
@@ -335,13 +351,19 @@ export default function Theni5App() {
                 className="slide-container"
                 onClick={(e) => {
                     const target = e.target as HTMLElement;
-                    if (!target.closest('.navigation, .control-panel')) {
+                    if (!target.closest('.navigation, .control-panel, .speak-btn')) {
+                        const panel = document.getElementById('controlPanel');
+                        const wasPanelOpen = panel?.classList.contains('open');
                         document.dispatchEvent(new CustomEvent('requestPanelCollapse'));
 
-                        if (currentPage === totalPages - 1 && totalPages > 0) {
-                            triggerConfetti();
-                        } else if (!target.closest('.word-row-card')) {
-                            handleNext();
+                        if (wasPanelOpen) return;
+
+                        if (!target.closest('.word-row-card')) {
+                            if (currentPage === totalPages - 1 && totalPages > 0) {
+                                triggerConfetti();
+                            } else {
+                                handleNext();
+                            }
                         }
                     }
                 }}
@@ -351,8 +373,18 @@ export default function Theni5App() {
                     {currentWords.length > 0 ? (
                         currentWords.map((wordItem, index) => (
                             <div
-                                className="word-row-card word-item"
+                                className="word-row-card word-item speak-trigger"
                                 key={`${wordItem.year}-${wordItem.id}`}
+                                onClick={(e) => {
+                                    const panel = document.getElementById('controlPanel');
+                                    if (panel && panel.classList.contains('open')) return;
+                                    if ((e.target as HTMLElement).closest('.speak-btn')) return;
+                                    if (audioEnabled) {
+                                        AudioManager.speak(wordItem.word, 'ta-IN', {
+                                            id: `t5-${wordItem.year}-${wordItem.id}`,
+                                        });
+                                    }
+                                }}
                                 style={
                                     showColor && YEAR_COLORS[String(wordItem.year)]
                                         ? { backgroundColor: YEAR_COLORS[String(wordItem.year)] }
@@ -360,7 +392,20 @@ export default function Theni5App() {
                                 }
                             >
                                 <div className="card-index">{index + 1}</div>
-                                <div className="word-text-ta">{wordItem.word}</div>
+                                {audioEnabled && (
+                                    <SpeakButton
+                                        id={`t5-${wordItem.year}-${wordItem.id}`}
+                                        text={wordItem.word}
+                                        lang="ta-IN"
+                                        label={`Listen to Tamil pronunciation of ${wordItem.word}`}
+                                        variant="compact"
+                                        size="sm"
+                                        className="card-speak-btn"
+                                    />
+                                )}
+                                <div className="word-text-ta" lang="ta">
+                                    {wordItem.word}
+                                </div>
                             </div>
                         ))
                     ) : (

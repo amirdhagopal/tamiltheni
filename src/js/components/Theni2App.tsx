@@ -4,14 +4,26 @@ import { Word } from '../../types/index';
 import { loadTheniWords } from '../data_loader';
 import { Utils } from '../utils';
 import { AudioManager } from '../audio_manager';
+import { buildPartnerMap } from '../pairing';
 import { SentenceConstructorAgent } from '../agents/sentence_agent';
 import { useTheniModule } from '../hooks/useTheniModule';
 import { Controls } from './Controls';
+import { SpeakButton } from './SpeakButton';
 import confetti from 'canvas-confetti';
 
 const sentenceAgent = new SentenceConstructorAgent();
 
-const Card = ({ word, side, show }: { word: Word | null; side: 1 | 2; show: boolean }) => {
+const Card = ({
+    word,
+    side,
+    show,
+    audioEnabled,
+}: {
+    word: Word | null;
+    side: 1 | 2;
+    show: boolean;
+    audioEnabled: boolean;
+}) => {
     const [imgSrc, setImgSrc] = useState<string>('https://placehold.co/300x180?text=Loading...');
 
     useEffect(() => {
@@ -31,6 +43,9 @@ const Card = ({ word, side, show }: { word: Word | null; side: 1 | 2; show: bool
 
     if (!word) return <div class="dual-word-card" />;
 
+    const cleanEn = AudioManager.cleanTextForSpeech(word.word_en);
+    const cleanTa = AudioManager.cleanTextForSpeech(word.word_ta);
+
     return (
         <div className={`dual-word-card ${show ? 'revealed' : ''}`} id={`card${side}`}>
             <div className="card-header-badges">
@@ -41,11 +56,36 @@ const Card = ({ word, side, show }: { word: Word | null; side: 1 | 2; show: bool
             <div className="card-image">
                 <img id={`card${side}Img`} src={imgSrc} alt={word.word_en} />
             </div>
-            <div className="word-en" id={`card${side}En`}>
-                {word.word_en}
+            <div className="card-word-row speak-trigger">
+                <div className="word-en" id={`card${side}En`}>
+                    {word.word_en}
+                </div>
+                {audioEnabled && (
+                    <SpeakButton
+                        id={`t2-card${side}-en-${word.id}`}
+                        text={word.word_en}
+                        lang="en-US"
+                        label={`Listen to English word ${cleanEn} on card ${side}`}
+                        variant="english"
+                        size="sm"
+                    />
+                )}
             </div>
-            <div className="word-ta" id={`card${side}Ta`}>
-                {word.word_ta}
+            <div className="card-word-row speak-trigger">
+                <div className="word-ta" id={`card${side}Ta`} lang="ta">
+                    {word.word_ta}
+                </div>
+                {audioEnabled && (
+                    <SpeakButton
+                        id={`t2-card${side}-ta-${word.id}`}
+                        text={word.word_ta}
+                        lang="ta-IN"
+                        label={`Listen to Tamil pronunciation of ${cleanTa} on card ${side}`}
+                        variant="tamil"
+                        size="sm"
+                        hidden={!show}
+                    />
+                )}
             </div>
         </div>
     );
@@ -142,21 +182,7 @@ export default function Theni2App() {
         onLastSlideAction: triggerConfetti,
     });
 
-    const partnerMap = useMemo(() => {
-        const map = new Map<number, number>();
-        const len = filteredWords.length;
-        const allIndices = Array.from({ length: len }, (_, i) => i);
-        for (let i = 0; i < len; i++) {
-            if (len <= 1) {
-                map.set(i, i);
-                continue;
-            }
-            const possiblePartners = allIndices.filter((idx) => idx !== i);
-            const randomPartner = possiblePartners[Math.floor(Math.random() * possiblePartners.length)];
-            map.set(i, randomPartner);
-        }
-        return map;
-    }, [filteredWords]);
+    const partnerMap = useMemo(() => buildPartnerMap(filteredWords), [filteredWords]);
 
     const partnerIndex = currentWord ? (partnerMap.get(currentIndex) ?? 0) : 0;
     const partnerWord = filteredWords[partnerIndex];
@@ -205,7 +231,7 @@ export default function Theni2App() {
 
         const handleGlobalClick = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
-            if (!target.closest('.navigation, .mic-button-inline, .control-panel, .ai-section')) {
+            if (!target.closest('.navigation, .mic-button-inline, .control-panel, .ai-section, .speak-btn')) {
                 triggerConfetti();
             }
         };
@@ -221,26 +247,51 @@ export default function Theni2App() {
         if (bar) bar.style.width = `${progress}%`;
     }, [currentIndex, filteredWords.length]);
 
-    // Dual-word Audio Playback
+    // Dual-word Audio Playback: English pair on slide display, Tamil pair on reveal
     useEffect(() => {
-        if (audioEnabled && currentWord && partnerWord) {
-            let t2: ReturnType<typeof setTimeout>;
-            const t1 = setTimeout(() => {
-                if (audioEnabled) {
-                    AudioManager.speak(currentWord.word_en, 'en-US');
-                    t2 = setTimeout(() => {
-                        if (audioEnabled) {
-                            AudioManager.speak(partnerWord.word_en, 'en-US');
-                        }
-                    }, 1200);
-                }
-            }, 500);
-            return () => {
-                clearTimeout(t1);
-                if (t2) clearTimeout(t2);
-            };
+        if (!audioEnabled || !currentWord || !partnerWord) {
+            AudioManager.stop();
+            return;
         }
-    }, [currentIndex, partnerIndex, audioEnabled]);
+
+        const delayMs = revealed ? 150 : 500;
+        const timer = setTimeout(() => {
+            if (revealed) {
+                AudioManager.speakSequence([
+                    {
+                        text: currentWord.word_ta,
+                        lang: 'ta-IN',
+                        id: `t2-card1-ta-${currentWord.id}`,
+                        delayAfterMs: 350,
+                    },
+                    {
+                        text: partnerWord.word_ta,
+                        lang: 'ta-IN',
+                        id: `t2-card2-ta-${partnerWord.id}`,
+                    },
+                ]);
+            } else {
+                AudioManager.speakSequence([
+                    {
+                        text: currentWord.word_en,
+                        lang: 'en-US',
+                        id: `t2-card1-en-${currentWord.id}`,
+                        delayAfterMs: 350,
+                    },
+                    {
+                        text: partnerWord.word_en,
+                        lang: 'en-US',
+                        id: `t2-card2-en-${partnerWord.id}`,
+                    },
+                ]);
+            }
+        }, delayMs);
+
+        return () => {
+            clearTimeout(timer);
+            AudioManager.stop();
+        };
+    }, [currentIndex, partnerIndex, revealed, audioEnabled, currentWord, partnerWord]);
 
     return (
         <Fragment>
@@ -299,7 +350,21 @@ export default function Theni2App() {
                             <div style={{ color: 'red' }}>{lastAiError}</div>
                         ) : (
                             <Fragment>
-                                <div className="ai-text-ta">{aiResult?.tamil}</div>
+                                <div className="ai-text-ta-row speak-trigger">
+                                    <div className="ai-text-ta" lang="ta">
+                                        {aiResult?.tamil}
+                                    </div>
+                                    {audioEnabled && aiResult?.tamil && (
+                                        <SpeakButton
+                                            id="t2-ai-ta"
+                                            text={aiResult.tamil}
+                                            lang="ta-IN"
+                                            label="Listen to AI generated Tamil sentence"
+                                            variant="tamil"
+                                            size="sm"
+                                        />
+                                    )}
+                                </div>
                                 <div className="ai-text-en">{aiResult?.en}</div>
                             </Fragment>
                         )}
@@ -310,14 +375,14 @@ export default function Theni2App() {
                     className="dual-view-container"
                     id="slides-wrapper"
                     onClick={(e) => {
-                        if (!(e.target as HTMLElement).closest('.navigation, .control-panel')) {
+                        if (!(e.target as HTMLElement).closest('.navigation, .control-panel, .speak-btn')) {
                             handleAction();
                         }
                     }}
                     style={{ cursor: 'pointer' }}
                 >
-                    <Card word={currentWord} side={1} show={revealed} />
-                    <Card word={partnerWord} side={2} show={revealed} />
+                    <Card word={currentWord} side={1} show={revealed} audioEnabled={audioEnabled} />
+                    <Card word={partnerWord} side={2} show={revealed} audioEnabled={audioEnabled} />
                 </div>
 
                 <div className="navigation">
