@@ -1,7 +1,7 @@
 # TamilTheni Product Requirements Document
 
-**Version:** 1.0  
-**Last Updated:** January 2026  
+**Version:** 2.0  
+**Last Updated:** December 2026  
 **Status:** Active Development
 
 ---
@@ -25,19 +25,19 @@
 
 ### Purpose
 
-TamilTheni is a Tamil language learning web application designed to help students prepare for the **FETNA Tamil Theni Competition** (https://tamiltheni.org/). The application provides interactive study modules covering vocabulary, sentence construction, translation, and word discovery skills.
+TamilTheni is a Tamil language learning web application designed to help students prepare for the **FETNA Tamil Theni Competition** (https://tamiltheni.org/). The application provides interactive study modules covering vocabulary, sentence construction, translation, and word discovery skills—complete with studio-quality Tamil pronunciation so students can practice independently.
 
 ### Target Audience
 
 - Tamil school students (primarily in the USA)
 - Competition participants for FETNA Tamil Theni 2026
-- Tamil language learners
+- Tamil language learners and teachers
 
 ### Stakeholders
 
 - Peoria Tamil School (Development Team)
-- FETNA (Competition organizer)
-- Students and Parents
+- FETNA / Tamil Theni Team (Competition organizer)
+- Students, Parents, and Tamil Schools
 
 ---
 
@@ -54,7 +54,7 @@ The application must align with the official FETNA Tamil Theni competition forma
 
 ### BR-002: Free and Accessible
 
-The application must be freely accessible to all Tamil school students without requiring registration or payment.
+The application must be freely accessible to all Tamil school students without requiring registration, login, or payment.
 
 | Attribute      | Value                |
 | -------------- | -------------------- |
@@ -66,12 +66,12 @@ The application must be freely accessible to all Tamil school students without r
 
 The application must support all five categories of the Tamil Theni competition.
 
-| Module      | Competition Format          | Description                                        |
-| ----------- | --------------------------- | -------------------------------------------------- |
-| Theni 1     | Picture → Tamil Word        | Identify the Tamil word for a displayed picture    |
-| Theni 2     | Picture Pair → Sentence     | Form a Tamil sentence using two displayed pictures |
-| Theni 3 & 4 | English → Tamil Translation | Translate English sentences to Tamil               |
-| Theni 5     | Clue Words → Target Word    | Find the target word using clue words              |
+| Module      | Competition Format          | Description                                             |
+| ----------- | --------------------------- | ------------------------------------------------------- |
+| Theni 1     | Picture → Tamil Word        | Identify the Tamil word for a displayed picture         |
+| Theni 2     | Picture Pair → Sentence     | Form a Tamil sentence using two displayed pictures      |
+| Theni 3 & 4 | English → Tamil Translation | Translate English sentences to Tamil                    |
+| Theni 5     | 5-Word Rapid Grid           | Read/discover Tamil words across 5-card paginated grids |
 
 | Attribute | Value           |
 | --------- | --------------- |
@@ -92,9 +92,9 @@ The application must support two difficulty levels matching the competition stru
 | Priority  | High            |
 | Status    | [x] Implemented |
 
-### BR-005: Category Filtering
+### BR-005: Category & Year-Round Filtering
 
-Users must be able to filter content by word categories (Body Parts, Food, Animals, etc.).
+Users must be able to filter content by word categories (Body Parts, Food, Animals, etc.) as well as Year-Round combinations.
 
 | Attribute | Value           |
 | --------- | --------------- |
@@ -103,12 +103,22 @@ Users must be able to filter content by word categories (Body Parts, Food, Anima
 
 ### BR-006: Progressive Web App (PWA)
 
-The application should be installable on mobile devices and work offline.
+The application should be installable on mobile/tablet devices and work offline with lightweight initial downloads and lazy audio/data caching.
 
 | Attribute | Value           |
 | --------- | --------------- |
 | Priority  | Medium          |
 | Status    | [x] Implemented |
+
+### BR-007: Public vs. School Word-List Segregation
+
+The public default view must show **only officially published Tamil Theni words** with neutral branding, while schools (such as Peoria Tamil School) and future communities can activate customized word lists (including tie-breakers or school-specific rounds) via configuration without maintaining separate app builds.
+
+| Attribute      | Value                                                                      |
+| -------------- | -------------------------------------------------------------------------- |
+| Priority       | High                                                                       |
+| Status         | [x] Implemented                                                            |
+| Implementation | `?list=<id>` URL parameter backed by `public/assets/data/manifests/*.json` |
 
 ---
 
@@ -116,55 +126,69 @@ The application should be installable on mobile devices and work offline.
 
 ### FR-001: Navigation System
 
-- [x] First/Previous/Next/Last navigation buttons (Standardized SVG icons)
-- [x] Keyboard navigation (Arrow keys, Home, End)
-- [x] Progress counter showing current position (Standardized .slide-counter)
-- [x] Universal Slide Interaction: Clicking anywhere on the slide triggers the "Next" action (Reveal first, then Advance)
+- [x] First/Previous/Next/Last navigation buttons (standardized SVG icons)
+- [x] Keyboard navigation (Arrow keys, Space/Enter, Home/`[`, End/`]`, `H`, `Ctrl+1..5`)
+- [x] Progress counter showing current position (`.slide-counter`)
+- [x] Universal Slide Interaction: Clicking anywhere on the slide triggers the "Next" action (Reveal first, then Advance), excluding interactive controls (`.speak-btn`, `.navigation`, `.control-panel`, `.mic-button-inline`)
 - [x] Progress bar visualization
-- [x] Differentiable "Reveal" state for action buttons (Blue background + icon)
+- [x] Differentiable "Reveal" state for action buttons (gradient accent + icon)
 
 ### FR-002: Timer Functionality
 
 - [x] Configurable countdown timer per module
 - [x] Visual timer display (circular pie-chart style)
-- [x] Timer toggle checkbox in settings
-- [x] Auto-advance option when timer expires
+- [x] Timer toggle checkbox in settings (`#showTimer`)
+- [x] Automatic restart on slide/page change
 - [x] Alarm sound on timer completion
 
-| Module      | Default Timer Duration |
-| ----------- | ---------------------- |
-| Theni 1     | 10 seconds             |
-| Theni 2     | 20 seconds             |
-| Theni 3 & 4 | 15 seconds             |
-| Theni 5     | 60 seconds             |
+| Module  | Default Timer Duration |
+| ------- | ---------------------- |
+| Theni 1 | 8 seconds              |
+| Theni 2 | 20 seconds             |
+| Theni 3 | 15 seconds             |
+| Theni 4 | 40 seconds             |
+| Theni 5 | 60 seconds             |
 
-### FR-003: Audio/Text-to-Speech
+### FR-003: Tamil & English Audio Playback
 
-- [x] Text-to-Speech for English words (Theni 1)
-- [x] Audio toggle checkbox to enable/disable
-- [x] Consecutive audio playback on slide changes
-- [x] Browser autoplay policy compliance (require user gesture)
-- [x] Speech recognition for voice validation (Theni 1)
-- [x] Robust mic-initialization (Mic "warm-up" using getUserMedia)
+- [x] Pre-generated studio-quality Tamil pronunciation across **all four modules** (`ta-IN-Chirp3-HD-Aoede`, `0.9x` speaking rate) requiring zero API keys in the browser
+- [x] Auto-pronounce English on display and Tamil on reveal (Theni 1, 2, 3 & 4); sequential dual-word playback in Theni 2; tap-to-pronounce on Theni 5 cards
+- [x] Clean, accessible `<SpeakButton />` controls:
+    - [x] Completely removed from the DOM when `🔊 Audio` is disabled
+    - [x] Hover-to-reveal on desktop (visible only on hover, keyboard `:focus-visible`, or active `.is-playing` playback) with symmetrical optical centering
+    - [x] Subtle low-opacity cue and `44px` touch targets on touchscreens
+    - [x] Respects `prefers-reduced-motion`
+- [x] Audio toggle checkbox (`#audioToggle`) in Settings across all modules (Theni 1, 2, 3 & 4, and 5)
+- [x] Browser autoplay policy compliance (`setupAudioUnlock` + silent handling of `not-allowed`)
+- [x] Optional live Google Cloud TTS fallback (for dynamic AI-generated sentences) and prioritized Web Speech API fallback
+- [x] Speech recognition for Tamil voice validation (Theni 1)
 
 ### FR-004: Shuffle and Reset
 
 - [x] Shuffle button to randomize slide order
-- [x] Reset button to restore original sequence
+- [x] Reset button to restore original filters and sequence
 
 ### FR-005: Control Panel
 
 - [x] Collapsible settings panel
 - [x] Settings Auto-Collapse: Clicking anywhere outside the panel (including slide area or navigation) collapses the panel if open
-- [x] Category Dropdown Auto-Close: Clicking anywhere within the panel (outside the dropdown itself) closes the category dropdown if open
-- [x] Category selection dropdown
-- [x] Difficulty filter buttons (All/D1/D2)
-- [x] Timer and audio toggles
+- [x] Dropdown Auto-Close: Clicking anywhere within the panel outside an open dropdown closes it
+- [x] Year-Round combined filter dropdown and Category selection dropdown
+- [x] Difficulty filter buttons (All / D1 Only / D2 Only)
+- [x] Timer, Color (Theni 5), Audio, and Voice (Theni 1) toggles
+- [x] Active Word List banner and **Switch to Official** link shown only when a non-master list (`?list=<id>`) is active
 
-### FR-006: Reveal Mechanism (Theni 3 & 4)
+### FR-006: Reveal Mechanism
 
-- [x] Hidden answer that reveals on click/tap
-- [x] Click-to-flip card interaction
+- [x] Hidden Tamil answer revealed on click/tap/Space/Enter (Theni 1, 2, 3 & 4)
+- [x] Synchronized Tamil audio playback on reveal when Audio is enabled
+
+### FR-007: Word-List Manifest Selection (`?list=`)
+
+- [x] Default visit (`/`) loads `master.json` (officially published lists only, neutral branding)
+- [x] Custom list visit (`/?list=peoria`) loads `peoria.json`, inherits `master` via `extends`, displays school branding, and includes configured tie-breaker/custom lists
+- [x] Automatic `?list=` propagation across Home ↔ Module links and keyboard shortcuts
+- [x] Strict ID validation and safe fallback to `master` when an unknown or malformed list ID is supplied
 
 ---
 
@@ -172,56 +196,52 @@ The application should be installable on mobile devices and work offline.
 
 ### TR-001: Build System
 
-- [x] Vite as the build tool
-- [x] TypeScript for all application logic
+- [x] Vite as the build tool (`config/vite.config.ts`)
+- [x] TypeScript + Preact for all application logic and UI components
 - [x] Hot Module Replacement (HMR) in development
-- [x] Minified production builds
+- [x] Minified production builds outputting to `docs/` with cross-platform Node `postbuild`
 
-### TR-002: TypeScript Architecture
+### TR-002: Modular TypeScript Architecture
 
-- [x] Strong typing for all data interfaces
-- [x] Shared utility modules (`utils.ts`, `timer.ts`, `audio_manager.ts`)
-- [x] Layout module for consistent UI injection (`layout.ts`)
-- [x] Centralized configuration (`config.ts`)
+- [x] Strong typing for all data interfaces (`src/types/index.ts`)
+- [x] Shared modules (`manifest.ts`, `data_loader.ts`, `audio_manager.ts`, `pairing.ts`, `timer.ts`, `utils.ts`, `layout.ts`, `config.ts`)
+- [x] Declarative Preact shell and components (`AppShell.tsx`, `Controls.tsx`, `SpeakButton.tsx`, `Theni1/2/34/5App.tsx`)
 
 ### TR-003: CSS Architecture
 
-- [x] Design tokens in `tokens.css`
-- [x] Shared styles in `style.css`
-- [x] Module-specific CSS files
-- [x] Responsive design for mobile/tablet
+- [x] Design tokens in `src/css/tokens.css`
+- [x] Shared styles and speaker control variants in `src/css/style.css`
+- [x] Module-specific CSS files (`theni1.css`, `theni2.css`, `theni34.css`, `theni5.css`)
+- [x] Responsive design for desktop, tablet, and mobile
 
-### TR-004: Data Format
+### TR-004: Data & Manifest Format
 
-- [x] JSON data files in `src/data/`
-- [x] Single source of truth for word lists
-- [x] Merged data for Theni 1 & 2 (`theni_words.json`)
-- [x] Separate data for Theni 5 (`theni5_words.json`)
+- [x] Master source JSON files in `src/data/` (`theni_words.json`, `theni5_words.json`)
+- [x] Per-`(Year, Round)` dataset files and `registry.json` in `public/assets/data/datasets/`
+- [x] Per-use-case manifests in `public/assets/data/manifests/` (`master.json`, `peoria.json`)
 
-### TR-005: Image Handling
+### TR-005: Image & Audio Asset Handling
 
-- [x] Local images in `public/assets/images/theni12/`
-- [x] Filename convention: `{word_en}.jpg`
-- [x] Fallback to placeholder on image load failure
-- [x] Image caching to avoid re-fetching
+- [x] Local vocabulary images in `public/assets/images/theni12/{safe_word_en}.jpg` with placeholder fallback
+- [x] Pre-generated content-hashed Tamil MP3s in `public/assets/audio/ta/{64bit-fnv1a-hash}.mp3` with `manifest.json`
+- [x] Offline runtime caching via Workbox (`CacheFirst` for audio, `StaleWhileRevalidate` for data & images)
 
 ### TR-006: Browser Compatibility
 
-- [x] Modern browsers (Chrome, Firefox, Safari, Edge)
-- [x] Mobile browsers (iOS Safari, Chrome Mobile)
-- [x] Web Speech API support for TTS
+- [x] Modern desktop browsers (Chrome, Firefox, Safari, Edge)
+- [x] Mobile & tablet browsers (iOS Safari, Chrome Mobile)
+- [x] Native HTML5 `<audio>` playback with Web Speech API fallback
 
 ### TR-007: Code Quality
 
-- [x] ESLint for linting
-- [x] Prettier for formatting
-- [x] Type checking via `tsc`
+- [x] ESLint (`npm run lint`) with zero errors and warnings
+- [x] Prettier (`npm run format:check`) across `src/`, `test/`, and `documentation/`
+- [x] TypeScript strict checking via `tsc`
 
 ### TR-008: Cache Management
 
-- [x] Vite handles cache invalidation via content hashing
-- [x] Service worker for offline caching (PWA)
-- [ ] ~~Bump version script~~ (Deprecated after Vite migration)
+- [x] Vite content-hashed asset filenames
+- [x] Lightweight PWA precache (~`174 KiB`) plus lazy Workbox runtime caches
 
 ---
 
@@ -229,38 +249,39 @@ The application should be installable on mobile devices and work offline.
 
 ### NFR-001: Performance
 
-| Metric            | Target               |
-| ----------------- | -------------------- |
-| Initial page load | < 3 seconds          |
-| Slide navigation  | < 100ms              |
-| Image load time   | < 1 second per image |
-| Build time        | < 30 seconds         |
+| Metric               | Target                               |
+| -------------------- | ------------------------------------ |
+| Initial PWA precache | < 250 KiB (`174 KiB` achieved)       |
+| Initial page load    | < 3 seconds                          |
+| Slide navigation     | < 100ms                              |
+| Audio clip size      | ~4–10 KB per MP3 (instant lazy load) |
+| Production build     | < 10 seconds (~3.5s achieved)        |
 
 ### NFR-002: Accessibility
 
-- [ ] Keyboard navigation support
-- [ ] Screen reader compatibility
-- [ ] High contrast text for readability
-- [ ] Touch-friendly button sizes
+- [x] Full keyboard navigation support (including non-advancing Space/Enter on focused speaker buttons)
+- [x] Disambiguated `aria-label`, `aria-pressed`, `aria-hidden`, and `lang="ta"` markup
+- [x] High-contrast icons/text and `:focus-visible` outlines
+- [x] `44px × 44px` touch targets on coarse pointers and `prefers-reduced-motion` support
 
 ### NFR-003: Reliability
 
-- [ ] Graceful degradation on network failures
-- [ ] Error handling for missing images
-- [ ] Console error logging for debugging
+- [x] Graceful degradation on network/audio/manifest failures (manifest fallback to `master`, audio fallback to Web Speech)
+- [x] Placeholder fallback for missing images
+- [x] Clean console output without autoplay error noise
 
 ### NFR-004: Maintainability
 
-- [ ] [x] Modular code structure
-- [ ] [x] Separated concerns (HTML/CSS/TS/Data)
-- [ ] [x] Documented architecture (ARCHITECTURE.md)
-- [ ] [x] Clear file naming conventions
+- [x] Modular Preact components and shared hooks
+- [x] Separated concerns (HTML / CSS / TS / Data / Manifests / Audio)
+- [x] Maintained technical docs (`ARCHITECTURE.md`, `REQUIREMENTS.md`)
+- [x] Deterministic offline scripts for datasets and audio
 
 ### NFR-005: Scalability
 
-- [ ] Support for 800+ words
-- [ ] Ability to add new categories
-- [ ] Extensible module structure
+- [x] Supports 2,400+ Theni 1–4 entries and 2,900+ Theni 5 entries across multiple years/rounds
+- [x] Easy addition of new years, rounds, categories, and school manifests without code changes
+- [x] Resumable, incremental MP3 generator (only synthesizes newly added Tamil strings)
 
 ---
 
@@ -270,90 +291,65 @@ The application should be installable on mobile devices and work offline.
 
 #### T1-001: Display Requirements
 
-- [x] Single word card per slide
-- [x] Image prominently displayed
-- [x] English word shown
-- [x] Tamil word (revealed on demand)
-- [x] Category and difficulty badges
+- [x] Single word card per slide with prominent image, English word, and revealed Tamil word
+- [x] Category (English + Tamil) and difficulty badges
+- [x] Guaranteed vertical visibility above navigation bar on compact viewports (`1024×700`)
 
-#### T1-002: Audio Requirements
+#### T1-002: Audio & Voice Requirements
 
-- [x] Auto-pronounce English word on slide change
-- [x] Audio toggle in settings
-- [x] Console audio playback on consecutive slides
-
-#### T1-003: Image Requirements
-
-- [x] High-quality, relevant images
-- [x] Localized images where possible
-- [x] Fallback placeholder for missing images
-
----
+- [x] Auto-pronounce English on slide display and Tamil (`Aoede` MP3) on reveal
+- [x] Hover-to-reveal inline speaker buttons beside English and Tamil words (hidden when Audio is off)
+- [x] Optional speech recognition validation (`🎤 Voice`)
 
 ### Theni 2: Sentence Building with Pictures
 
-#### T2-001: Display Requirements
+#### T2-001: Display & Smarter Pairing Requirements
 
-- [x] Dual-card layout (two words side-by-side)
-- [x] Random pairing of words
-- [x] Persistent partner pairing per session
-- [x] Both English and Tamil words
+- [x] Dual-card layout (two words side-by-side) with images, English, and revealed Tamil
+- [x] Distinct word enforcement (`word_en` case-insensitive and `word_ta` never collide across rounds)
+- [x] Cross-category pairing preference when multiple categories are selected
+- [x] Balanced shuffled pool without replacement and no consecutive Card 2 partner repeats
 
-#### T2-002: AI Sentence Generation
+#### T2-002: Audio & AI Sentence Generation
 
-- [x] Gemini AI integration for sentence generation
-- [x] API key input in settings panel
-- [x] Generated sentence caching
-- [x] Tamil sentence with English translation
-
-#### T2-003: Virtual Slides
-
-- [x] Virtual DOM elements for filtering (no physical DOM appending)
-- [x] Proper HTML template formatting (querySelector compatibility)
-
----
+- [x] Sequential dual-word pronunciation (English pair on load, Tamil pair on reveal) + per-card hover speaker buttons
+- [x] Gemini AI integration for generating Tamil example sentences + English translation
+- [x] Tamil audio speaker button on the AI-generated sentence output
 
 ### Theni 3 & 4: Translation Practice
 
-#### T34-001: Display Requirements
+#### T34-001: Display & Audio Requirements
 
-- [x] English sentence prominently displayed
-- [x] Tamil translation hidden initially
-- [x] Click-to-reveal interaction
-- [x] Target word highlighted in both languages
+- [x] English sentence prominently displayed; Tamil translation hidden until reveal
+- [x] Level toggle between Theni 3 (15s timer) and Theni 4 (40s timer)
+- [x] `🔊 Audio` toggle in Settings; auto-pronounces English sentence on display and full Tamil sentence (`Aoede` MP3) on reveal
+- [x] Hover-to-reveal speaker buttons beside both sentences with centered layout
 
-#### T34-002: Sentence Quality
+### Theni 5: Rapid 5-Word Grid
 
-- [ ] Context-appropriate sentences
-- [ ] Grade-appropriate complexity
-- [ ] Accurate translations
+#### T5-001: Display & Filtering Requirements
 
----
+- [x] 5-card paginated grid with year color-coding toggle (`Color`)
+- [x] Virtual serial range selector (`Range: start to end`) and Year-Round / Category filters
+- [x] Single-line fit for long compound Tamil words (e.g., _மூச்சுக்குழாய்_)
 
-### Theni 5: Word Discovery
+#### T5-002: Audio & Timer Requirements
 
-#### T5-001: Display Requirements
-
-- [x] Clue words displayed prominently
-- [x] Answer hidden initially
-- [x] Click-to-reveal mechanism
-- [x] Word meaning shown after reveal
-
-#### T5-002: Timer Requirements
-
-- [x] 60-second default timer
-- [x] Circular timer visualization
-- [x] Auto-start option when timer is enabled
+- [x] 60-second default circular timer
+- [x] `🔊 Audio` toggle in Settings
+- [x] Hover-to-reveal corner speaker button on each card plus click-on-card pronunciation (when Settings drawer is closed)
 
 ---
 
 ## Data Requirements
 
-### DR-001: Word Data Schema
+### DR-001: Word Data Schema (`theni_words.json`)
 
 ```json
 {
-    "id": "number (unique)",
+    "id": "number",
+    "year": "number (e.g. 2026)",
+    "round": "string (e.g. முதன்மை, சமன்முறிவு)",
     "category": "string (English)",
     "category_ta": "string (Tamil)",
     "difficulty": "D1 | D2",
@@ -366,23 +362,34 @@ The application should be installable on mobile devices and work offline.
 }
 ```
 
-### DR-002: Data Volume
+### DR-002: Data Volume (Current)
 
-| Dataset           | Count |
-| ----------------- | ----- |
-| Theni 1 & 2 words | ~800  |
-| Theni 5 clues     | ~50   |
-| Categories        | 20+   |
-| Images            | ~800  |
+| Dataset / Scope                    | Count                               |
+| ---------------------------------- | ----------------------------------- |
+| `master` (Official) — Theni 1–4    | 800 words (`2026 - முதன்மை`)        |
+| `master` (Official) — Theni 5      | 750 words (2024–2026 `முதன்மை`)     |
+| `peoria` (Full School) — Theni 1–4 | 2,400 words (+ `2025 - சமன்முறிவு`) |
+| `peoria` (Full School) — Theni 5   | 2,920 words (+ tie-breaker rounds)  |
+| Categories                         | 20+                                 |
+| Pre-generated Tamil MP3 clips      | 4,019 (`ta-IN-Chirp3-HD-Aoede`)     |
 
-### DR-003: Image Requirements
+### DR-003: Manifest Schema (`public/assets/data/manifests/*.json`)
 
-| Attribute  | Requirement                     |
-| ---------- | ------------------------------- |
-| Format     | JPEG                            |
-| Resolution | 300x180 minimum                 |
-| Quality    | Clear, relevant to word         |
-| Naming     | Lowercase, underscore-separated |
+```json
+{
+    "id": "string (lowercase alphanumeric, - or _)",
+    "label": "string (display name shown in UI badge)",
+    "title": "string (app header title)",
+    "subtitle": "string (home page subtitle)",
+    "extends": "string (optional parent manifest id, e.g. master)",
+    "levels": {
+        "theni1": ["Year - Round"],
+        "theni2": ["Year - Round"],
+        "theni34": ["Year - Round"],
+        "theni5": ["Year - Round"]
+    }
+}
+```
 
 ---
 
@@ -390,66 +397,62 @@ The application should be installable on mobile devices and work offline.
 
 ### WA-001: Image Verification Pipeline
 
-- [ ] Script to verify all words have corresponding images
-- [ ] Automated fallback image generation
-- [ ] Image quality validation
+- [x] Scripts to check missing images and verify/download vocabulary assets (`scripts/images/`)
 
-### WA-002: Data Processing Pipeline
+### WA-002: Data & Audio Processing Pipeline
 
-- [ ] PDF to JSON conversion for FETNA word lists
-- [ ] Data augmentation scripts (sentences, translations)
-- [ ] Validation scripts for data integrity
+- [x] Dataset splitter (`scripts/data/build_datasets.py`) producing per-round JSONs + `registry.json`
+- [x] Validation scripts (`scripts/data/validate_and_fix.py`)
+- [x] Resumable Google Cloud TTS audio generator & voice audition script (`scripts/audio/generate_tamil_audio.py`)
 
 ### WA-003: Development Workflow
 
-- [x] `npm run dev` - Development server with HMR
-- [x] `npm run build` - Production build
-- [x] `npm run preview` - Preview production build
-- [x] `npm run lint` - Code linting
-- [x] `npm run format` - Code formatting
-- [x] `npm test` - Run unit/integration tests
+- [x] `npm run dev` — Development server with HMR
+- [x] `npm run build` — Type-check + Vite build + cross-platform `postbuild`
+- [x] `npm run preview` — Preview production build
+- [x] `npm run lint` — ESLint checks
+- [x] `npm run format` / `npm run format:check` — Prettier formatting
+- [x] `npm run test -- --run` — Vitest unit test suite
+- [x] `npm run test:e2e` — Playwright end-to-end suite
+- [x] `npm run check-all` — Complete local verification gate
 
 ---
 
 ## Quality Assurance Requirements
 
-### QA-001: Unit Testing
+### QA-001: Unit Testing (Vitest — 33 Tests)
 
-- [x] Vitest for unit tests
-- [x] Test coverage for utility functions
-- [x] Test coverage for timer module
+- [x] `test/unit/js/audio_manager.test.ts` — Cleaning, voice priority, pub/sub, toggle-off, sequences, Google TTS, hash parity, static MP3 playback & fallback
+- [x] `test/unit/js/manifest.test.ts` — URL parsing, ID validation, `?list=` propagation, `extends` inheritance, cycle guard, fallback, manifest-scoped data loading
+- [x] `test/unit/js/pairing.test.ts` — Duplicate prevention across rounds, cross-category preference, balanced coverage
+- [x] `test/unit/js/timer.test.ts` — Initialization, duration updates, countdown ticks
+- [x] `test/unit/js/utils.test.ts` — Array shuffle and progress updates
 
-### QA-002: Build Acceptance Tests (BAT)
+### QA-002: End-to-End Testing (Playwright — 23 Tests)
 
-- [x] BAT tests for each module initialization
-- [x] Filter functionality tests
-- [x] Navigation tests
-- [x] Card reveal logic tests
-
-### QA-003: Manual Testing Checklist
-
-- [ ] Verify all modules load correctly
-- [ ] Test on multiple browsers
-- [ ] Test on mobile devices
-- [ ] Verify audio functionality
-- [ ] Check image loading
+- [x] `test/e2e/global_navigation.spec.ts` — Home links and core flows across Theni 1, 2, 3 & 4, and 5
+- [x] `test/e2e/manifest_lists.spec.ts` — `master` default vs `?list=peoria` branding, link propagation, word counts, reset, and unknown list fallback
+- [x] `test/e2e/theni1_visibility.spec.ts` — Compact viewport (`1024×700`) layout & image bounds
+- [x] `test/e2e/theni2_timer_audio.spec.ts` — Timer toggles, restart, and audio playback triggers
+- [x] `test/e2e/theni5_range_behavior.spec.ts` — Range pagination, panel auto-collapse, jump & keyboard bounds
+- [x] `test/e2e/ui_refinements.spec.ts` — Settings auto-collapse, dropdown close, dual card integrity, click-to-next
 
 ---
 
 ## Deployment Requirements
 
-### DP-001: Hosting
+### DP-001: Hosting & CI/CD
 
-- [ ] [x] GitHub Pages deployment
-- [ ] [x] Custom domain support (tamiltheni.org)
-- [ ] [x] HTTPS enabled
+- [x] GitHub Pages deployment from `docs/` on `publish` branch
+- [x] Automated CI workflow (`.github/workflows/ci.yml`) running lint, format, unit tests, build, and Playwright E2E
+- [x] Automated Pages verification workflow (`.github/workflows/deploy.yml`) on `publish`
+- [x] HTTPS enabled via GitHub Pages
 
 ### DP-002: Build Artifacts
 
-- [ ] [x] Output to `docs/` folder
-- [ ] [x] Minified JavaScript bundles
-- [ ] [x] Optimized CSS
-- [ ] [x] Copied static assets
+- [x] Output to `docs/` folder
+- [x] Minified JavaScript & CSS bundles
+- [x] Copied static assets (images, audio MP3 library, manifests, per-round datasets)
 
 ### DP-003: Branching Strategy
 
@@ -460,22 +463,12 @@ The application should be installable on mobile devices and work offline.
 
 ---
 
-## Issue Tracking (Resolved)
-
-| Issue                  | Description                        | Status                                    |
-| ---------------------- | ---------------------------------- | ----------------------------------------- |
-| Theni 2 Display        | Words and images not showing       | [x] Fixed (malformed HTML template)       |
-| Consecutive Audio      | Audio not playing on slide changes | [x] Fixed                                 |
-| Browser Hung Processes | Test processes hanging             | [x] Fixed (process cleanup)               |
-| Vite Cache             | Cache invalidation after migration | [x] Resolved (Vite handles automatically) |
-
----
-
 ## Change Log
 
-| Date     | Version | Changes                               |
-| -------- | ------- | ------------------------------------- |
-| Jan 2026 | 1.0     | Initial requirements document created |
+| Date     | Version | Changes                                                                                                                                                                             |
+| -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jan 2026 | 1.0     | Initial requirements document created                                                                                                                                               |
+| Dec 2026 | 2.0     | Added Preact architecture, static Google Chirp 3 HD Tamil audio, hover-reveal speaker UI, smarter Theni 2 pairing, `?list=` manifests, CI/CD, and expanded Vitest/Playwright suites |
 
 ---
 

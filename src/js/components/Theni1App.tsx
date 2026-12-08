@@ -14,7 +14,7 @@ export default function Theni1App() {
     const [allWords, setAllWords] = useState<Word[]>([]);
 
     useEffect(() => {
-        loadTheniWords().then(setAllWords);
+        loadTheniWords('theni1').then(setAllWords);
     }, []);
 
     // Speech Recognition

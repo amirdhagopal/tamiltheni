@@ -95,7 +95,7 @@ export default function Theni2App() {
     const [allWords, setAllWords] = useState<Word[]>([]);
 
     useEffect(() => {
-        loadTheniWords().then(setAllWords);
+        loadTheniWords('theni2').then(setAllWords);
     }, []);
     const [apiKey, setApiKey] = useState(() => localStorage.getItem('GEMINI_API_KEY') || '');
 

@@ -1,18 +1,32 @@
 import { Fragment } from 'preact';
 import { useState, useEffect, useCallback, useRef } from 'preact/hooks';
+import { getDefaultListUrl, loadManifest, ResolvedManifest, withListParam } from '../manifest';
 
 export interface AppShellProps {
     title: string;
+    moduleLabel?: string;
     contentHTML?: string;
     timerDisplay?: string;
     injectNavigation?: boolean;
 }
 
-export function AppShell({ title, contentHTML = '', timerDisplay = '00:15' }: AppShellProps) {
+export function AppShell({ title, moduleLabel, contentHTML = '', timerDisplay = '00:15' }: AppShellProps) {
     const [isPanelOpen, setIsPanelOpen] = useState(true);
     const [isHelpOpen, setIsHelpOpen] = useState(false);
+    const [activeManifest, setActiveManifest] = useState<ResolvedManifest | null>(null);
     const headerRef = useRef<HTMLElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        loadManifest().then(setActiveManifest);
+    }, []);
+
+    const activeListId = activeManifest?.id;
+    const displayTitle = activeManifest
+        ? moduleLabel
+            ? `${activeManifest.title} - ${moduleLabel}`
+            : activeManifest.title
+        : title;
 
     const collapsePanel = useCallback(() => {
         setIsPanelOpen((prev) => {
@@ -94,7 +108,7 @@ export function AppShell({ title, contentHTML = '', timerDisplay = '00:15' }: Ap
             }
 
             if (e.key === 'h' || e.key === 'H') {
-                window.location.href = '../index.html';
+                window.location.href = withListParam('../index.html', activeListId);
                 return;
             }
 
@@ -102,20 +116,20 @@ export function AppShell({ title, contentHTML = '', timerDisplay = '00:15' }: Ap
                 switch (e.key) {
                     case '1':
                         e.preventDefault();
-                        window.location.href = '../html/theni1.html';
+                        window.location.href = withListParam('../html/theni1.html', activeListId);
                         break;
                     case '2':
                         e.preventDefault();
-                        window.location.href = '../html/theni2.html';
+                        window.location.href = withListParam('../html/theni2.html', activeListId);
                         break;
                     case '3':
                     case '4':
                         e.preventDefault();
-                        window.location.href = '../html/theni34.html';
+                        window.location.href = withListParam('../html/theni34.html', activeListId);
                         break;
                     case '5':
                         e.preventDefault();
-                        window.location.href = '../html/theni5.html';
+                        window.location.href = withListParam('../html/theni5.html', activeListId);
                         break;
                 }
             }
@@ -123,7 +137,7 @@ export function AppShell({ title, contentHTML = '', timerDisplay = '00:15' }: Ap
 
         document.addEventListener('keydown', handleKeyDown);
         return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [isHelpOpen, isPanelOpen, collapsePanel, togglePanel]);
+    }, [isHelpOpen, isPanelOpen, collapsePanel, togglePanel, activeListId]);
 
     return (
         <Fragment>
@@ -138,11 +152,16 @@ export function AppShell({ title, contentHTML = '', timerDisplay = '00:15' }: Ap
                 }}
             >
                 <div className="header-left">
-                    <a href="../index.html" className="home-btn" title="Go Home (H)" aria-label="Home">
+                    <a
+                        href={withListParam('../index.html', activeListId)}
+                        className="home-btn"
+                        title="Go Home (H)"
+                        aria-label="Home"
+                    >
                         <span aria-hidden="true">🏠</span>
                     </a>
                 </div>
-                <h1 className="header-title">{title}</h1>
+                <h1 className="header-title">{displayTitle}</h1>
                 <div className="header-right" style={{ gap: '10px' }}>
                     <button
                         className="settings-toggle"
@@ -180,6 +199,19 @@ export function AppShell({ title, contentHTML = '', timerDisplay = '00:15' }: Ap
                 aria-hidden={isPanelOpen ? 'false' : 'true'}
             >
                 <div className="control-content" id="controlContent">
+                    {activeManifest && !activeManifest.isDefault && (
+                        <div className="control-row manifest-banner-row" id="activeListRow">
+                            <span className="control-label">Word List:</span>
+                            <span className="manifest-active-pill">{activeManifest.label}</span>
+                            <a
+                                className="action-button manifest-reset-link"
+                                href={getDefaultListUrl()}
+                                style={{ textDecoration: 'none' }}
+                            >
+                                Switch to Official
+                            </a>
+                        </div>
+                    )}
                     <div
                         id="controlSettings"
                         style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}

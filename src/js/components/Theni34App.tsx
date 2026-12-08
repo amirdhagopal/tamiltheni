@@ -14,7 +14,7 @@ export default function Theni34App() {
     const [level, setLevel] = useState(3);
 
     useEffect(() => {
-        loadTheniWords().then(setAllWords);
+        loadTheniWords('theni34').then(setAllWords);
     }, []);
 
     const triggerConfetti = useCallback(() => {

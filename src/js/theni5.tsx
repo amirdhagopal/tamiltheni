@@ -5,7 +5,8 @@ import { Layout } from './layout';
 
 function init() {
     Layout.init({
-        title: 'பியோரியா தமிழ்ப் பள்ளி - தமிழ்த் தேனி 2026 - Theni 5',
+        title: 'தமிழ்த் தேனி 2026 - Theni 5',
+        moduleLabel: 'Theni 5',
         contentHTML: '',
         timerDisplay: '01:00',
         injectNavigation: false,

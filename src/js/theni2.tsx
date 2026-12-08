@@ -6,7 +6,8 @@ import Theni2App from './components/Theni2App';
 // We pass an empty div for contentHTML because Preact will portal into it.
 export function init() {
     Layout.init({
-        title: 'பியோரியா தமிழ்ப் பள்ளி - தமிழ்த் தேனி 2026 - Theni 2',
+        title: 'தமிழ்த் தேனி 2026 - Theni 2',
+        moduleLabel: 'Theni 2',
         contentHTML: '', // Preact Portals into #controlContent
         timerDisplay: '00:20',
         injectNavigation: false, // Preact renders .navigation manually for consistency

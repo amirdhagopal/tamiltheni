@@ -60,9 +60,26 @@ export default defineConfig(({ command, isPreview }) => ({
                 cleanupOutdatedCaches: true,
                 // Cache all static assets including images
                 globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
-                // Exclude icons and lazy-loaded audio assets from initial precache
-                globIgnores: ['**/assets/icons/**', '**/assets/audio/**', '**/_audition/**', '**/audio_audition.html'],
+                // Exclude icons, lazy-loaded audio, and manifest-scoped datasets from initial precache
+                globIgnores: [
+                    '**/assets/icons/**',
+                    '**/assets/audio/**',
+                    '**/assets/data/**',
+                    '**/_audition/**',
+                    '**/audio_audition.html',
+                ],
                 runtimeCaching: [
+                    {
+                        urlPattern: ({ url }) => url.pathname.includes('/assets/data/'),
+                        handler: 'StaleWhileRevalidate',
+                        options: {
+                            cacheName: 'tamil-data-cache-v1',
+                            expiration: {
+                                maxEntries: 50,
+                                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 Days
+                            },
+                        },
+                    },
                     {
                         urlPattern: ({ url }) => url.pathname.includes('/images/'),
                         handler: 'StaleWhileRevalidate',

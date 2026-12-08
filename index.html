@@ -313,13 +313,38 @@
             color: var(--text-muted);
             font-size: 0.9rem;
         }
+
+        .active-list-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.25);
+            color: #4a5ecc;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .active-list-banner[hidden] {
+            display: none;
+        }
+
+        .active-list-reset {
+            color: #4a5ecc;
+            text-decoration: underline;
+            font-weight: 600;
+        }
     </style>
 </head>
 
 <body>
     <header class="header" style="position: relative;">
         <h1>TamilTheni <span class="tamil-title">தமிழ்த்தேனி 2026</span></h1>
-        <p>பியோரியா தமிழ்ப் பள்ளி - Peoria Tamil School</p>
+        <p id="homeSubtitle">தமிழ்த் தேனி பயிற்சித் தளம் — Tamil Theni Practice</p>
+        <div id="activeListBanner" class="active-list-banner" hidden></div>
         <button id="showHelpBtn" title="Show keyboard shortcuts (?)"
             style="position: absolute; right: 20px; top: 20px; background: rgba(0,0,0,0.1); border: none; color: #57606a; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9em; display: flex; align-items: center; gap: 6px; transition: background 0.2s;">
             ⌨️ <span style="font-weight: 600;">?</span>
@@ -503,56 +528,8 @@
         }
     </style>
 
-    <!-- Keyboard Navigation Shortcuts -->
-    <script>
-        document.addEventListener('keydown', function (e) {
-            var modal = document.getElementById('keyboardHelpModal');
-
-            // Escape to close modal
-            if (e.key === 'Escape' && modal.classList.contains('show')) {
-                modal.classList.remove('show');
-                return;
-            }
-
-            // ? to show help
-            if (e.key === '?') {
-                e.preventDefault();
-                modal.classList.add('show');
-                return;
-            }
-
-            // Don't navigate if modal is open
-            if (modal.classList.contains('show')) return;
-
-            // Navigate to Theni pages using number keys (1, 2, 3, 4, 5)
-            switch (e.key) {
-                case '1':
-                    window.location.href = 'html/theni1.html';
-                    break;
-                case '2':
-                    window.location.href = 'html/theni2.html';
-                    break;
-                case '3':
-                case '4':
-                    window.location.href = 'html/theni34.html';
-                    break;
-                case '5':
-                    window.location.href = 'html/theni5.html';
-                    break;
-            }
-        });
-
-        // Modal controls
-        document.getElementById('showHelpBtn').addEventListener('click', function () {
-            document.getElementById('keyboardHelpModal').classList.add('show');
-        });
-        document.getElementById('closeKeyboardHelp').addEventListener('click', function () {
-            document.getElementById('keyboardHelpModal').classList.remove('show');
-        });
-        document.getElementById('keyboardHelpModal').addEventListener('click', function (e) {
-            if (e.target === this) this.classList.remove('show');
-        });
-    </script>
+    <!-- Home Manifest & Keyboard Navigation -->
+    <script type="module" src="/src/js/home.ts"></script>
 
     <!-- PWA Registration with Update Notifications -->
     <script type="module" src="/src/js/pwa.ts"></script>

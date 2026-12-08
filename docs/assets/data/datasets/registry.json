@@ -1,0 +1,14 @@
+{
+  "theni14": {
+    "2025 - சமன்முறிவு": "theni14_2025_samanmurivu.json",
+    "2026 - முதன்மை": "theni14_2026_mudhanmai.json"
+  },
+  "theni5": {
+    "2024 - முதன்மை": "theni5_2024_mudhanmai.json",
+    "2025 - சமன்முறிவு": "theni5_2025_samanmurivu.json",
+    "2025 - முதன்மை": "theni5_2025_mudhanmai.json",
+    "2026 - சமன்முறிவு": "theni5_2026_samanmurivu.json",
+    "2026 - சமன்முறிவு1": "theni5_2026_samanmurivu1.json",
+    "2026 - முதன்மை": "theni5_2026_mudhanmai.json"
+  }
+}
