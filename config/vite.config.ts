@@ -60,8 +60,8 @@ export default defineConfig(({ command, isPreview }) => ({
                 cleanupOutdatedCaches: true,
                 // Cache all static assets including images
                 globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
-                // Exclude icons folder to prevent duplicate cache entries (icons are in manifest)
-                globIgnores: ['**/assets/icons/**'],
+                // Exclude icons and lazy-loaded audio assets from initial precache
+                globIgnores: ['**/assets/icons/**', '**/assets/audio/**', '**/_audition/**', '**/audio_audition.html'],
                 runtimeCaching: [
                     {
                         urlPattern: ({ url }) => url.pathname.includes('/images/'),
@@ -71,6 +71,17 @@ export default defineConfig(({ command, isPreview }) => ({
                             expiration: {
                                 maxEntries: 200,
                                 maxAgeSeconds: 60 * 60 * 24 * 30, // 30 Days
+                            },
+                        },
+                    },
+                    {
+                        urlPattern: ({ url }) => url.pathname.includes('/assets/audio/'),
+                        handler: 'CacheFirst',
+                        options: {
+                            cacheName: 'tamil-audio-cache-v1',
+                            expiration: {
+                                maxEntries: 600,
+                                maxAgeSeconds: 60 * 60 * 24 * 60, // 60 Days
                             },
                         },
                     },

@@ -67,6 +67,7 @@ describe('AudioManager', () => {
         AudioManager.isMuted = false;
         AudioManager.googleTtsDisabled = false;
         AudioManager.ttsCache.clear();
+        AudioManager.resetStaticManifest([]);
         AudioManager.stop();
         vi.stubGlobal('localStorage', {
             getItem: vi.fn(() => null),
@@ -213,6 +214,79 @@ describe('AudioManager', () => {
             const url = await AudioManager.fetchGoogleTtsUrl('வணக்கம்', 'ta-IN');
             expect(url).toBeNull();
             expect(AudioManager.googleTtsDisabled).toBe(true);
+        });
+    });
+
+    describe('static Tamil MP3 playback', () => {
+        it('computes hashes matching scripts/audio/generate_tamil_audio.py', () => {
+            expect(AudioManager.hashText('காது')).toBe('a1ac80e8034e25fc');
+            expect(AudioManager.hashText('மூச்சுக்குழாய்')).toBe('1dd2d837347388a7');
+            expect(AudioManager.hashText('எனக்கு காதில் தொற்று உள்ளது.')).toBe('33bf7b8cdcd82ef8');
+        });
+
+        it('plays pre-generated static MP3 when hash is in manifest', () => {
+            const hash = AudioManager.hashText('காது');
+            AudioManager.resetStaticManifest([hash]);
+
+            const instances: Array<{
+                src: string;
+                play: ReturnType<typeof vi.fn>;
+                pause: ReturnType<typeof vi.fn>;
+                currentTime: number;
+                onended: (() => void) | null;
+                onerror: (() => void) | null;
+            }> = [];
+
+            class MockAudio {
+                src: string;
+                play = vi.fn(() => Promise.resolve());
+                pause = vi.fn();
+                currentTime = 0;
+                onended: (() => void) | null = null;
+                onerror: (() => void) | null = null;
+                constructor(src: string) {
+                    this.src = src;
+                    instances.push(this);
+                }
+            }
+
+            vi.stubGlobal('Audio', MockAudio);
+
+            AudioManager.speak('காது', 'ta-IN', { id: 't1-ta-1' });
+            expect(instances).toHaveLength(1);
+            expect(instances[0].src).toContain(`assets/audio/ta/${hash}.mp3`);
+            expect(instances[0].play).toHaveBeenCalledTimes(1);
+            expect(mockSynth.speak).not.toHaveBeenCalled();
+            expect(AudioManager.playingId).toBe('t1-ta-1');
+
+            instances[0].onended?.();
+            expect(AudioManager.playingId).toBeNull();
+        });
+
+        it('falls back to browser speech if static MP3 fails to load', () => {
+            const hash = AudioManager.hashText('காது');
+            AudioManager.resetStaticManifest([hash]);
+
+            const instances: Array<{ onerror: (() => void) | null }> = [];
+            class MockAudio {
+                play = vi.fn(() => Promise.resolve());
+                pause = vi.fn();
+                currentTime = 0;
+                onended: (() => void) | null = null;
+                onerror: (() => void) | null = null;
+                constructor() {
+                    instances.push(this);
+                }
+            }
+
+            vi.stubGlobal('Audio', MockAudio);
+
+            AudioManager.speak('காது', 'ta-IN', { id: 't1-ta-1' });
+            expect(mockSynth.speak).not.toHaveBeenCalled();
+
+            instances[0].onerror?.();
+            expect(mockSynth.speak).toHaveBeenCalledTimes(1);
+            expect(spokenUtterances[0].text).toBe('காது');
         });
     });
 });

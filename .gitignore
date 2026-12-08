@@ -5,3 +5,9 @@ dist
 
 test-results
 dev-dist
+.env
+.env.local
+.env.*.local
+public/_audition
+public/audio_audition.html
+
