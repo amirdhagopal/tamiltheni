@@ -267,12 +267,31 @@ export default function Theni5App() {
             ? `Page ${currentPage + 1} of ${totalPages} (${filteredWords.length} words in range${shuffle ? ' - shuffled' : ''})`
             : 'No words in range';
 
+    const handleReset = useCallback(() => {
+        resetSelection();
+        setRangeStart(1);
+        setRangeEnd(totalWordsInScope || 250);
+        setSelectedYearRounds([...availableYearRounds]);
+        setSelectedCategories([...availableCategories]);
+        Timer.restart();
+    }, [resetSelection, totalWordsInScope, availableYearRounds, availableCategories]);
+
     // Keyboard Shortcuts
     useEffect(() => {
         const handleKey = (e: KeyboardEvent) => {
-            const target = e.target as HTMLElement;
-            if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
-            if ((e.key === ' ' || e.key === 'Enter') && target.closest('.speak-btn')) return;
+            const target = e.target as HTMLElement | null;
+            if (
+                target &&
+                (target.tagName === 'INPUT' ||
+                    target.tagName === 'TEXTAREA' ||
+                    target.tagName === 'SELECT' ||
+                    target.isContentEditable)
+            ) {
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (document.querySelector('.keyboard-help-modal.show')) return;
+            if ((e.key === ' ' || e.key === 'Enter') && target?.closest('.speak-btn')) return;
 
             switch (e.key) {
                 case 'ArrowLeft':
@@ -292,19 +311,27 @@ export default function Theni5App() {
                 case ']':
                     handleGoLast();
                     break;
+                case 's':
+                case 'S':
+                    setShuffle((prev) => !prev);
+                    break;
+                case 'r':
+                case 'R':
+                    handleReset();
+                    break;
                 case 't':
                 case 'T':
-                    setShowTimer(!showTimer);
+                    setShowTimer((prev) => !prev);
                     break;
                 case 'k':
                 case 'K':
-                    setShowColor(!showColor);
+                    setShowColor((prev) => !prev);
                     break;
             }
         };
         window.addEventListener('keydown', handleKey);
         return () => window.removeEventListener('keydown', handleKey);
-    }, [handlePrev, handleNext, handleGoFirst, handleGoLast, showTimer, setShowTimer, showColor, setShowColor]);
+    }, [handlePrev, handleNext, handleGoFirst, handleGoLast, handleReset, setShuffle, setShowTimer, setShowColor]);
 
     return (
         <Fragment>
@@ -313,14 +340,7 @@ export default function Theni5App() {
                 selectedCategories={selectedCategories}
                 onToggleCategory={handleToggleCategory}
                 onToggleAllCategories={handleToggleAllCategories}
-                reset={() => {
-                    resetSelection();
-                    setRangeStart(1);
-                    setRangeEnd(totalWordsInScope || 250);
-                    setSelectedYearRounds([...availableYearRounds]);
-                    setSelectedCategories([...availableCategories]);
-                    Timer.restart();
-                }}
+                reset={handleReset}
                 shuffle={shuffle}
                 setShuffle={setShuffle}
                 rangeStart={rangeStart}

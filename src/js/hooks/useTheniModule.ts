@@ -346,9 +346,20 @@ export function useTheniModule<T extends FilterableWord>({
         if (disableShortcuts) return;
 
         const handleKey = (e: KeyboardEvent) => {
-            const target = e.target as HTMLElement;
-            if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
-            if ((e.key === ' ' || e.key === 'Enter') && target.closest('.speak-btn')) return;
+            const target = e.target as HTMLElement | null;
+            if (
+                target &&
+                (target.tagName === 'INPUT' ||
+                    target.tagName === 'TEXTAREA' ||
+                    target.tagName === 'SELECT' ||
+                    target.isContentEditable)
+            ) {
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (document.querySelector('.keyboard-help-modal.show')) return;
+            if ((e.key === ' ' || e.key === 'Enter') && target?.closest('.speak-btn')) return;
+
             switch (e.key) {
                 case 'ArrowLeft':
                     handlePrev();
@@ -371,11 +382,33 @@ export function useTheniModule<T extends FilterableWord>({
                 case ']':
                     handleGoLast();
                     break;
+                case 's':
+                case 'S':
+                    setShuffle((prev) => !prev);
+                    break;
+                case 'r':
+                case 'R':
+                    resetSelection();
+                    break;
+                case 't':
+                case 'T':
+                    setShowTimer((prev) => !prev);
+                    break;
+                case '1':
+                    setDifficulty('D1');
+                    break;
+                case '2':
+                    setDifficulty('D2');
+                    break;
+                case 'a':
+                case 'A':
+                    setDifficulty('all');
+                    break;
             }
         };
         window.addEventListener('keydown', handleKey);
         return () => window.removeEventListener('keydown', handleKey);
-    }, [handlePrev, handleAction, handleGoFirst, handleGoLast, disableShortcuts]);
+    }, [handlePrev, handleAction, handleGoFirst, handleGoLast, resetSelection, disableShortcuts]);
 
     return {
         // State

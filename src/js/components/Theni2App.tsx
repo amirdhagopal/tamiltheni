@@ -187,8 +187,8 @@ export default function Theni2App() {
     const partnerIndex = currentWord ? (partnerMap.get(currentIndex) ?? 0) : 0;
     const partnerWord = filteredWords[partnerIndex];
 
-    const generateSentence = async () => {
-        if (!currentWord || !partnerWord) return;
+    const generateSentence = useCallback(async () => {
+        if (!currentWord || !partnerWord || aiStatus === 'loading') return;
         setAiStatus('loading');
         try {
             const result = await sentenceAgent.generateSentence(currentWord, partnerWord, apiKey);
@@ -198,7 +198,31 @@ export default function Theni2App() {
             setLastAiError(e instanceof Error ? e.message : String(e));
             setAiStatus('error');
         }
-    };
+    }, [currentWord, partnerWord, apiKey, aiStatus]);
+
+    // Module-specific Keyboard Shortcut: G to Generate Sentence
+    useEffect(() => {
+        const handleKey = (e: KeyboardEvent) => {
+            const target = e.target as HTMLElement | null;
+            if (
+                target &&
+                (target.tagName === 'INPUT' ||
+                    target.tagName === 'TEXTAREA' ||
+                    target.tagName === 'SELECT' ||
+                    target.isContentEditable)
+            ) {
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (document.querySelector('.keyboard-help-modal.show')) return;
+
+            if (e.key === 'g' || e.key === 'G') {
+                void generateSentence();
+            }
+        };
+        window.addEventListener('keydown', handleKey);
+        return () => window.removeEventListener('keydown', handleKey);
+    }, [generateSentence]);
 
     const handleNext = useCallback(() => {
         if (!isLast) {

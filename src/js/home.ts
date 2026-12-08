@@ -50,13 +50,14 @@ function setupHomeInteractions(): void {
             return;
         }
 
-        if (e.key === '?') {
+        if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
             e.preventDefault();
             modal.classList.add('show');
             return;
         }
 
         if (modal.classList.contains('show')) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
 
         switch (e.key) {
             case '1':

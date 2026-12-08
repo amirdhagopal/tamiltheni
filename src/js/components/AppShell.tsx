@@ -76,8 +76,14 @@ export function AppShell({ title, moduleLabel, contentHTML = '', timerDisplay = 
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
-            const target = e.target as HTMLElement;
-            if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
+            const target = e.target as HTMLElement | null;
+            if (
+                target &&
+                (target.tagName === 'INPUT' ||
+                    target.tagName === 'TEXTAREA' ||
+                    target.tagName === 'SELECT' ||
+                    target.isContentEditable)
+            ) {
                 return;
             }
 
@@ -92,7 +98,7 @@ export function AppShell({ title, moduleLabel, contentHTML = '', timerDisplay = 
                 }
             }
 
-            if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+            if ((e.key === '?' || (e.shiftKey && e.key === '/')) && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 e.preventDefault();
                 setIsHelpOpen(true);
                 return;
@@ -102,14 +108,16 @@ export function AppShell({ title, moduleLabel, contentHTML = '', timerDisplay = 
                 return;
             }
 
-            if (e.key === 'c' || e.key === 'C') {
-                togglePanel();
-                return;
-            }
+            if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+                if (e.key === 'c' || e.key === 'C') {
+                    togglePanel();
+                    return;
+                }
 
-            if (e.key === 'h' || e.key === 'H') {
-                window.location.href = withListParam('../index.html', activeListId);
-                return;
+                if (e.key === 'h' || e.key === 'H') {
+                    window.location.href = withListParam('../index.html', activeListId);
+                    return;
+                }
             }
 
             if (e.ctrlKey || e.metaKey) {
@@ -329,7 +337,7 @@ export function AppShell({ title, moduleLabel, contentHTML = '', timerDisplay = 
                             </div>
                             <div className="shortcut-row">
                                 <kbd>1</kbd> / <kbd>2</kbd> / <kbd>A</kbd>
-                                <span>Filter D1 / D2 / All</span>
+                                <span>Filter D1 / D2 / All (Theni 1–4)</span>
                             </div>
                         </div>
                         <div className="shortcut-section">
