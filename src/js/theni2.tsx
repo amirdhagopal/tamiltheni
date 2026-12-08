@@ -24,5 +24,9 @@ export function init() {
 
 // Auto-run if in browser environment (not test)
 if (typeof window !== 'undefined' && typeof process === 'undefined') {
-    document.addEventListener('DOMContentLoaded', init);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 }

@@ -58,6 +58,10 @@ export default defineConfig(({ command, isPreview }) => ({
                 skipWaiting: true,
                 clientsClaim: true,
                 cleanupOutdatedCaches: true,
+                // Multi-page app (index.html + html/theni*.html): never hijack subpage navigations with index.html
+                navigateFallback: null,
+                // Match precached HTML pages regardless of ?list=<id> query parameters
+                ignoreURLParametersMatching: [/^list$/, /^utm_/, /^fbclid$/],
                 // Cache all static assets including images
                 globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
                 // Exclude icons, lazy-loaded audio, and manifest-scoped datasets from initial precache

@@ -86,7 +86,13 @@ function setupHomeInteractions(): void {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function startHome(): void {
     setupHomeInteractions();
     void initHome();
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startHome);
+} else {
+    startHome();
+}
