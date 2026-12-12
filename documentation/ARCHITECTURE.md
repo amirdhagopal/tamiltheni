@@ -174,14 +174,14 @@ Master source files remain the single source of truth for offline Python scripts
 `scripts/data/build_datasets.py` validates both `src/data/theni14/` and `src/data/theni5/` and generates individual `(Year, Round)` JSON files plus `registry.json` mapping `"Year - Round"` labels to ASCII-safe filenames. These files are generated output — never edit them by hand:
 
 - **Theni 1–4 (`theni14`):** `2027 - முதன்மை` (800 words), `2026 - முதன்மை` (800 words), `2025 - சமன்முறிவு` (1,600 words)
-- **Theni 5 (`theni5`):** `2026 / 2025 / 2024 - முதன்மை` (250 words each), `2026 - சமன்முறிவு` (351 words), `2025 - சமன்முறிவு` (1,590 words)
+- **Theni 5 (`theni5`):** `2027 / 2026 / 2025 / 2024 - முதன்மை` (250 words each), `2026 - சமன்முறிவு` (351 words), `2025 - சமன்முறிவு` (1,590 words)
 
 ### Word-List Manifests (`public/assets/data/manifests/`)
 
 Each use case or school has a lightweight manifest JSON specifying its display branding and `Year - Round` lists per Theni level:
 
-- **`master.json`** _(default — no query parameter)_: Exposes **only the active official `முதன்மை` round** (`800` words from `2027 - முதன்மை` for Theni 1–4, `250` words / `50` pages from `2026 - முதன்மை` for Theni 5) with neutral Tamil Theni branding.
-- **`peoria.json`** _(loaded via `?list=peoria`)_: Uses `"extends": "master"` to inherit official rounds automatically while adding Peoria's previous official, tie-breaker, and custom rounds (`3,200` words for Theni 1–4, `2,691` words / `539` pages for Theni 5) and Peoria Tamil School branding.
+- **`master.json`** _(default — no query parameter)_: Exposes **only the active official `முதன்மை` round** (`800` words from `2027 - முதன்மை` for Theni 1–4, `250` words / `50` pages from `2027 - முதன்மை` for Theni 5) with neutral Tamil Theni branding.
+- **`peoria.json`** _(loaded via `?list=peoria`)_: Uses `"extends": "master"` to inherit official rounds automatically while adding Peoria's previous official, tie-breaker, and custom rounds (`3,200` words for Theni 1–4, `2,941` words / `589` pages for Theni 5) and Peoria Tamil School branding.
 
 #### URL Selection & Navigation Propagation
 

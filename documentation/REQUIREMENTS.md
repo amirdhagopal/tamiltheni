@@ -380,14 +380,14 @@ The public default view must show **only officially published Tamil Theni words*
 
 ### DR-002: Data Volume (Current)
 
-| Dataset / Scope                    | Count                                                 |
-| ---------------------------------- | ----------------------------------------------------- |
-| `master` (Official) — Theni 1–4    | 800 words (`2027 - முதன்மை`)                          |
-| `master` (Official) — Theni 5      | 250 words (`2026 - முதன்மை`)                          |
-| `peoria` (Full School) — Theni 1–4 | 3,200 words (+ `2026 - முதன்மை`, `2025 - சமன்முறிவு`) |
-| `peoria` (Full School) — Theni 5   | 2,691 words (+ tie-breaker rounds)                    |
-| Categories                         | 20+                                                   |
-| Pre-generated Tamil MP3 clips      | 4,253 (`ta-IN-Chirp3-HD-Aoede`)                       |
+| Dataset / Scope                    | Count                                                  |
+| ---------------------------------- | ------------------------------------------------------ |
+| `master` (Official) — Theni 1–4    | 800 words (`2027 - முதன்மை`)                           |
+| `master` (Official) — Theni 5      | 250 words (`2027 - முதன்மை`)                           |
+| `peoria` (Full School) — Theni 1–4 | 3,200 words (+ `2026 - முதன்மை`, `2025 - சமன்முறிவு`)  |
+| `peoria` (Full School) — Theni 5   | 2,941 words (+ previous official & tie-breaker rounds) |
+| Categories                         | 20+                                                    |
+| Pre-generated Tamil MP3 clips      | 4,306 (`ta-IN-Chirp3-HD-Aoede`)                        |
 
 ### DR-003: Manifest Schema (`public/assets/data/manifests/*.json`)
 

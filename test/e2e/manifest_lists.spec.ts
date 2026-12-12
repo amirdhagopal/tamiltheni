@@ -13,9 +13,10 @@ test.describe('Word List Manifest Segregation (?list=)', () => {
         await expect(page.locator('.header-title')).toHaveText('தமிழ்த் தேனி 2027 - Theni 1');
         await expect(page.locator('#activeListRow')).toHaveCount(0);
 
-        // Theni 5 master has only 2026 முதன்மை (250 words -> 50 pages)
+        // Theni 5 master has only 2027 முதன்மை (250 words -> 50 pages)
         await page.goto('/html/theni5.html');
         await expect(page.locator('#counter')).toHaveText('1 / 50');
+        await expect(page.locator('.word-text-ta').first()).toHaveText('நாய்');
     });
 
     test('?list=peoria loads Peoria branding, propagates links, and includes tie-breaker lists', async ({ page }) => {
