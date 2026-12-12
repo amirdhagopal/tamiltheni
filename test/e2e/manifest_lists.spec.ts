@@ -7,10 +7,10 @@ test.describe('Word List Manifest Segregation (?list=)', () => {
         await expect(page.locator('#activeListBanner')).toBeHidden();
         await expect(page.locator('a[href="html/theni1.html"]')).toBeVisible();
 
-        // Theni 1 master has only 2026 முதன்மை (800 words)
+        // Theni 1 master has only 2027 முதன்மை (800 words)
         await page.goto('/html/theni1.html');
         await expect(page.locator('#counter')).toHaveText('1 / 800');
-        await expect(page.locator('.header-title')).toHaveText('தமிழ்த் தேனி 2026 - Theni 1');
+        await expect(page.locator('.header-title')).toHaveText('தமிழ்த் தேனி 2027 - Theni 1');
         await expect(page.locator('#activeListRow')).toHaveCount(0);
 
         // Theni 5 master has only முதன்மை rounds (250 * 3 = 750 words -> 150 pages)
@@ -30,7 +30,7 @@ test.describe('Word List Manifest Segregation (?list=)', () => {
         await theni1Link.click();
 
         await expect(page).toHaveURL(/\/html\/theni1\.html\?list=peoria/);
-        await expect(page.locator('#counter')).toHaveText('1 / 2400');
+        await expect(page.locator('#counter')).toHaveText('1 / 3200');
         await expect(page.locator('.header-title')).toContainText('பியோரியா தமிழ்ப் பள்ளி');
         await expect(page.locator('#activeListRow')).toBeVisible();
 

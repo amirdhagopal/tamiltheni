@@ -1,12 +1,27 @@
 /// <reference types="vitest" />
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+function getAudioManifestVersion(): string {
+    try {
+        const manifestUrl = new URL('../public/assets/audio/ta/manifest.json', import.meta.url);
+        const bytes = fs.readFileSync(manifestUrl);
+        return crypto.createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    } catch {
+        return 'dev';
+    }
+}
 
 export default defineConfig(({ command, isPreview }) => ({
     // When running from root with --config, root defaults to CWD (root).
     // Use relative paths to support both local preview at root and production deployment
     base: './',
+    define: {
+        __AUDIO_MANIFEST_VERSION__: JSON.stringify(getAudioManifestVersion()),
+    },
     build: {
         outDir: 'docs',
         emptyOutDir: true,
@@ -36,23 +51,23 @@ export default defineConfig(({ command, isPreview }) => ({
                     {
                         src: 'assets/icons/icon-192.png',
                         sizes: '192x192',
-                        type: 'image/png'
+                        type: 'image/png',
                     },
                     {
                         src: 'assets/icons/icon-512.png',
                         sizes: '512x512',
-                        type: 'image/png'
+                        type: 'image/png',
                     },
                     {
                         src: 'assets/icons/icon-maskable-512.png',
                         sizes: '512x512',
                         type: 'image/png',
-                        purpose: 'maskable'
-                    }
-                ]
+                        purpose: 'maskable',
+                    },
+                ],
             },
             injectManifest: {
-                injectionPoint: undefined // Disable injection
+                injectionPoint: undefined, // Disable injection
             },
             workbox: {
                 skipWaiting: true,
@@ -96,27 +111,40 @@ export default defineConfig(({ command, isPreview }) => ({
                         },
                     },
                     {
-                        urlPattern: ({ url }) => url.pathname.includes('/assets/audio/'),
+                        urlPattern: ({ url }) => url.pathname.endsWith('/assets/audio/ta/manifest.json'),
+                        handler: 'NetworkFirst',
+                        options: {
+                            cacheName: 'tamil-audio-manifest-v1',
+                            networkTimeoutSeconds: 3,
+                            expiration: {
+                                maxEntries: 5,
+                                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 Days
+                            },
+                        },
+                    },
+                    {
+                        urlPattern: ({ url }) =>
+                            url.pathname.includes('/assets/audio/') && url.pathname.endsWith('.mp3'),
                         handler: 'CacheFirst',
                         options: {
-                            cacheName: 'tamil-audio-cache-v1',
+                            cacheName: 'tamil-audio-cache-v2',
                             expiration: {
-                                maxEntries: 600,
+                                maxEntries: 1000,
                                 maxAgeSeconds: 60 * 60 * 24 * 60, // 60 Days
                             },
                         },
                     },
-                ]
+                ],
             },
             devOptions: {
-                enabled: true
-            }
-        })
+                enabled: true,
+            },
+        }),
     ],
     test: {
         environment: 'jsdom',
         globals: true,
         setupFiles: [],
-        exclude: ['node_modules', 'dist', 'test/e2e/**']
-    }
+        exclude: ['node_modules', 'dist', 'test/e2e/**'],
+    },
 }));

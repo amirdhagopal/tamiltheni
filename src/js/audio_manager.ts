@@ -1,3 +1,4 @@
+/* global __AUDIO_MANIFEST_VERSION__ */
 /**
  * Shared Audio Manager for TamilTheni
  * Handles English & Tamil pronunciation with a 3-tier fallback chain:
@@ -136,8 +137,12 @@ export const AudioManager = {
             return Promise.resolve(this.staticAudioHashes);
         }
 
-        const manifestUrl = `${this.getAudioBasePath()}/manifest.json`;
-        this.staticManifestPromise = fetch(manifestUrl)
+        const version =
+            typeof __AUDIO_MANIFEST_VERSION__ !== 'undefined' && __AUDIO_MANIFEST_VERSION__
+                ? `?v=${encodeURIComponent(__AUDIO_MANIFEST_VERSION__)}`
+                : '';
+        const manifestUrl = `${this.getAudioBasePath()}/manifest.json${version}`;
+        this.staticManifestPromise = fetch(manifestUrl, { cache: 'no-cache' })
             .then((res) => (res.ok ? (res.json() as Promise<{ hashes?: string[] }>) : { hashes: [] }))
             .then((data) => {
                 this.staticAudioHashes = new Set<string>(Array.isArray(data.hashes) ? data.hashes : []);

@@ -327,7 +327,7 @@ def main() -> None:
         ],
         help="Voice names to audition",
     )
-    parser.add_argument("--voice", default="ta-IN-Chirp3-HD-Achernar", help="Voice name for --generate")
+    parser.add_argument("--voice", default="ta-IN-Chirp3-HD-Aoede", help="Voice name for --generate")
     parser.add_argument("--rate", type=float, default=0.9, help="Speaking rate (default: 0.9)")
     parser.add_argument("--workers", type=int, default=8, help="Concurrent requests for --generate")
     args = parser.parse_args()

@@ -152,7 +152,7 @@ async function resolveManifestChain(
     return {
         id: resolvedId,
         label: raw.label || parent?.label || resolvedId,
-        title: raw.title || parent?.title || 'தமிழ்த் தேனி 2026',
+        title: raw.title || parent?.title || 'தமிழ்த் தேனி 2027',
         subtitle: raw.subtitle || parent?.subtitle || 'தமிழ்த் தேனி பயிற்சித் தளம் — Tamil Theni Practice',
         isDefault: resolvedId === DEFAULT_MANIFEST_ID,
         levels: mergedLevels,
@@ -162,13 +162,13 @@ async function resolveManifestChain(
 const FALLBACK_MASTER: ResolvedManifest = {
     id: DEFAULT_MANIFEST_ID,
     label: 'Official Published',
-    title: 'தமிழ்த் தேனி 2026',
+    title: 'தமிழ்த் தேனி 2027',
     subtitle: 'தமிழ்த் தேனி பயிற்சித் தளம் — Tamil Theni Practice',
     isDefault: true,
     levels: {
-        theni1: ['2026 - முதன்மை'],
-        theni2: ['2026 - முதன்மை'],
-        theni34: ['2026 - முதன்மை'],
+        theni1: ['2027 - முதன்மை'],
+        theni2: ['2027 - முதன்மை'],
+        theni34: ['2027 - முதன்மை'],
         theni5: ['2026 - முதன்மை', '2025 - முதன்மை', '2024 - முதன்மை'],
     },
 };

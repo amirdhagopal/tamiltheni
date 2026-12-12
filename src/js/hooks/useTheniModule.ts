@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'preact/hooks';
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } from 'preact/hooks';
 import { Utils } from '../utils';
 import { Timer } from '../timer';
 
@@ -193,9 +193,9 @@ export function useTheniModule<T extends FilterableWord>({
         return filteredWords.length > 0 && currentIndex === filteredWords.length - 1;
     }, [filteredWords.length, currentIndex]);
 
-    // Update index and revealed state when filters change
+    // Update index and revealed state synchronously on filter/shuffle change so fast subsequent input isn't overwritten
     const isInitialMount = useRef(true);
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (isInitialMount.current) {
             isInitialMount.current = false;
             return;

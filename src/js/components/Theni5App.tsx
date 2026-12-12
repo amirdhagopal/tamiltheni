@@ -1,5 +1,5 @@
 import { Fragment } from 'preact';
-import { useState, useEffect, useMemo, useCallback } from 'preact/hooks';
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback } from 'preact/hooks';
 import confetti from 'canvas-confetti';
 import { Controls } from './Controls';
 import { SpeakButton } from './SpeakButton';
@@ -150,8 +150,8 @@ export default function Theni5App() {
         return processedWords.slice(start, start + WORDS_PER_PAGE);
     }, [currentPage, processedWords]);
 
-    // Reset page on scope changes
-    useEffect(() => {
+    // Reset page synchronously on scope/shuffle changes so fast subsequent input isn't overwritten
+    useLayoutEffect(() => {
         setCurrentPage(0);
     }, [shuffle, rangeStart, rangeEnd, selectedYearRounds, selectedCategories]);
 

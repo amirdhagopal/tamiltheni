@@ -1,223 +1,303 @@
-import os
-import re
-import time
-import requests
-import urllib.parse
+#!/usr/bin/env python3
+"""Downloads and validates JPEG vocabulary images for Theni 1–4 words."""
 
-# Configuration
-SOURCE_FILE = 'src/js/theni_words.ts'
-ASSETS_DIR = 'public/assets/images/theni12'
-WIKIPEDIA_API_URL = "https://en.wikipedia.org/w/api.php"
-
-def get_words_from_source(file_path):
-    with open(file_path, 'r', encoding='utf-8') as f:
-        content = f.read()
-    
-    # Regex to find "image_word": "some word" in TS file
-    words = re.findall(r'"image_word":\s*"([^"]+)"', content)
-    
-    return list(set(words))
-
-def download_image(word, output_dir, force=False, source_preference='all', strict=False, exclude_sources=None):
-    safe_filename = "".join([c for c in word if c.isalpha() or c.isdigit() or c in (' ', '-', '_')]).rstrip()
-    safe_filename = safe_filename.replace(' ', '_')
-    file_path = os.path.join(output_dir, f"{safe_filename}.jpg")
-    
-    if not force and os.path.exists(file_path):
-        print(f"Skipping {word} (already exists)")
-        return False # Return False so we don't sleep in the main loop
-
-    print(f"Processing: {word}...")
-    
-    image_url = None
-    
-    # Common headers
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.114 Safari/537.36'
-    }
-
-    # Define source functions
-    def try_wikipedia():
-        try:
-            params = {
-                "action": "query",
-                "generator": "search",
-                "gsrsearch": word,
-                "gsrlimit": 1,
-                "prop": "pageimages",
-                "pithumbsize": 400,
-                "format": "json",
-                "origin": "*"
-            }
-            resp = requests.get(WIKIPEDIA_API_URL, params=params, headers=headers, timeout=10)
-            if 'application/json' in resp.headers.get('Content-Type', ''):
-                 data = resp.json()
-                 if "query" in data and "pages" in data["query"]:
-                    for page_id, page_data in data["query"]["pages"].items():
-                        if "thumbnail" in page_data:
-                            print(f"  Found valid Wikipedia image for {word}")
-                            return page_data["thumbnail"]["source"]
-            else:
-                 print(f"  Wikipedia returned non-JSON for {word}")
-        except Exception as e:
-            print(f"  Wikipedia error for {word}: {e}")
-        return None
-
-    def try_loremflickr():
-        sanitized_word = urllib.parse.quote(word)
-        return f"https://loremflickr.com/400/300/{sanitized_word}?lock=1"
-
-    def try_openverse():
-         try:
-            # Openverse API (free, no key required)
-            url = f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(word)}&format=json"
-            resp = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
-            if resp.status_code == 200:
-                data = resp.json()
-                if data.get('results'):
-                    print(f"  Found valid Openverse image for {word}")
-                    return data['results'][0]['url']
-         except Exception as e:
-            print(f"  Openverse error for {word}: {e}")
-         return None
-
-    def try_pollinations():
-         # Generative AI
-         sanitized_word = urllib.parse.quote(word)
-         import random
-         seed = random.randint(0, 1000)
-         return f"https://image.pollinations.ai/prompt/{sanitized_word}?width=400&height=300&nologo=true&seed={seed}"
-
-    # Determine validation strategy
-    sources = []
-    
-    import time
-    import random
-
-    # Priority logic
-    if source_preference == 'pollinations':
-        sources = [try_pollinations, try_wikipedia, try_openverse, try_loremflickr]
-    elif source_preference == 'wiki':
-        sources = [try_wikipedia, try_openverse, try_loremflickr, try_pollinations]
-    elif source_preference == 'flickr':
-        sources = [try_loremflickr, try_openverse, try_wikipedia, try_pollinations]
-    elif source_preference == 'openverse':
-        sources = [try_openverse, try_wikipedia, try_loremflickr, try_pollinations]
-    else: # 'all' / default
-        sources = [try_wikipedia, try_openverse, try_loremflickr, try_pollinations]
-        
-    if strict:
-        sources = sources[:1]
-        
-    if exclude_sources:
-        func_map = {
-            try_wikipedia: 'wiki',
-            try_loremflickr: 'flickr',
-            try_pollinations: 'pollinations'
-        }
-        sources = [s for s in sources if func_map.get(s, '') not in exclude_sources]
-
-    download_success = False
-
-    # List of User-Agents to rotate
-    user_agents = [
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.114 Safari/537.36',
-        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36',
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/605.1.15'
-    ]
-
-    for source_func in sources:
-        if download_success: break
-        
-        url = source_func()
-        if not url: continue
-        
-        # Determine strictness for retries
-        max_retries = 3 if "pollinations" not in url else 1
-        
-        for attempt in range(max_retries):
-            current_headers = headers.copy()
-            current_headers['User-Agent'] = random.choice(user_agents)
-            
-            try:
-                # Add delay before request to be nice
-                time.sleep(random.uniform(1.0, 3.0)) 
-                
-                timeout = 25 if "pollinations" in url else 15
-                resp = requests.get(url, headers=current_headers, timeout=timeout)
-                
-                if resp.status_code == 200:
-                    # OPTIMIZATION: Only overwrite if we successfully got the new image
-                    with open(file_path, 'wb') as f:
-                        f.write(resp.content)
-                    print(f"  Saved to {file_path}")
-                    download_success = True
-                    break # Break retry loop
-                
-                elif resp.status_code == 429:
-                    wait_time = (attempt + 1) * 5
-                    print(f"  Rate limited (429) on {url}. Waiting {wait_time}s...")
-                    time.sleep(wait_time)
-                    continue # Retry
-                
-                elif resp.status_code == 403:
-                    print(f"  Forbidden (403) on {url}.")
-                    # specific handling? maybe simple retry with diff UA helps?
-                    # usually 403 is persistent for a URL pattern unless UA fixes it.
-                    if attempt < max_retries - 1:
-                        time.sleep(2)
-                        continue
-                    break # Stop retrying 403s
-                
-                else:
-                    print(f"  Failed download {url} status: {resp.status_code}")
-                    break # Don't retry other errors
-                    
-            except Exception as e:
-                print(f"  Download error for {word} from {url}: {e}")
-                time.sleep(1)
-
-    return download_success
+from __future__ import annotations
 
 import argparse
+import hashlib
+import io
+import json
+import os
+import random
+import re
+import sys
+import time
+import urllib.parse
+from pathlib import Path
 
-def main():
-    parser = argparse.ArgumentParser(description='Download images for Theni 12 words.')
-    parser.add_argument('--force', action='store_true', help='Overwrite existing images')
-    parser.add_argument('--source', choices=['wiki', 'flickr', 'pollinations', 'openverse', 'all'], default='all', help='Preferred source strategy')
-    parser.add_argument('--words', nargs='+', help='Specific words to download (overrides HTML scan)')
-    parser.add_argument('--strict', action='store_true', help='Disable fallbacks (use only preferred source)')
-    parser.add_argument('--exclude', nargs='+', help='Sources to exclude (e.g. pollinations)')
-    
+import requests
+from PIL import Image, ImageOps
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+ASSETS_DIR = ROOT_DIR / "public" / "assets" / "images" / "theni12"
+WIKIPEDIA_API_URL = "https://en.wikipedia.org/w/api.php"
+COMMONS_API_URL = "https://commons.wikimedia.org/w/api.php"
+WIKIMEDIA_USER_AGENT = "TamilTheniApp/1.0 (https://github.com/amirdhagopal/tamiltheni)"
+OPENVERSE_API_URL = "https://api.openverse.org/v1/images/"
+BAD_HASH = "2090a5dc21c32952cbf8496339752bd1"
+
+sys.path.insert(0, str(ROOT_DIR / "scripts" / "data"))
+import theni14_source  # noqa: E402
+
+
+def get_safe_filename(word: str) -> str:
+    """Mirrors Utils.getSafeFilename() in src/js/utils.ts."""
+    clean = re.sub(r"[^a-zA-Z0-9 \-_]", "", word).strip()
+    clean = re.sub(r"\s+", "_", clean).lower()
+    return f"{clean}.jpg"
+
+
+def get_words_from_source() -> list[str]:
+    words = theni14_source.load_words()
+    return sorted({theni14_source.resolve(wid, entry)["image_word"] for wid, entry in words.items()})
+
+
+def validate_and_convert_jpeg(content: bytes) -> bytes | None:
+    """Validates image bytes with PIL and normalizes to a <=800px RGB JPEG."""
+    if not content or hashlib.md5(content).hexdigest() == BAD_HASH:
+        return None
+    head = content[:256].lstrip().lower()
+    if head.startswith((b"<!doctype", b"<html", b"<svg", b"<?xml")):
+        return None
+    try:
+        with Image.open(io.BytesIO(content)) as img:
+            img = ImageOps.exif_transpose(img)
+            if img.width < 100 or img.height < 100:
+                return None
+            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+                rgba = img.convert("RGBA")
+                bg = Image.new("RGB", rgba.size, (255, 255, 255))
+                bg.paste(rgba, mask=rgba.split()[-1])
+                rgb = bg
+            else:
+                rgb = img.convert("RGB")
+            rgb.thumbnail((800, 800), Image.Resampling.LANCZOS)
+            out = io.BytesIO()
+            rgb.save(out, format="JPEG", quality=85, optimize=True)
+            jpeg_bytes = out.getvalue()
+            if hashlib.md5(jpeg_bytes).hexdigest() == BAD_HASH:
+                return None
+            return jpeg_bytes
+    except Exception:
+        return None
+
+
+def _try_wikipedia(query: str) -> list[str]:
+    try:
+        params = {
+            "action": "query",
+            "generator": "search",
+            "gsrsearch": query,
+            "gsrlimit": 3,
+            "prop": "pageimages",
+            "pithumbsize": 500,
+            "format": "json",
+            "origin": "*",
+        }
+        resp = requests.get(
+            WIKIPEDIA_API_URL,
+            params=params,
+            headers={"User-Agent": WIKIMEDIA_USER_AGENT},
+            timeout=10,
+        )
+        if resp.status_code == 200 and "application/json" in resp.headers.get("Content-Type", ""):
+            pages = resp.json().get("query", {}).get("pages", {})
+            urls = []
+            for page_data in sorted(pages.values(), key=lambda p: p.get("index", 999)):
+                thumb = page_data.get("thumbnail", {}).get("source")
+                if thumb:
+                    urls.append(thumb)
+            return urls
+    except Exception as exc:
+        print(f"  Wikipedia error for {query!r}: {exc}")
+    return []
+
+
+def _try_commons(query: str) -> list[str]:
+    try:
+        params = {
+            "action": "query",
+            "generator": "search",
+            "gsrsearch": f"{query} filetype:bitmap",
+            "gsrnamespace": 6,
+            "gsrlimit": 4,
+            "prop": "imageinfo",
+            "iiprop": "url|mime",
+            "iiurlwidth": 600,
+            "format": "json",
+        }
+        resp = requests.get(
+            COMMONS_API_URL,
+            params=params,
+            headers={"User-Agent": WIKIMEDIA_USER_AGENT},
+            timeout=10,
+        )
+        if resp.status_code == 200 and "application/json" in resp.headers.get("Content-Type", ""):
+            pages = resp.json().get("query", {}).get("pages", {})
+            urls = []
+            for page_data in sorted(pages.values(), key=lambda p: p.get("index", 999)):
+                for info in page_data.get("imageinfo", []):
+                    mime = info.get("mime", "")
+                    url = info.get("thumburl") or info.get("url")
+                    if url and mime.startswith("image/") and "svg" not in mime:
+                        urls.append(url)
+            return urls
+    except Exception as exc:
+        print(f"  Wikimedia Commons error for {query!r}: {exc}")
+    return []
+
+
+def _try_openverse(query: str) -> list[str]:
+    try:
+        resp = requests.get(
+            OPENVERSE_API_URL,
+            params={"q": query, "page_size": 5},
+            headers={"User-Agent": WIKIMEDIA_USER_AGENT},
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            results = resp.json().get("results", [])
+            return [r.get("thumbnail") or r.get("url") for r in results if (r.get("thumbnail") or r.get("url"))]
+    except Exception as exc:
+        print(f"  Openverse error for {query!r}: {exc}")
+    return []
+
+
+def _try_loremflickr(query: str) -> list[str]:
+    keywords = ",".join(re.findall(r"[a-zA-Z0-9]+", query)[:3]) or "object"
+    return [f"https://loremflickr.com/400/300/{urllib.parse.quote(keywords)}?lock=1"]
+
+
+def _try_pollinations(query: str) -> list[str]:
+    prompt = urllib.parse.quote(f"clear educational illustration of {query}, simple background")
+    seed = random.randint(1, 1000)
+    return [f"https://image.pollinations.ai/prompt/{prompt}?width=400&height=300&nologo=true&seed={seed}"]
+
+
+def download_image(
+    word: str,
+    output_dir: str | Path,
+    force: bool = False,
+    source_preference: str = "all",
+    strict: bool = False,
+    exclude_sources: list[str] | None = None,
+    query: str | None = None,
+) -> bool:
+    output_path = Path(output_dir)
+    filename = get_safe_filename(word)
+    file_path = output_path / filename
+
+    if not force:
+        existing = {p.name for p in output_path.iterdir() if p.is_file()}
+        if filename in existing:
+            return False
+
+    search_query = query or word
+    print(f"Processing: {word} (query: {search_query!r}) -> {filename}", flush=True)
+
+    source_map = {
+        "wiki": _try_wikipedia,
+        "commons": _try_commons,
+        "openverse": _try_openverse,
+        "flickr": _try_loremflickr,
+        "pollinations": _try_pollinations,
+    }
+    order_map = {
+        "pollinations": ["pollinations", "wiki", "commons", "openverse", "flickr"],
+        "wiki": ["wiki", "commons", "openverse", "flickr", "pollinations"],
+        "commons": ["commons", "wiki", "openverse", "flickr", "pollinations"],
+        "flickr": ["flickr", "openverse", "wiki", "commons", "pollinations"],
+        "openverse": ["openverse", "wiki", "commons", "flickr", "pollinations"],
+        "all": ["wiki", "commons", "openverse", "flickr", "pollinations"],
+    }
+    keys = order_map.get(source_preference, order_map["all"])
+    if strict:
+        keys = keys[:1]
+    if exclude_sources:
+        excluded = set(exclude_sources)
+        keys = [k for k in keys if k not in excluded]
+
+    for key in keys:
+        urls = source_map[key](search_query)
+        for url in urls:
+            is_wikimedia = "wikimedia.org" in url or "wikipedia.org" in url
+            headers = {
+                "User-Agent": (
+                    WIKIMEDIA_USER_AGENT
+                    if is_wikimedia
+                    else "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                )
+            }
+            for attempt in range(2):
+                try:
+                    time.sleep(random.uniform(0.4, 0.8))
+                    timeout = 25 if "pollinations" in url else 15
+                    resp = requests.get(url, headers=headers, timeout=timeout)
+                    if resp.status_code == 200:
+                        jpeg_bytes = validate_and_convert_jpeg(resp.content)
+                        if jpeg_bytes:
+                            file_path.write_bytes(jpeg_bytes)
+                            print(f"  Saved {filename} ({len(jpeg_bytes)} bytes, {key})", flush=True)
+                            return True
+                        print(f"  Rejected invalid/tiny image from {key}: {url}", flush=True)
+                        break
+                    if resp.status_code == 429:
+                        wait_s = (attempt + 1) * 3
+                        print(f"  Rate limited (429) on {key}, waiting {wait_s}s...", flush=True)
+                        time.sleep(wait_s)
+                        continue
+                    print(f"  {key} HTTP {resp.status_code} for {url}", flush=True)
+                    break
+                except Exception as exc:
+                    print(f"  Download error ({key}) for {word}: {exc}", flush=True)
+                    time.sleep(0.5)
+
+    print(f"  FAILED: could not download valid image for {word!r}", flush=True)
+    return False
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Download images for Theni 1–4 words.")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing images")
+    parser.add_argument(
+        "--source",
+        choices=["wiki", "commons", "flickr", "pollinations", "openverse", "all"],
+        default="all",
+        help="Preferred source strategy",
+    )
+    parser.add_argument("--words", nargs="+", help="Specific image_word values to download")
+    parser.add_argument("--strict", action="store_true", help="Disable fallbacks (use only preferred source)")
+    parser.add_argument("--exclude", nargs="+", help="Sources to exclude (e.g. pollinations)")
+    parser.add_argument("--query-map", help="Optional JSON mapping image_word -> search query")
     args = parser.parse_args()
 
-    if not os.path.exists(SOURCE_FILE):
-        print(f"Error: {SOURCE_FILE} not found.")
-        return
-
-    if not os.path.exists(ASSETS_DIR):
-        os.makedirs(ASSETS_DIR)
-        print(f"Created directory: {ASSETS_DIR}")
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    query_map: dict[str, str] = {}
+    if args.query_map:
+        query_map = json.loads(Path(args.query_map).read_text(encoding="utf-8"))
 
     if args.words:
         words = args.words
-        print(f"Processing {len(words)} specific words provided via arguments.")
+        print(f"Processing {len(words)} specific words.")
     else:
-        words = get_words_from_source(SOURCE_FILE)
-        print(f"Found {len(words)} unique words in source file.")
-    
-    count = 0
-    for word in words:
-        # If specific words are provided, we likely want to force them, or user should use --force
-        force_download = args.force
-        
-        if download_image(word, ASSETS_DIR, force=force_download, source_preference=args.source, strict=args.strict, exclude_sources=args.exclude):
-            count += 1
-            # Only sleep if we actually downloaded something to be nice to APIs
-            time.sleep(2.0)
+        words = get_words_from_source()
+        print(f"Found {len(words)} unique image_word values in Theni 1–4 word bank.")
 
-    print(f"Finished. Downloaded/Verified {count} images.")
+    existing = {p.name for p in ASSETS_DIR.iterdir() if p.is_file()}
+    to_process = words if args.force else [w for w in words if get_safe_filename(w) not in existing]
+    print(f"Already present: {len(words) - len(to_process)} | To download: {len(to_process)}")
+
+    downloaded = 0
+    failed: list[str] = []
+    for word in to_process:
+        ok = download_image(
+            word,
+            ASSETS_DIR,
+            force=args.force,
+            source_preference=args.source,
+            strict=args.strict,
+            exclude_sources=args.exclude,
+            query=query_map.get(word),
+        )
+        if ok:
+            downloaded += 1
+        else:
+            failed.append(word)
+
+    print(f"Finished. Downloaded {downloaded}/{len(to_process)} images.")
+    if failed:
+        print(f"Failed ({len(failed)}): {failed}")
+
 
 if __name__ == "__main__":
     main()

@@ -170,15 +170,15 @@ Master source files remain the single source of truth for offline Python scripts
 
 `scripts/data/build_datasets.py` validates the source data and generates individual `(Year, Round)` JSON files plus `registry.json` mapping `"Year - Round"` labels to ASCII-safe filenames. Theni 1–4 files are flattened from the word bank and lists (same row format as before); Theni 5 files are split from `theni5_words.json`. These files are generated output — never edit them by hand:
 
-- **Theni 1–4 (`theni14`):** `2026 - முதன்மை` (800 words), `2025 - சமன்முறிவு` (1,600 words)
+- **Theni 1–4 (`theni14`):** `2027 - முதன்மை` (800 words), `2026 - முதன்மை` (800 words), `2025 - சமன்முறிவு` (1,600 words)
 - **Theni 5 (`theni5`):** `2026 / 2025 / 2024 - முதன்மை` (250 words each), `2026 - சமன்முறிவு` (283 words), `2026 - சமன்முறிவு1` (287 words), `2025 - சமன்முறிவு` (1,600 words)
 
 ### Word-List Manifests (`public/assets/data/manifests/`)
 
 Each use case or school has a lightweight manifest JSON specifying its display branding and `Year - Round` lists per Theni level:
 
-- **`master.json`** _(default — no query parameter)_: Exposes **only officially published `முதன்மை` rounds** (`800` words for Theni 1–4, `750` words / `150` pages for Theni 5) with neutral Tamil Theni branding.
-- **`peoria.json`** _(loaded via `?list=peoria`)_: Uses `"extends": "master"` to inherit official rounds automatically while adding Peoria's tie-breaker and custom rounds (`2,400` words for Theni 1–4, `2,920` words / `584` pages for Theni 5) and Peoria Tamil School branding.
+- **`master.json`** _(default — no query parameter)_: Exposes **only the active official `முதன்மை` round** (`800` words from `2027 - முதன்மை` for Theni 1–4, `750` words / `150` pages for Theni 5) with neutral Tamil Theni branding.
+- **`peoria.json`** _(loaded via `?list=peoria`)_: Uses `"extends": "master"` to inherit official rounds automatically while adding Peoria's previous official, tie-breaker, and custom rounds (`3,200` words for Theni 1–4, `2,920` words / `584` pages for Theni 5) and Peoria Tamil School branding.
 
 #### URL Selection & Navigation Propagation
 

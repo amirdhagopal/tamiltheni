@@ -5,7 +5,7 @@ import { Layout } from './layout';
 
 function init() {
     Layout.init({
-        title: 'தமிழ்த் தேனி 2026 - Theni 5',
+        title: 'தமிழ்த் தேனி 2027 - Theni 5',
         moduleLabel: 'Theni 5',
         contentHTML: '',
         timerDisplay: '01:00',

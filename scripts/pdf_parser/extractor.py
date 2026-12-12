@@ -16,56 +16,24 @@ def extract_text_from_bbox(page_fitz, bbox):
     return page_fitz.get_text("text", clip=rect).strip()
 
 def clean_text(text, is_english=True):
-    if not text: return None
-    text = text.replace('\n', ' ')
-    
-    if is_english:
-        # Remove Tamil characters from English fields
-        text = re.sub(r'[\u0B80-\u0BFF]', '', text)
-    else:
-        # Tamil field: Remove isolated combining marks
-        text = re.sub(r'(?:^|\s)[\u0BBE-\u0BD7]+', ' ', text)
-        
-        # Fix duplicate ghost consonants
-        text = re.sub(r'([\u0B83-\u0BB9])\s?\1', r'\1', text)
+    if not text:
+        return None
 
-        # Fix Ghost Initial: "ப பொருள்கள்" -> "பொருள்கள்"
-        words = text.split()
-        new_words = []
-        skip_next = False
-        
-        for idx, w in enumerate(words):
-            if skip_next:
-                skip_next = False
-                continue
-            
-            # Check if w is single char (length 1) and next word starts with same base
-            if len(w) == 1 and '\u0B83' <= w <= '\u0BB9':
-                if idx + 1 < len(words):
-                    next_word = words[idx+1]
-                    w_norm = unicodedata.normalize('NFD', w)
-                    next_norm = unicodedata.normalize('NFD', next_word)
-                    
-                    if next_norm.startswith(w_norm):
-                        continue
-            
-            new_words.append(w)
-        
-        text = " ".join(new_words)
-        
-        # Fix Split Suffixes
-        suffixes = ['லை', 'ளை', 'னை', 'ன', 'ண']
-        for suf in suffixes:
-            text = text.replace(f" {suf}", f"{suf}")
-        
-        # Specific corrections
-        text = text.replace("ப்பாளி மரம்", "பப்பாளி மரம்")
-        text = text.replace("ப்பாளிப்பழம்", "பப்பாளிப்பழம்")
-        text = text.replace("பாறுமை", "பொறுமை") # Found in sample verify
-        text = text.replace("ெபாறுமை", "பொறுமை")
+    if is_english:
+        text = text.replace("\n", " ")
+        # Remove Tamil characters from English fields
+        text = re.sub(r"[\u0B80-\u0BFF]", "", text)
+    else:
+        # Normalize decomposed Tamil two-part vowel signs (e.g. \u0bc6\u0bbe -> \u0bca)
+        text = unicodedata.normalize("NFC", text)
+        # Strip bleed combining marks separated by whitespace/start of cell
+        text = re.sub(r"(?:^|\s)[\u0BBE-\u0BD7]+", " ", text)
+        # Fix MuPDF ghost consonant duplicated before two-part vowels (ொ, ோ, ௌ)
+        text = re.sub(r"([\u0B83-\u0BB9])\n?(\1[\u0BCA-\u0BCC])", r"\2", text)
+        text = text.replace("\n", " ")
 
     # Common cleanup
-    text = re.sub(r'\s+', ' ', text)
+    text = re.sub(r"\s+", " ", text)
     return text.strip()
 
 def extract_pdf_to_csv(pdf_path, output_csv_path):

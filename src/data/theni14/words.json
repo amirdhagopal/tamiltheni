@@ -1,4 +1,12 @@
 {
+  "3-dimensional-movie": {
+    "word_en": "3-dimensional movie",
+    "word_ta": "முப்பரிமாணத் திரைப்படம்",
+    "image_word": "3d movie",
+    "sentence_en": "We wore special glasses for the <b>3-dimensional movie</b>.",
+    "sentence_ta": "<b>முப்பரிமாணத் திரைப்படம்</b> பார்க்க நாங்கள் சிறப்புக் கண்ணாடி அணிந்தோம்.",
+    "complexity": 2
+  },
   "accept": {
     "word_en": "accept",
     "word_ta": "ஆமோதி",
@@ -39,6 +47,14 @@
     "sentence_ta": "<b>அமிலமழை</b> நம் பூமிக்கு மிகக் கெடுதலானது.",
     "complexity": 2
   },
+  "acting": {
+    "word_en": "acting",
+    "word_ta": "நடிப்பு",
+    "image_word": "acting",
+    "sentence_en": "Everyone praised his natural <b>acting</b> in the film.",
+    "sentence_ta": "படத்தில் அவரது இயல்பான <b>நடிப்பு</b> அனைவராலும் பாராட்டப்பட்டது.",
+    "complexity": 1
+  },
   "active-voice": {
     "word_en": "active voice",
     "word_ta": "செய்வினை",
@@ -54,6 +70,14 @@
     "sentence_en": "The <b>actor</b> performed well in the movie.",
     "sentence_ta": "<b>நடிகர்</b> திரைப்படத்தில் மிகவும் நன்றாக நடித்தார்.",
     "complexity": 2
+  },
+  "actress": {
+    "word_en": "actress",
+    "word_ta": "நடிகை",
+    "image_word": "actress",
+    "sentence_en": "The talented <b>actress</b> won an award for her role.",
+    "sentence_ta": "சிறந்த நடிப்பிற்காக அந்த <b>நடிகை</b> விருது வென்றார்.",
+    "complexity": 1
   },
   "adaptation": {
     "word_en": "adaptation",
@@ -160,12 +184,22 @@
     "complexity": 2
   },
   "airforce": {
-    "word_en": "airforce",
     "word_ta": "விமானப் படை",
     "image_word": "airforce",
-    "sentence_en": "We read about <b>airforce</b> in our history and civics book.",
     "sentence_ta": "வரலாறு மற்றும் குடிமையியல் பாடத்தில் <b>விமானப் படை</b> பற்றிப் படித்தோம்.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "airforce",
+        "sentence_en": "We read about <b>airforce</b> in our history and civics book."
+      },
+      {
+        "from": 2027,
+        "word_en": "air force",
+        "sentence_en": "The <b>air force</b> protects the skies of our country."
+      }
+    ]
   },
   "airplane": {
     "word_en": "airplane",
@@ -345,11 +379,21 @@
   },
   "antibiotic": {
     "word_en": "antibiotic",
-    "word_ta": "நுண்ணியிர்க் கொல்லி",
     "image_word": "antibiotic",
     "sentence_en": "In medical care, knowing about <b>antibiotic</b> is very helpful.",
-    "sentence_ta": "மருத்துவத் துறையில் <b>நுண்ணியிர்க் கொல்லி</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "மருத்துவத் துறையில் <b>நுண்ணியிர்க் கொல்லி</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
+        "word_ta": "நுண்ணியிர்க் கொல்லி"
+      },
+      {
+        "from": 2027,
+        "word_ta": "நுண்ணுயிர்க் கொல்லி",
+        "sentence_ta": "மருத்துவத் துறையில் <b>நுண்ணுயிர்க் கொல்லி</b> தொற்றுகளைக் குணப்படுத்தப் பயன்படுகிறது."
+      }
+    ]
   },
   "antonym": {
     "word_en": "antonym",
@@ -368,12 +412,22 @@
     "complexity": 2
   },
   "app": {
-    "word_en": "app",
     "word_ta": "செயலி",
     "image_word": "app",
-    "sentence_en": "In modern computing, <b>app</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>செயலி</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "app",
+        "sentence_en": "In modern computing, <b>app</b> is used every day."
+      },
+      {
+        "from": 2027,
+        "word_en": "[mobile] app",
+        "sentence_en": "She opened a Tamil learning <b>mobile app</b> on her phone."
+      }
+    ]
   },
   "apple": {
     "word_en": "apple",
@@ -450,11 +504,21 @@
   },
   "archery": {
     "word_en": "archery",
-    "word_ta": "வில்விடல் (வில் வித்தை)",
     "image_word": "archery",
     "sentence_en": "In sports, <b>archery</b> requires skill and practice.",
-    "sentence_ta": "விளையாட்டுத் துறையில் <b>வில்விடல் (வில் வித்தை)</b> சிறந்த பயிற்சியைக் கொண்டது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>வில்விடல் (வில் வித்தை)</b> சிறந்த பயிற்சியைக் கொண்டது.",
+        "word_ta": "வில்விடல் (வில் வித்தை)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "வில்விடல்",
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>வில்விடல்</b> சிறந்த பயிற்சியைக் கொண்டது."
+      }
+    ]
   },
   "archipelago": {
     "word_en": "archipelago",
@@ -522,13 +586,30 @@
     "sentence_ta": "<b>கலை</b> தன்னை வெளிப்படுத்தும் ஒரு வழி.",
     "complexity": 1
   },
+  "art-direction": {
+    "word_en": "art direction",
+    "word_ta": "கலை இயக்கம்",
+    "image_word": "art direction",
+    "sentence_en": "The colorful palace set showed brilliant <b>art direction</b>.",
+    "sentence_ta": "அழகிய அரண்மனை அமைப்பு சிறந்த <b>கலை இயக்கம்</b> காட்டியது.",
+    "complexity": 2
+  },
   "artificial-intelligence": {
     "word_en": "artificial intelligence",
-    "word_ta": "செயற்கை நுண்ணறிவு",
     "image_word": "artificial intelligence",
     "sentence_en": "In modern computing, <b>artificial intelligence</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>செயற்கை நுண்ணறிவு</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_ta": "செயற்கை நுண்ணறிவு"
+      },
+      {
+        "from": 2027,
+        "word_ta": "செயற்கைநுண்ணறிவு"
+      }
+    ]
   },
   "asteroid": {
     "word_en": "asteroid",
@@ -642,6 +723,14 @@
     "sentence_ta": "வரலாறு மற்றும் குடிமையியல் பாடத்தில் <b>வழக்கறிஞர்</b> பற்றிப் படித்தோம்.",
     "complexity": 2
   },
+  "audience": {
+    "word_en": "audience",
+    "word_ta": "பார்வையாளர்கள்",
+    "image_word": "audience",
+    "sentence_en": "The <b>audience</b> clapped loudly at the end.",
+    "sentence_ta": "படம் முடிந்ததும் <b>பார்வையாளர்கள்</b> உற்சாகமாகக் கைதட்டினர்.",
+    "complexity": 1
+  },
   "aunt": {
     "word_en": "aunt",
     "word_ta": "அத்தை",
@@ -692,11 +781,21 @@
   },
   "axe": {
     "word_en": "axe",
-    "word_ta": "கோடாரி (கோடாலி)",
     "image_word": "axe",
     "sentence_en": "In agriculture, <b>axe</b> plays an important role.",
-    "sentence_ta": "வேளாண்மையில் <b>கோடாரி (கோடாலி)</b> முக்கியப் பங்கு வகிக்கிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "வேளாண்மையில் <b>கோடாரி (கோடாலி)</b> முக்கியப் பங்கு வகிக்கிறது.",
+        "word_ta": "கோடாரி (கோடாலி)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "கோடாரி",
+        "sentence_ta": "மரம் வெட்ட விவசாயி <b>கோடாரியைப்</b> பயன்படுத்துகிறார்."
+      }
+    ]
   },
   "babool-tree": {
     "word_en": "babool tree",
@@ -746,6 +845,14 @@
     "sentence_ta": "வீட்டின் <b>பின்னால்</b> தோட்டம் உள்ளது.",
     "complexity": 2
   },
+  "background-music": {
+    "word_en": "background music",
+    "word_ta": "பின்னணி இசை",
+    "image_word": "background music",
+    "sentence_en": "The gentle <b>background music</b> made the scene emotional.",
+    "sentence_ta": "மென்மையான <b>பின்னணி இசை</b> அந்தக் காட்சிக்கு உயிரூட்டியது.",
+    "complexity": 2
+  },
   "backward": {
     "word_en": "backward",
     "word_ta": "பின்னோக்கி",
@@ -784,6 +891,14 @@
     "image_word": "baggage",
     "sentence_en": "During our holiday, we enjoyed the <b>baggage</b> with family.",
     "sentence_ta": "விடுமுறை நாட்களில் குடும்பத்துடன் <b>பயண உடமைகள்</b> எங்களுக்கு மகிழ்ச்சி அளித்தது.",
+    "complexity": 1
+  },
+  "bake": {
+    "word_en": "bake",
+    "word_ta": "சுடு / அடுப்பில் வாட்டு",
+    "image_word": "bake",
+    "sentence_en": "We will <b>bake</b> chocolate cookies in the oven.",
+    "sentence_ta": "நாம் அடுப்பில் சுவையான பிஸ்கட்டுகளைச் <b>சுடுவோம்</b>.",
     "complexity": 1
   },
   "ball": {
@@ -922,6 +1037,14 @@
     "sentence_ta": "விளையாட்டுத் துறையில் <b>கூடைப்பந்தாட்டம்</b> சிறந்த பயிற்சியைக் கொண்டது.",
     "complexity": 1
   },
+  "baste": {
+    "word_en": "baste",
+    "word_ta": "தடவு",
+    "image_word": "baste",
+    "sentence_en": "<b>Baste</b> the roasted corn with melted butter.",
+    "sentence_ta": "சுட்ட சோளத்தின் மேல் உருகிய வெண்ணெயைத் <b>தடவு</b>.",
+    "complexity": 3
+  },
   "bat": {
     "word_en": "bat",
     "word_ta": "வௌவால்",
@@ -1000,6 +1123,14 @@
     "image_word": "bear",
     "sentence_en": "We saw a <b>bear</b> in its natural habitat.",
     "sentence_ta": "இயற்கைச் சூழலில் <b>கரடி</b> வாழ்வதை நாங்கள் பார்த்தோம்.",
+    "complexity": 1
+  },
+  "beat": {
+    "word_en": "beat",
+    "word_ta": "அடி",
+    "image_word": "beat",
+    "sentence_en": "<b>Beat</b> the curd smoothly using a small whisk.",
+    "sentence_ta": "தயிரைக் கட்டியில்லாமல் கரண்டியால் நன்றாக <b>அடி</b>.",
     "complexity": 1
   },
   "beauty": {
@@ -1088,6 +1219,14 @@
     "image_word": "bicycle",
     "sentence_en": "People use the <b>bicycle</b> for transportation and travel.",
     "sentence_ta": "போக்குவரத்திற்கும் பயணத்திற்கும் <b>மிதிவண்டி</b> பெரிதும் பயன்படுகிறது.",
+    "complexity": 1
+  },
+  "big-screen": {
+    "word_en": "big screen",
+    "word_ta": "பெரிய திரை",
+    "image_word": "big screen",
+    "sentence_en": "Space ships look amazing on the <b>big screen</b>.",
+    "sentence_ta": "விண்கலங்கள் <b>பெரிய திரையில்</b> பிரம்மாண்டமாகத் தெரிகின்றன.",
     "complexity": 1
   },
   "bike": {
@@ -1220,12 +1359,22 @@
     "complexity": 1
   },
   "black-board": {
-    "word_en": "black board",
     "word_ta": "கரும்பலகை",
     "image_word": "black board",
-    "sentence_en": "The <b>black board</b> is very important for our studies.",
     "sentence_ta": "வகுப்பறையில் <b>கரும்பலகை</b> முக்கியமானது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "black board",
+        "sentence_en": "The <b>black board</b> is very important for our studies."
+      },
+      {
+        "from": 2027,
+        "word_en": "blackboard",
+        "sentence_en": "Our teacher wrote the math problem on the <b>blackboard</b>."
+      }
+    ]
   },
   "black-eyed-peas": {
     "word_en": "black-eyed peas",
@@ -1281,6 +1430,14 @@
     "image_word": "blanket",
     "sentence_en": "The <b>blanket</b> is too small for the bed.",
     "sentence_ta": "<b>போர்வை</b> படுக்கைக்கு மிகச் சிறியது.",
+    "complexity": 1
+  },
+  "blend": {
+    "word_en": "blend",
+    "word_ta": "கலக்கு",
+    "image_word": "blend",
+    "sentence_en": "<b>Blend</b> the ripe mangoes with milk to make juice.",
+    "sentence_ta": "பழச்சாறு செய்யப் பழுத்த மாம்பழத்தைப் பாலுடன் <b>கலக்கு</b>.",
     "complexity": 1
   },
   "blessing": {
@@ -1411,6 +1568,14 @@
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>கொதி</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
     "complexity": 1
   },
+  "boil-cooking": {
+    "word_en": "boil",
+    "word_ta": "கொதிக்க வை",
+    "image_word": "boil",
+    "sentence_en": "<b>Boil</b> the drinking water before making tea.",
+    "sentence_ta": "தேநீர் போடுவதற்கு முன் குடிநீரைக் <b>கொதிக்க வை</b>.",
+    "complexity": 1
+  },
   "bone": {
     "word_en": "bone",
     "word_ta": "எலும்பு",
@@ -1420,12 +1585,22 @@
     "complexity": 1
   },
   "bonejoint": {
-    "word_en": "bonejoint",
     "word_ta": "எலும்பு மூட்டு",
     "image_word": "bonejoint",
-    "sentence_en": "Exercise keeps your <b>bonejoints</b> flexible.",
     "sentence_ta": "உடற்பயிற்சி உங்கள் <b>எலும்பு மூட்டுகளை</b> நெகிழ்வாக வைத்திருக்கும்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "bonejoint",
+        "sentence_en": "Exercise keeps your <b>bonejoints</b> flexible."
+      },
+      {
+        "from": 2027,
+        "word_en": "bone joint",
+        "sentence_en": "Exercise keeps every <b>bone joint</b> strong and flexible."
+      }
+    ]
   },
   "book": {
     "word_en": "book",
@@ -2045,6 +2220,14 @@
     "sentence_ta": "பிரான்ஸின் <b>தலைநகரம்</b> பாரிசு.",
     "complexity": 1
   },
+  "capital-city": {
+    "word_en": "capital city",
+    "word_ta": "தலைநகரம்",
+    "image_word": "capital",
+    "sentence_en": "Chennai is the <b>capital city</b> of Tamil Nadu.",
+    "sentence_ta": "சென்னை தமிழ்நாட்டின் <b>தலைநகரம்</b> ஆகும்.",
+    "complexity": 1
+  },
   "car": {
     "word_en": "car",
     "word_ta": "சீருந்து",
@@ -2304,11 +2487,21 @@
   },
   "chemicals": {
     "word_en": "chemicals",
-    "word_ta": "வேதிப்பொருள்",
     "image_word": "chemicals",
     "sentence_en": "Our science teacher explained the concept of <b>chemicals</b>.",
-    "sentence_ta": "அறிவியல் ஆசிரியர் <b>வேதிப்பொருள்</b> பற்றிய கருத்தைத் தெளிவாக விளக்கினார்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "அறிவியல் ஆசிரியர் <b>வேதிப்பொருள்</b> பற்றிய கருத்தைத் தெளிவாக விளக்கினார்.",
+        "word_ta": "வேதிப்பொருள்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "வேதிப்பொருட்கள்",
+        "sentence_ta": "அறிவியல் ஆசிரியர் <b>வேதிப்பொருட்கள்</b> பற்றிய கருத்தைத் தெளிவாக விளக்கினார்."
+      }
+    ]
   },
   "chemistry": {
     "word_en": "chemistry",
@@ -2320,11 +2513,21 @@
   },
   "chess": {
     "word_en": "chess",
-    "word_ta": "சதுரங்கம் (படைக்கட்டம்)",
     "image_word": "chess",
     "sentence_en": "In sports, <b>chess</b> requires skill and practice.",
-    "sentence_ta": "விளையாட்டுத் துறையில் <b>சதுரங்கம் (படைக்கட்டம்)</b> சிறந்த பயிற்சியைக் கொண்டது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>சதுரங்கம் (படைக்கட்டம்)</b> சிறந்த பயிற்சியைக் கொண்டது.",
+        "word_ta": "சதுரங்கம் (படைக்கட்டம்)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "படைக்கட்டம்",
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>படைக்கட்டம்</b> கூர்மையான சிந்தனையை வளர்க்கிறது."
+      }
+    ]
   },
   "chia-seed": {
     "word_en": "chia seed",
@@ -2398,6 +2601,22 @@
     "sentence_ta": "குழந்தைகள் <b>முயலெலி</b> பற்றி ஆர்வத்துடன் தெரிந்து கொண்டார்கள்.",
     "complexity": 2
   },
+  "chop": {
+    "word_en": "chop",
+    "word_ta": "நறுக்கு",
+    "image_word": "chop",
+    "sentence_en": "<b>Chop</b> the fresh vegetables neatly for lunch.",
+    "sentence_ta": "மதிய உணவிற்குக் காய்கறிகளைச் சீராக <b>நறுக்கு</b>.",
+    "complexity": 1
+  },
+  "choreography": {
+    "word_en": "choreography",
+    "word_ta": "நடன அமைப்பு",
+    "image_word": "choreography",
+    "sentence_en": "The festival song had energetic dance <b>choreography</b>.",
+    "sentence_ta": "திருவிழாப் பாடலில் துள்ளலான <b>நடன அமைப்பு</b> இருந்தது.",
+    "complexity": 3
+  },
   "chrysanthemum": {
     "word_en": "chrysanthemum",
     "word_ta": "சாமந்தி",
@@ -2421,6 +2640,14 @@
     "sentence_en": "Eating fresh <b>cilantro</b> is good for our health.",
     "sentence_ta": "உணவில் <b>கொத்தமல்லி</b> சேர்த்துக் கொள்வது உடல் நலத்திற்கு நல்லது.",
     "complexity": 2
+  },
+  "cinematographer": {
+    "word_en": "cinematographer",
+    "word_ta": "ஒளிப்பதிவாளர்",
+    "image_word": "cinematographer",
+    "sentence_en": "The <b>cinematographer</b> captured the sunrise over the hills.",
+    "sentence_ta": "மலைகளின் மேல் சூரிய உதயத்தை <b>ஒளிப்பதிவாளர்</b> அழகாகப் படம்பிடித்தார்.",
+    "complexity": 3
   },
   "circle": {
     "word_en": "circle",
@@ -2533,6 +2760,14 @@
     "sentence_en": "The <b>climate</b> is pleasant.",
     "sentence_ta": "தட்பவெப்ப நிலை இதமாக உள்ளது.",
     "complexity": 1
+  },
+  "climax": {
+    "word_en": "climax",
+    "word_ta": "உச்சக்கட்டம்",
+    "image_word": "climax",
+    "sentence_en": "The exciting <b>climax</b> kept the whole audience silent.",
+    "sentence_ta": "விறுவிறுப்பான <b>உச்சக்கட்டம்</b> பார்வையாளர்களை அமைதியாக்கியது.",
+    "complexity": 2
   },
   "climb-down": {
     "word_en": "climb down",
@@ -2678,6 +2913,14 @@
     "sentence_ta": "தினமும் குழந்தைகள் <b>தலை சீவு</b> என்ற செயலைச் சரியாகச் செய்கிறார்கள்.",
     "complexity": 2
   },
+  "comedy": {
+    "word_en": "comedy",
+    "word_ta": "நகைச்சுவை",
+    "image_word": "comedy",
+    "sentence_en": "Everyone laughed aloud at the clever <b>comedy</b>.",
+    "sentence_ta": "சுவையான <b>நகைச்சுவையால்</b> அரங்கம் முழுவதும் சிரித்தது.",
+    "complexity": 1
+  },
   "commander": {
     "word_en": "commander",
     "word_ta": "தளபதி",
@@ -2744,11 +2987,20 @@
   },
   "computer-mouse": {
     "word_en": "computer mouse",
-    "word_ta": "கணினிச் சுட்டி",
     "image_word": "computer mouse",
     "sentence_en": "In modern computing, <b>computer mouse</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>கணினிச் சுட்டி</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_ta": "கணினிச் சுட்டி"
+      },
+      {
+        "from": 2027,
+        "word_ta": "கணினி ச்சுட் டி"
+      }
+    ]
   },
   "concentrate": {
     "word_en": "concentrate",
@@ -2807,6 +3059,14 @@
       }
     ]
   },
+  "confusion": {
+    "word_en": "confusion",
+    "word_ta": "குழப்பம்",
+    "image_word": "confusion",
+    "sentence_en": "The tricky riddle caused a moment of <b>confusion</b>.",
+    "sentence_ta": "கடினமான புதிர் சிறிது நேரம் <b>குழப்பம்</b> ஏற்படுத்தியது.",
+    "complexity": 2
+  },
   "conjunction": {
     "word_en": "conjunction",
     "word_ta": "இணைப்புச்சொல்",
@@ -2839,6 +3099,14 @@
     "sentence_ta": "ஒரு <b>மெய்யெழுத்து</b> ஒலி எடுக்கும் எழுத்து",
     "complexity": 1
   },
+  "constitution": {
+    "word_en": "constitution",
+    "word_ta": "அரசியல் அமைப்பு",
+    "image_word": "constitution",
+    "sentence_en": "Every citizen respects the laws in the <b>constitution</b>.",
+    "sentence_ta": "ஒவ்வொரு குடிமகனும் நாட்டின் <b>அரசியல் அமைப்பு</b> சட்டத்தை மதிக்கிறார்.",
+    "complexity": 3
+  },
   "construction": {
     "word_en": "construction",
     "word_ta": "கட்டுமானம்",
@@ -2861,6 +3129,14 @@
     "image_word": "continuous rain",
     "sentence_en": "Today we learned about <b>continuous rain</b> in our weather lesson.",
     "sentence_ta": "இன்றைய வானிலைப் பாடத்தில் <b>தொடர் மழை</b> பற்றி நாங்கள் கற்றோம்.",
+    "complexity": 2
+  },
+  "conversation": {
+    "word_en": "conversation",
+    "word_ta": "உரையாடல்",
+    "image_word": "conversation",
+    "sentence_en": "A funny <b>conversation</b> between friends opened the story.",
+    "sentence_ta": "நண்பர்களின் சுவாரசியமான <b>உரையாடல்</b> கதையைத் தொடங்கி வைத்தது.",
     "complexity": 2
   },
   "cool": {
@@ -3064,12 +3340,22 @@
     "complexity": 2
   },
   "credit-card": {
-    "word_en": "Credit Card",
     "word_ta": "கடன் அட்டை",
     "image_word": "credit card",
-    "sentence_en": "In modern computing, <b>Credit Card</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>கடன் அட்டை</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "Credit Card",
+        "sentence_en": "In modern computing, <b>Credit Card</b> is used every day."
+      },
+      {
+        "from": 2027,
+        "word_en": "credit card",
+        "sentence_en": "My parents paid for the groceries with a <b>credit card</b>."
+      }
+    ]
   },
   "creeper": {
     "word_en": "creeper",
@@ -3133,6 +3419,14 @@
     "image_word": "cruise ship",
     "sentence_en": "During our holiday, we enjoyed the <b>cruise ship</b> with family.",
     "sentence_ta": "விடுமுறை நாட்களில் குடும்பத்துடன் <b>மகிழ்கலம் (உல்லாசக்கப்பல்)</b> எங்களுக்கு மகிழ்ச்சி அளித்தது.",
+    "complexity": 2
+  },
+  "crush": {
+    "word_en": "crush",
+    "word_ta": "நசுக்கு",
+    "image_word": "crush",
+    "sentence_en": "<b>Crush</b> the cardamom pods slightly to add aroma.",
+    "sentence_ta": "மணம் வர ஏலக்காயை லேசாக <b>நசுக்கு</b>.",
     "complexity": 2
   },
   "cry": {
@@ -3584,6 +3878,14 @@
     "sentence_ta": "அந்த அழகான <b>வைரம் (ஒளிக்கல்)</b> பார்ப்பதற்கு மிகவும் நேர்த்தியாக இருந்தது.",
     "complexity": 2
   },
+  "dice": {
+    "word_en": "dice",
+    "word_ta": "பொடியாக நறுக்கு",
+    "image_word": "dice",
+    "sentence_en": "<b>Dice</b> the cucumber into tiny square pieces.",
+    "sentence_ta": "வெள்ளரிக்காயைச் சிறிய துண்டுகளாகப் <b>பொடியாக நறுக்கு</b>.",
+    "complexity": 2
+  },
   "difference": {
     "word_en": "difference",
     "word_ta": "வேறுபாடு",
@@ -3608,6 +3910,14 @@
     "sentence_ta": "குடும்பத்தினர் இன்று <b>இரவு உணவு</b> ஒன்றாக சாப்பிடுவார்கள்.",
     "complexity": 1
   },
+  "director": {
+    "word_en": "director",
+    "word_ta": "இயக்குநர்",
+    "image_word": "director",
+    "sentence_en": "The <b>director</b> guides the actors during filming.",
+    "sentence_ta": "படப்பிடிப்பின்போது நடிகர்களை <b>இயக்குநர்</b> வழிநடத்துகிறார்.",
+    "complexity": 1
+  },
   "discuss": {
     "word_en": "discuss",
     "word_ta": "விவாதி",
@@ -3618,11 +3928,21 @@
   },
   "disinfectant": {
     "word_en": "disinfectant",
-    "word_ta": "கிருமி நாசினி",
     "image_word": "disinfectant",
     "sentence_en": "In medical care, knowing about <b>disinfectant</b> is very helpful.",
-    "sentence_ta": "மருத்துவத் துறையில் <b>கிருமி நாசினி</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "மருத்துவத் துறையில் <b>கிருமி நாசினி</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
+        "word_ta": "கிருமி நாசினி"
+      },
+      {
+        "from": 2027,
+        "word_ta": "தொற்றுநீக்கி",
+        "sentence_ta": "மருத்துவத் துறையில் <b>தொற்றுநீக்கி</b> தூய்மைக்கு மிகவும் அவசியம்."
+      }
+    ]
   },
   "distracted-driving": {
     "word_en": "distracted driving",
@@ -3688,6 +4008,14 @@
     "sentence_ta": "<b>ஆவணம்</b> ஆசிரியரால் கையொப்பமிடப்பட்டது.",
     "complexity": 1
   },
+  "documentary": {
+    "word_en": "documentary",
+    "word_ta": "ஆவணப்படம்",
+    "image_word": "documentary",
+    "sentence_en": "We watched a nature <b>documentary</b> about sea turtles.",
+    "sentence_ta": "கடல் ஆமைகளைப் பற்றிய இயற்கை <b>ஆவணப்படம்</b> பார்த்தோம்.",
+    "complexity": 2
+  },
   "doll": {
     "word_en": "doll",
     "word_ta": "பொம்மை",
@@ -3719,6 +4047,14 @@
     "sentence_en": "The <b>door</b> is open now.",
     "sentence_ta": "இப்போது <b>கதவு</b> திறந்து வைக்கப்பட்டுள்ளது.",
     "complexity": 1
+  },
+  "double-role-action": {
+    "word_en": "double role (action)",
+    "word_ta": "இரட்டைவேடம்",
+    "image_word": "double role",
+    "sentence_en": "The actor played twins in a fun <b>double role</b>.",
+    "sentence_ta": "நடிகர் இரட்டையர்களாக நகைச்சுவையான <b>இரட்டைவேடம்</b> ஏற்று நடித்தார்.",
+    "complexity": 2
   },
   "double-word": {
     "word_en": "double word",
@@ -3795,11 +4131,21 @@
   },
   "dress-up": {
     "word_en": "dress up",
-    "word_ta": "முடையணி",
     "image_word": "dress up",
     "sentence_en": "Every day, children learn how to <b>dress up</b> properly.",
-    "sentence_ta": "தினமும் குழந்தைகள் <b>முடையணி</b> என்ற செயலைச் சரியாகச் செய்கிறார்கள்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "தினமும் குழந்தைகள் <b>முடையணி</b> என்ற செயலைச் சரியாகச் செய்கிறார்கள்.",
+        "word_ta": "முடையணி"
+      },
+      {
+        "from": 2027,
+        "word_ta": "உடையணி",
+        "sentence_ta": "விழாவிற்குக் குழந்தைகள் அழகாக <b>உடையணிகிறார்கள்</b>."
+      }
+    ]
   },
   "drink-milk": {
     "word_en": "drink milk",
@@ -3832,6 +4178,14 @@
     "sentence_en": "Today we learned about <b>drizzle</b> in our weather lesson.",
     "sentence_ta": "இன்றைய வானிலைப் பாடத்தில் <b>தூறல்</b> பற்றி நாங்கள் கற்றோம்.",
     "complexity": 1
+  },
+  "drizzle-cooking": {
+    "word_en": "drizzle",
+    "word_ta": "லேசாக ஊற்று",
+    "image_word": "drizzle",
+    "sentence_en": "<b>Drizzle</b> sweet honey gently over the warm pancakes.",
+    "sentence_ta": "சூடான தோசையின் மேல் தேனை <b>லேசாக ஊற்று</b>.",
+    "complexity": 2
   },
   "drongo": {
     "word_en": "drongo",
@@ -4041,6 +4395,14 @@
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>மின்னணு வணிகம்</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
     "complexity": 2
   },
+  "education-department": {
+    "word_en": "education department",
+    "word_ta": "கல்வித்துறை",
+    "image_word": "education department",
+    "sentence_en": "The <b>education department</b> plans school books and exams.",
+    "sentence_ta": "<b>கல்வித்துறை</b> பள்ளிப் பாடநூல்களையும் தேர்வுகளையும் திட்டமிடுகிறது.",
+    "complexity": 2
+  },
   "eel": {
     "word_en": "eel",
     "word_ta": "விலாங்கு மீன்",
@@ -4083,11 +4445,21 @@
   },
   "elbow-pads": {
     "word_en": "elbow pads",
-    "word_ta": "முழங்கை பட்டைகள்",
     "image_word": "elbow pads",
     "sentence_en": "In sports, <b>elbow pads</b> requires skill and practice.",
-    "sentence_ta": "விளையாட்டுத் துறையில் <b>முழங்கை பட்டைகள்</b> சிறந்த பயிற்சியைக் கொண்டது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>முழங்கை பட்டைகள்</b> சிறந்த பயிற்சியைக் கொண்டது.",
+        "word_ta": "முழங்கை பட்டைகள்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "முழங்கைப் பட்டைகள்",
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>முழங்கைப் பட்டைகள்</b> பாதுகாப்பிற்கு உதவுகின்றன."
+      }
+    ]
   },
   "elder": {
     "word_en": "elder",
@@ -4516,19 +4888,39 @@
   },
   "farm": {
     "word_en": "farm",
-    "word_ta": "பண்ணை",
     "image_word": "farm",
     "sentence_en": "In agriculture, <b>farm</b> plays an important role.",
-    "sentence_ta": "வேளாண்மையில் <b>பண்ணை</b> முக்கியப் பங்கு வகிக்கிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "வேளாண்மையில் <b>பண்ணை</b> முக்கியப் பங்கு வகிக்கிறது.",
+        "word_ta": "பண்ணை"
+      },
+      {
+        "from": 2027,
+        "word_ta": "வேளாண் பண்ணை",
+        "sentence_ta": "வேளாண்மையில் <b>வேளாண் பண்ணை</b> முக்கியப் பங்கு வகிக்கிறது."
+      }
+    ]
   },
   "farm-animals-cattle": {
-    "word_en": "farm animals/cattle",
     "word_ta": "கால்நடை",
     "image_word": "farm animals/cattle",
-    "sentence_en": "In agriculture, <b>farm animals/cattle</b> plays an important role.",
     "sentence_ta": "வேளாண்மையில் <b>கால்நடை</b> முக்கியப் பங்கு வகிக்கிறது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "farm animals/cattle",
+        "sentence_en": "In agriculture, <b>farm animals/cattle</b> plays an important role."
+      },
+      {
+        "from": 2027,
+        "word_en": "farm animal",
+        "sentence_en": "A cow is a helpful <b>farm animal</b>."
+      }
+    ]
   },
   "farmer": {
     "word_en": "farmer",
@@ -4667,12 +5059,22 @@
     "complexity": 1
   },
   "ficus-glomata": {
-    "word_en": "ficus glomata",
     "word_ta": "அத்திப்பூ",
     "image_word": "ficus glomata",
-    "sentence_en": "The <b>ficus glomata</b> bloomed brightly in the garden.",
     "sentence_ta": "தோட்டத்தில் <b>அத்திப்பூ</b> அழகாகப் பூத்திருந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "ficus glomata",
+        "sentence_en": "The <b>ficus glomata</b> bloomed brightly in the garden."
+      },
+      {
+        "from": 2027,
+        "word_en": "fig flower",
+        "sentence_en": "The tiny <b>fig flower</b> grows hidden inside the fruit."
+      }
+    ]
   },
   "fig": {
     "word_en": "fig",
@@ -4714,6 +5116,14 @@
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>கோப்புஇணைப்பு</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
     "complexity": 2
   },
+  "finance-department": {
+    "word_en": "finance department",
+    "word_ta": "நிதித்துறை",
+    "image_word": "finance department",
+    "sentence_en": "The <b>finance department</b> prepares the country's annual budget.",
+    "sentence_ta": "<b>நிதித்துறை</b> நாட்டின் ஆண்டு வரவு செலவுத் திட்டத்தைத் தயாரிக்கிறது.",
+    "complexity": 2
+  },
   "find": {
     "word_en": "find",
     "word_ta": "தேடு",
@@ -4740,11 +5150,21 @@
   },
   "fingerprint": {
     "word_en": "fingerprint",
-    "word_ta": "கைரேகை",
     "image_word": "fingerprint",
     "sentence_en": "The police took her <b>fingerprint</b> at the crime scene.",
-    "sentence_ta": "காவல்துறை குற்ற இடத்தில் அவள் <b>கைரேகை</b>யைப் பதிவு செய்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "காவல்துறை குற்ற இடத்தில் அவள் <b>கைரேகை</b>யைப் பதிவு செய்தது.",
+        "word_ta": "கைரேகை"
+      },
+      {
+        "from": 2027,
+        "word_ta": "விரல் ரேகை",
+        "sentence_ta": "காவல்துறை குற்ற இடத்தில் அவள் <b>விரல் ரேகையைப்</b> பதிவு செய்தது."
+      }
+    ]
   },
   "fire": {
     "word_en": "fire",
@@ -4836,11 +5256,21 @@
   },
   "flame-gloriosa-lily": {
     "word_en": "flame/gloriosa lily",
-    "word_ta": "செங்காந்தள் (காந்தள்)",
     "image_word": "flame/gloriosa lily",
     "sentence_en": "The <b>flame/gloriosa lily</b> bloomed brightly in the garden.",
-    "sentence_ta": "தோட்டத்தில் <b>செங்காந்தள் (காந்தள்)</b> அழகாகப் பூத்திருந்தது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "தோட்டத்தில் <b>செங்காந்தள் (காந்தள்)</b> அழகாகப் பூத்திருந்தது.",
+        "word_ta": "செங்காந்தள் (காந்தள்)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "செங்காந்தள்",
+        "sentence_ta": "தோட்டத்தில் <b>செங்காந்தள்</b> அழகாகப் பூத்திருந்தது."
+      }
+    ]
   },
   "flamingo": {
     "word_en": "flamingo",
@@ -4857,6 +5287,14 @@
     "sentence_en": "Flax seeds are good for health.",
     "sentence_ta": "<b>ஆளி விதைகள்</b> உடல் நலத்திற்கு நல்லது.",
     "complexity": 2
+  },
+  "flip": {
+    "word_en": "flip",
+    "word_ta": "புரட்டு",
+    "image_word": "flip",
+    "sentence_en": "<b>Flip</b> the dosa carefully when the bottom turns brown.",
+    "sentence_ta": "அடிப்பகுதி வெந்ததும் தோசையைக் கவனமாகப் <b>புரட்டு</b>.",
+    "complexity": 1
   },
   "flood": {
     "word_en": "flood",
@@ -4988,19 +5426,38 @@
   },
   "food-delivery": {
     "word_en": "food delivery",
-    "word_ta": "சேர்ப்பனை",
     "image_word": "food delivery",
     "sentence_en": "In modern computing, <b>food delivery</b> is used every day.",
-    "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>சேர்ப்பனை</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>சேர்ப்பனை</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
+        "word_ta": "சேர்ப்பனை"
+      },
+      {
+        "from": 2027,
+        "word_ta": "[உணவு] சேர்ப்பனை",
+        "sentence_ta": "இணைய வழி <b>உணவு சேர்ப்பனை</b> மூலம் வீட்டிற்கு உணவு வருகிறது."
+      }
+    ]
   },
   "food-takeout": {
     "word_en": "food takeout",
-    "word_ta": "எடுப்பு (சாப்பாடு)",
     "image_word": "food takeout",
     "sentence_en": "In modern computing, <b>food takeout</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>எடுப்பு (சாப்பாடு)</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_ta": "எடுப்பு (சாப்பாடு)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "எடுப்பு [சாப்பாடு]"
+      }
+    ]
   },
   "foot": {
     "word_en": "foot",
@@ -5219,21 +5676,37 @@
     "complexity": 2
   },
   "fruit-juice": {
-    "word_en": "Fruit Juice",
     "word_ta": "பழச்சாறு",
-    "sentence_en": "<b>Fruit Juice</b> is a healthy drink.",
     "sentence_ta": "<b>பழச்சாறு</b> ஒரு ஆரோக்கியமான பானம் ஆகும்.",
     "complexity": 1,
     "versions": [
       {
         "from": 2025,
-        "image_word": "fruit juice"
+        "image_word": "fruit juice",
+        "word_en": "Fruit Juice",
+        "sentence_en": "<b>Fruit Juice</b> is a healthy drink."
       },
       {
         "from": 2026,
-        "image_word": "Fruit Juice"
+        "image_word": "Fruit Juice",
+        "word_en": "Fruit Juice",
+        "sentence_en": "<b>Fruit Juice</b> is a healthy drink."
+      },
+      {
+        "from": 2027,
+        "word_en": "fruit juice",
+        "image_word": "fruit juice",
+        "sentence_en": "<b>Fruit juice</b> is a healthy drink."
       }
     ]
+  },
+  "fry": {
+    "word_en": "fry",
+    "word_ta": "வறு",
+    "image_word": "fry",
+    "sentence_en": "<b>Fry</b> the crispy snacks until they turn golden.",
+    "sentence_ta": "மொறுமொறுப்பான பலகாரத்தைப் பொன்னிறமாகும் வரை <b>வறு</b>.",
+    "complexity": 1
   },
   "full-pant": {
     "word_en": "full pant",
@@ -5299,13 +5772,31 @@
     "sentence_ta": "உணவில் <b>பூண்டு</b> சேர்த்துக் கொள்வது உடல் நலத்திற்கு நல்லது.",
     "complexity": 1
   },
+  "garnish": {
+    "word_en": "garnish",
+    "word_ta": "உணவு அலங்கரி",
+    "image_word": "garnish",
+    "sentence_en": "<b>Garnish</b> the dish with fresh coriander leaves.",
+    "sentence_ta": "புதிய கொத்தமல்லி இலைகளால் <b>உணவு அலங்கரி</b>.",
+    "complexity": 2
+  },
   "gas": {
     "word_en": "gas",
-    "word_ta": "வளி",
     "image_word": "gas",
     "sentence_en": "Our science teacher explained the concept of <b>gas</b>.",
-    "sentence_ta": "அறிவியல் ஆசிரியர் <b>வளி</b> பற்றிய கருத்தைத் தெளிவாக விளக்கினார்.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "அறிவியல் ஆசிரியர் <b>வளி</b> பற்றிய கருத்தைத் தெளிவாக விளக்கினார்.",
+        "word_ta": "வளி"
+      },
+      {
+        "from": 2027,
+        "word_ta": "வாயு",
+        "sentence_ta": "அறிவியல் ஆசிரியர் <b>வாயு</b> பற்றிய கருத்தைத் தெளிவாக விளக்கினார்."
+      }
+    ]
   },
   "gas-station": {
     "word_en": "gas station",
@@ -5391,11 +5882,21 @@
   },
   "giddiness": {
     "word_en": "giddiness",
-    "word_ta": "தலை சுற்றல்",
     "image_word": "giddiness",
     "sentence_en": "In medical care, knowing about <b>giddiness</b> is very helpful.",
-    "sentence_ta": "மருத்துவத் துறையில் <b>தலை சுற்றல்</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "மருத்துவத் துறையில் <b>தலை சுற்றல்</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
+        "word_ta": "தலை சுற்றல்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "தலைச்சுற்றல்",
+        "sentence_ta": "வெயிலில் நின்றதால் அவனுக்குத் <b>தலைச்சுற்றல்</b> ஏற்பட்டது."
+      }
+    ]
   },
   "gift": {
     "word_en": "gift",
@@ -5686,6 +6187,14 @@
     "sentence_ta": "இயற்கையில் உள்ள <b>புல்</b> பார்ப்பதற்கு மிகவும் அழகாக இருந்தது.",
     "complexity": 1
   },
+  "grate": {
+    "word_en": "grate",
+    "word_ta": "துருவு",
+    "image_word": "grate",
+    "sentence_en": "<b>Grate</b> the fresh carrots for the sweet pudding.",
+    "sentence_ta": "பாயசம் செய்யப் புதிய கேரட்டை நன்றாகத் <b>துருவு</b>.",
+    "complexity": 2
+  },
   "gravity": {
     "word_en": "gravity",
     "word_ta": "புவியீர்ப்பு",
@@ -5764,6 +6273,14 @@
     "image_word": "greeting card",
     "sentence_en": "She gave him a lovely <b>greeting card</b>.",
     "sentence_ta": "அவள் அவருக்கு ஒரு அழகான <b>வாழ்த்து அட்டை</b> கொடுத்தாள்.",
+    "complexity": 2
+  },
+  "grill": {
+    "word_en": "grill",
+    "word_ta": "தணலில் வாட்டு",
+    "image_word": "grill",
+    "sentence_en": "They <b>grill</b> sweet corn on hot charcoal.",
+    "sentence_ta": "அவர்கள் சோளத்தைத் <b>தணலில் வாட்டுகிறார்கள்</b>.",
     "complexity": 2
   },
   "groom": {
@@ -5959,12 +6476,22 @@
     "complexity": 2
   },
   "hand-kerchief": {
-    "word_en": "hand-kerchief",
     "word_ta": "கைக்குட்டை",
     "image_word": "hand-kerchief",
-    "sentence_en": "The traditional <b>hand-kerchief</b> looked very neat and graceful.",
     "sentence_ta": "அந்த அழகான <b>கைக்குட்டை</b> பார்ப்பதற்கு மிகவும் நேர்த்தியாக இருந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "hand-kerchief",
+        "sentence_en": "The traditional <b>hand-kerchief</b> looked very neat and graceful."
+      },
+      {
+        "from": 2027,
+        "word_en": "handkerchief",
+        "sentence_en": "He folded a clean <b>handkerchief</b> into his pocket."
+      }
+    ]
   },
   "handbag": {
     "word_en": "handbag",
@@ -6021,6 +6548,14 @@
     "sentence_en": "<b>Hard-sounding consonant</b>s are called Vallinam.",
     "sentence_ta": "<b>வல்லின</b> எழுத்துக்கள் கடினமான ஒலியை உடையவை.",
     "complexity": 1
+  },
+  "hardware": {
+    "word_en": "hardware",
+    "word_ta": "வன்பொருள்",
+    "image_word": "hardware",
+    "sentence_en": "The keyboard and monitor are parts of computer <b>hardware</b>.",
+    "sentence_ta": "விசைப்பலகையும் திரையும் கணினியின் <b>வன்பொருள்</b> பாகங்கள் ஆகும்.",
+    "complexity": 2
   },
   "harvest": {
     "word_en": "harvest",
@@ -6190,6 +6725,14 @@
     "sentence_ta": "நான் உங்களுக்கு <b>இங்கே</b> உதவ முடியும்.",
     "complexity": 2
   },
+  "hero-protagonist": {
+    "word_en": "hero (protagonist)",
+    "word_ta": "கதாநாயகன்",
+    "image_word": "hero",
+    "sentence_en": "The brave <b>hero</b> helped everyone in his town.",
+    "sentence_ta": "துணிச்சலான <b>கதாநாயகன்</b> ஊர் மக்களுக்கு உதவினார்.",
+    "complexity": 1
+  },
   "hexagon": {
     "word_en": "hexagon",
     "word_ta": "அறுகோணம்",
@@ -6288,11 +6831,21 @@
   },
   "hockey": {
     "word_en": "hockey",
-    "word_ta": "வளைதடிப் பந்தாட்டம்",
     "image_word": "hockey",
     "sentence_en": "In sports, <b>hockey</b> requires skill and practice.",
-    "sentence_ta": "விளையாட்டுத் துறையில் <b>வளைதடிப் பந்தாட்டம்</b> சிறந்த பயிற்சியைக் கொண்டது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>வளைதடிப் பந்தாட்டம்</b> சிறந்த பயிற்சியைக் கொண்டது.",
+        "word_ta": "வளைதடிப் பந்தாட்டம்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "வளைத்தடிப் பந்தாட்டம்",
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>வளைத்தடிப் பந்தாட்டம்</b> சிறந்த பயிற்சியைக் கொண்டது."
+      }
+    ]
   },
   "holiday": {
     "word_en": "holiday",
@@ -6310,13 +6863,31 @@
     "sentence_ta": "நான் பள்ளி முடிந்து <b>இல்லத்திற்குச்</b> செல்வேன்.",
     "complexity": 2
   },
+  "home-theater": {
+    "word_en": "home theater",
+    "word_ta": "வீட்டுத் திரையரங்கம்",
+    "image_word": "home theater",
+    "sentence_en": "We watched old classics in our cozy <b>home theater</b>.",
+    "sentence_ta": "எங்கள் <b>வீட்டுத் திரையரங்கம்</b> பழைய படங்களைப் பார்க்க வசதியாக உள்ளது.",
+    "complexity": 2
+  },
   "home-work": {
-    "word_en": "home work",
     "word_ta": "வீட்டுப்பாடம்",
     "image_word": "home work",
-    "sentence_en": "I have to do my <b>home work</b> tonight.",
     "sentence_ta": "நான் இப்போது <b>வீட்டுப்பாடம்</b> செய்ய வேண்டும்.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "home work",
+        "sentence_en": "I have to do my <b>home work</b> tonight."
+      },
+      {
+        "from": 2027,
+        "word_en": "homework",
+        "sentence_en": "I have to finish my <b>homework</b> before dinner."
+      }
+    ]
   },
   "homeland": {
     "word_en": "homeland",
@@ -6673,12 +7244,22 @@
     "complexity": 2
   },
   "indian-rose-chestnut": {
-    "word_en": "Indian Rose Chestnut",
     "word_ta": "நாகப்பூ",
     "image_word": "indian rose chestnut",
-    "sentence_en": "The <b>Indian Rose Chestnut</b> bloomed brightly in the garden.",
     "sentence_ta": "தோட்டத்தில் <b>நாகப்பூ</b> அழகாகப் பூத்திருந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "Indian Rose Chestnut",
+        "sentence_en": "The <b>Indian Rose Chestnut</b> bloomed brightly in the garden."
+      },
+      {
+        "from": 2027,
+        "word_en": "Indian Rose Chestnut flower",
+        "sentence_en": "The fragrant <b>Indian Rose Chestnut flower</b> bloomed in the garden."
+      }
+    ]
   },
   "indian-tulip": {
     "word_en": "indian tulip",
@@ -6753,12 +7334,22 @@
     "complexity": 1
   },
   "install": {
-    "word_en": "install",
     "word_ta": "நிறுவல்",
     "image_word": "install",
-    "sentence_en": "In modern computing, <b>install</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>நிறுவல்</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "install",
+        "sentence_en": "In modern computing, <b>install</b> is used every day."
+      },
+      {
+        "from": 2027,
+        "word_en": "install [app]",
+        "sentence_en": "You can <b>install</b> this learning app in one minute."
+      }
+    ]
   },
   "instant": {
     "word_en": "instant",
@@ -6912,6 +7503,14 @@
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>சொறி</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
     "complexity": 2
   },
+  "ixora": {
+    "word_en": "ixora",
+    "word_ta": "வெட்சிப்பூ",
+    "image_word": "ixora",
+    "sentence_en": "Bright red <b>ixora</b> flowers bloomed near the gate.",
+    "sentence_ta": "வாசலுக்கு அருகே சிவப்பு நிற <b>வெட்சிப்பூக்கள்</b> பூத்திருந்தன.",
+    "complexity": 2
+  },
   "jack-tree": {
     "word_en": "jack tree",
     "word_ta": "பலாமரம்",
@@ -6919,6 +7518,14 @@
     "sentence_en": "The <b>jackfruit tree</b> is very tall and strong.",
     "sentence_ta": "<b>பலாமரம்</b> மிக உயரமான மற்றும் வலிமையான மரம்.",
     "complexity": 2
+  },
+  "jacket": {
+    "word_en": "jacket",
+    "word_ta": "மேலங்கி",
+    "image_word": "jacket",
+    "sentence_en": "Wear a warm <b>jacket</b> when it snows outside.",
+    "sentence_ta": "வெளியே பனி பெய்யும்போது கதகதப்பான <b>மேலங்கி</b> அணிந்து செல்.",
+    "complexity": 1
   },
   "jackfruit": {
     "word_en": "jackfruit",
@@ -7168,6 +7775,14 @@
     "sentence_ta": "<b>பசலிப்பழம்</b> ஒரு சிறிய பச்சை நிற பழம்.",
     "complexity": 2
   },
+  "knead": {
+    "word_en": "knead",
+    "word_ta": "பிசை",
+    "image_word": "knead",
+    "sentence_en": "<b>Knead</b> the wheat flour into a soft dough.",
+    "sentence_ta": "கோதுமை மாவை மென்மையாகப் <b>பிசை</b>.",
+    "complexity": 2
+  },
   "knee": {
     "word_en": "knee",
     "word_ta": "முழங்கால்",
@@ -7394,11 +8009,21 @@
   },
   "lemonade": {
     "word_en": "lemonade",
-    "word_ta": "எலுமிச்சை பானம்",
     "image_word": "lemonade",
     "sentence_en": "I'm drinking <b>lemonade</b> on a hot summer day.",
-    "sentence_ta": "நான் வெப்பமான கோடை நாளில் <b>எலுமிச்சை பானத்தை</b> குடிக்கிறேன்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "நான் வெப்பமான கோடை நாளில் <b>எலுமிச்சை பானத்தை</b> குடிக்கிறேன்.",
+        "word_ta": "எலுமிச்சை பானம்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "எலுமிச்சைப் பானம்",
+        "sentence_ta": "நான் வெப்பமான கோடை நாளில் <b>எலுமிச்சைப் பானம்</b> குடிக்கிறேன்."
+      }
+    ]
   },
   "lend": {
     "word_en": "lend",
@@ -7546,12 +8171,22 @@
     "complexity": 1
   },
   "like-computers": {
-    "word_en": "like",
     "word_ta": "விருப்பம்",
     "image_word": "like_online",
-    "sentence_en": "In modern computing, <b>like</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>விருப்பம்</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "like",
+        "sentence_en": "In modern computing, <b>like</b> is used every day."
+      },
+      {
+        "from": 2027,
+        "word_en": "like [post]",
+        "sentence_en": "Many friends <b>like</b> my drawing post online."
+      }
+    ]
   },
   "lily": {
     "word_en": "lily",
@@ -7563,11 +8198,21 @@
   },
   "lion": {
     "word_en": "lion",
-    "word_ta": "அரிமா (சிங்கம்)",
     "image_word": "lion",
     "sentence_en": "We saw a <b>lion</b> in its natural habitat.",
-    "sentence_ta": "இயற்கைச் சூழலில் <b>அரிமா (சிங்கம்)</b> வாழ்வதை நாங்கள் பார்த்தோம்.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "இயற்கைச் சூழலில் <b>அரிமா (சிங்கம்)</b> வாழ்வதை நாங்கள் பார்த்தோம்.",
+        "word_ta": "அரிமா (சிங்கம்)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "சிங்கம்",
+        "sentence_ta": "இயற்கைச் சூழலில் <b>சிங்கம்</b> வாழ்வதை நாங்கள் பார்த்தோம்."
+      }
+    ]
   },
   "lip": {
     "word_en": "lip",
@@ -7610,12 +8255,22 @@
     "complexity": 2
   },
   "livestock-farm": {
-    "word_en": "livestock farm",
     "word_ta": "கால்நடைப் பண்ணை",
     "image_word": "livestock farm",
-    "sentence_en": "In agriculture, <b>livestock farm</b> plays an important role.",
     "sentence_ta": "வேளாண்மையில் <b>கால்நடைப் பண்ணை</b> முக்கியப் பங்கு வகிக்கிறது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "livestock farm",
+        "sentence_en": "In agriculture, <b>livestock farm</b> plays an important role."
+      },
+      {
+        "from": 2027,
+        "word_en": "ranch",
+        "sentence_en": "Many cows and horses live on that large <b>ranch</b>."
+      }
+    ]
   },
   "lizard": {
     "word_en": "lizard",
@@ -7698,12 +8353,22 @@
     "complexity": 2
   },
   "loud-speaker": {
-    "word_en": "loud speaker",
     "word_ta": "ஒலிபெருக்கி",
     "image_word": "loud speaker",
-    "sentence_en": "The <b>loud speaker</b> was very clear and loud.",
     "sentence_ta": "<b>ஒலிபெருக்கியின்</b> சத்தம் தெளிவாக இருந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "loud speaker",
+        "sentence_en": "The <b>loud speaker</b> was very clear and loud."
+      },
+      {
+        "from": 2027,
+        "word_en": "loudspeaker",
+        "sentence_en": "The school announcement on the <b>loudspeaker</b> was very clear."
+      }
+    ]
   },
   "love": {
     "word_en": "love",
@@ -7763,12 +8428,22 @@
     "complexity": 2
   },
   "lungs": {
-    "word_en": "lungs",
     "word_ta": "நுரையீரல்",
     "image_word": "lungs",
-    "sentence_en": "The <b>lungs</b> are essential for our breathing process.",
     "sentence_ta": "நாம் சுவாசிக்க <b>நுரையீரல்</b> அவசியம்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "lungs",
+        "sentence_en": "The <b>lungs</b> are essential for our breathing process."
+      },
+      {
+        "from": 2027,
+        "word_en": "lung",
+        "sentence_en": "Each <b>lung</b> helps us breathe fresh air."
+      }
+    ]
   },
   "lychee": {
     "word_en": "lychee",
@@ -7786,6 +8461,14 @@
         "word_ta": "விலச்சிப்பழம்"
       }
     ]
+  },
+  "lyricist": {
+    "word_en": "lyricist",
+    "word_ta": "பாடலாசிரியர்",
+    "image_word": "lyricist",
+    "sentence_en": "The <b>lyricist</b> wrote meaningful Tamil lines for the song.",
+    "sentence_ta": "<b>பாடலாசிரியர்</b> பாடலுக்குப் பொருள் நிறைந்த வரிகளை எழுதினார்.",
+    "complexity": 2
   },
   "macaw": {
     "word_en": "macaw",
@@ -7891,6 +8574,14 @@
     "sentence_ta": "தோட்டத்தில் <b>செண்டிகைப்பூ</b> அழகாகப் பூத்திருந்தது.",
     "complexity": 2
   },
+  "marinate": {
+    "word_en": "marinate",
+    "word_ta": "பிசறி ஊற வை",
+    "image_word": "marinate",
+    "sentence_en": "<b>Marinate</b> the paneer cubes with spices for an hour.",
+    "sentence_ta": "பனீர் துண்டுகளை மசாலாவில் ஒரு மணி நேரம் <b>பிசறி ஊற வை</b>.",
+    "complexity": 3
+  },
   "marital-chain": {
     "word_en": "marital chain",
     "word_ta": "தாலிச்சரடு",
@@ -7915,6 +8606,14 @@
     "sentence_ta": "'அவன்' என்பது <b>ஆண்பால்</b> சொல்.",
     "complexity": 2
   },
+  "mash": {
+    "word_en": "mash",
+    "word_ta": "மசி",
+    "image_word": "mash",
+    "sentence_en": "<b>Mash</b> the boiled potatoes with a fork.",
+    "sentence_ta": "வேகவைத்த உருளைக்கிழங்கைக் கரண்டியால் நன்றாக <b>மசி</b>.",
+    "complexity": 1
+  },
   "mat": {
     "word_en": "mat",
     "word_ta": "பாய்",
@@ -7933,11 +8632,21 @@
   },
   "maternity": {
     "word_en": "maternity",
-    "word_ta": "மகபேறு",
     "image_word": "maternity",
     "sentence_en": "In medical care, knowing about <b>maternity</b> is very helpful.",
-    "sentence_ta": "மருத்துவத் துறையில் <b>மகபேறு</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "மருத்துவத் துறையில் <b>மகபேறு</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
+        "word_ta": "மகபேறு"
+      },
+      {
+        "from": 2027,
+        "word_ta": "மகப்பேறு",
+        "sentence_ta": "மருத்துவமனையில் <b>மகப்பேறு</b> பிரிவு தாய்மார்களுக்கு உதவுகிறது."
+      }
+    ]
   },
   "me": {
     "word_en": "me",
@@ -7946,6 +8655,14 @@
     "sentence_en": "Please give the book to <b>me</b>.",
     "sentence_ta": "தயவுசெய்து அந்தப் புத்தகத்தை <b>எனக்கு</b> கொடுங்கள்.",
     "complexity": 1
+  },
+  "measure": {
+    "word_en": "measure",
+    "word_ta": "அளந்து எடு",
+    "image_word": "measure",
+    "sentence_en": "<b>Measure</b> two cups of rice for the family meal.",
+    "sentence_ta": "குடும்ப உணவிற்கு இரண்டு குவளை அரிசியை <b>அளந்து எடு</b>.",
+    "complexity": 2
   },
   "meat": {
     "word_en": "meat",
@@ -7995,13 +8712,31 @@
     "sentence_ta": "மருத்துவத் துறையில் <b>மருந்து</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
     "complexity": 1
   },
+  "melt": {
+    "word_en": "melt",
+    "word_ta": "உருக்கு",
+    "image_word": "melt",
+    "sentence_en": "<b>Melt</b> a spoon of butter in the warm pan.",
+    "sentence_ta": "சூடான வாணலியில் ஒரு கரண்டி வெண்ணெயை <b>உருக்கு</b>.",
+    "complexity": 1
+  },
   "meme": {
     "word_en": "meme",
-    "word_ta": "நகைப்பழகை",
     "image_word": "meme",
     "sentence_en": "In modern computing, <b>meme</b> is used every day.",
-    "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>நகைப்பழகை</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>நகைப்பழகை</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
+        "word_ta": "நகைப்பழகை"
+      },
+      {
+        "from": 2027,
+        "word_ta": "நகைப்பழிகை",
+        "sentence_ta": "இணையத்தில் சிரிப்பூட்டும் <b>நகைப்பழிகைகளைப்</b> பலர் பகிர்கிறார்கள்."
+      }
+    ]
   },
   "memorize": {
     "word_en": "memorize",
@@ -8130,6 +8865,14 @@
     "sentence_en": "<b>Millet</b> is an important crop for farmers.",
     "sentence_ta": "சிறுதானியம் விவசாயிகளுக்கு முக்கியமான பயிர்.",
     "complexity": 2
+  },
+  "mince": {
+    "word_en": "mince",
+    "word_ta": "துண்டு துண்டாக நறுக்கு",
+    "image_word": "mince",
+    "sentence_en": "<b>Mince</b> the garlic cloves very finely before cooking.",
+    "sentence_ta": "சமைப்பதற்கு முன் பூண்டைத் <b>துண்டு துண்டாக நறுக்கு</b>.",
+    "complexity": 3
   },
   "minister": {
     "word_en": "minister",
@@ -8380,6 +9123,70 @@
     "sentence_ta": "இயற்கைச் சூழலில் <b>எலி</b> வாழ்வதை நாங்கள் பார்த்தோம்.",
     "complexity": 1
   },
+  "movie": {
+    "word_en": "movie",
+    "word_ta": "திரைப்படம்",
+    "image_word": "movie",
+    "sentence_en": "Our family watched a comedy <b>movie</b> last weekend.",
+    "sentence_ta": "கடந்த வார இறுதியில் எங்கள் குடும்பத்தோடு நகைச்சுவைத் <b>திரைப்படம்</b> பார்த்தோம்.",
+    "complexity": 1
+  },
+  "movie-character": {
+    "word_en": "movie character",
+    "word_ta": "கதாபாத்திரம்",
+    "image_word": "movie character",
+    "sentence_en": "My favorite <b>movie character</b> is a brave young explorer.",
+    "sentence_ta": "எனக்குப் பிடித்த <b>கதாபாத்திரம்</b> ஒரு துணிச்சலான சிறுவன்.",
+    "complexity": 2
+  },
+  "movie-clip": {
+    "word_en": "movie clip",
+    "word_ta": "படத்துண்டு",
+    "image_word": "movie clip",
+    "sentence_en": "They shared a short <b>movie clip</b> on television.",
+    "sentence_ta": "தொலைக்காட்சியில் ஒரு சிறிய <b>படத்துண்டு</b> ஒளிபரப்பப்பட்டது.",
+    "complexity": 2
+  },
+  "movie-complex": {
+    "word_en": "movie complex",
+    "word_ta": "திரை வளாகம்",
+    "image_word": "movie complex",
+    "sentence_en": "The new <b>movie complex</b> has six large screening halls.",
+    "sentence_ta": "புதிய <b>திரை வளாகம்</b> ஆறு பெரிய அரங்குகளைக் கொண்டுள்ளது.",
+    "complexity": 2
+  },
+  "movie-editor": {
+    "word_en": "movie editor",
+    "word_ta": "படத்தொகுப்பாளர்",
+    "image_word": "movie editor",
+    "sentence_en": "The <b>movie editor</b> trimmed extra scenes for better pace.",
+    "sentence_ta": "படம் விறுவிறுப்பாக இருக்க <b>படத்தொகுப்பாளர்</b> காட்சிகளைச் சீரமைத்தார்.",
+    "complexity": 2
+  },
+  "movie-fans": {
+    "word_en": "movie fans",
+    "word_ta": "திரைப்பட ரசிகர்கள்",
+    "image_word": "movie fans",
+    "sentence_en": "Many <b>movie fans</b> waited outside the theater.",
+    "sentence_ta": "திரையரங்கின் வெளியே ஏராளமான <b>திரைப்பட ரசிகர்கள்</b> காத்திருந்தனர்.",
+    "complexity": 2
+  },
+  "movie-release": {
+    "word_en": "movie release",
+    "word_ta": "திரைப்பட வெளியீடு",
+    "image_word": "movie release",
+    "sentence_en": "Students waited eagerly for the holiday <b>movie release</b>.",
+    "sentence_ta": "விடுமுறை நாளில் <b>திரைப்பட வெளியீடு</b> நிகழ மாணவர்கள் காத்திருந்தனர்.",
+    "complexity": 2
+  },
+  "movie-review": {
+    "word_en": "movie review",
+    "word_ta": "திரை விமர்சனம்",
+    "image_word": "movie review",
+    "sentence_en": "She read a positive <b>movie review</b> before buying tickets.",
+    "sentence_ta": "டிக்கெட் வாங்குவதற்கு முன் அவள் நல்ல <b>திரை விமர்சனம்</b> படித்தாள்.",
+    "complexity": 2
+  },
   "movie-theater": {
     "word_en": "movie theater",
     "word_ta": "திரையரங்கம்",
@@ -8444,6 +9251,14 @@
     "sentence_ta": "<b>இசை</b> எம் வாழ்க்கையில் ஒரு முக்கிய பங்கை வகிக்கிறது.",
     "complexity": 2
   },
+  "music-composer": {
+    "word_en": "music composer",
+    "word_ta": "இசையமைப்பாளர்",
+    "image_word": "music composer",
+    "sentence_en": "The <b>music composer</b> created five catchy songs.",
+    "sentence_ta": "<b>இசையமைப்பாளர்</b> ஐந்து இனிமையான பாடல்களை உருவாக்கினார்.",
+    "complexity": 2
+  },
   "musical-instrument": {
     "word_en": "musical instrument",
     "word_ta": "இசைக் கருவி",
@@ -8466,6 +9281,14 @@
     "image_word": "mustard",
     "sentence_en": "I like food with <b>mustard</b>.",
     "sentence_ta": "எனக்கு <b>கடுகு</b> சேர்த்த உணவு மிகவும் பிடிக்கும்.",
+    "complexity": 2
+  },
+  "mystery": {
+    "word_en": "mystery",
+    "word_ta": "மர்மம்",
+    "image_word": "mystery",
+    "sentence_en": "The young detective solved the village <b>mystery</b>.",
+    "sentence_ta": "இளம் துப்பறிவாளர் அந்தக் கிராமத்தின் <b>மர்மம்</b> குறித்துக் கண்டறிந்தார்.",
     "complexity": 2
   },
   "nail": {
@@ -8621,12 +9444,22 @@
     "complexity": 2
   },
   "night-flowering-jasmine": {
-    "word_en": "night-flowering Jasmine",
     "word_ta": "பவளமல்லி",
     "image_word": "night-flowering jasmine",
-    "sentence_en": "The <b>night-flowering Jasmine</b> bloomed brightly in the garden.",
     "sentence_ta": "தோட்டத்தில் <b>பவளமல்லி</b> அழகாகப் பூத்திருந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "night-flowering Jasmine",
+        "sentence_en": "The <b>night-flowering Jasmine</b> bloomed brightly in the garden."
+      },
+      {
+        "from": 2027,
+        "word_en": "night-flowering jasmine",
+        "sentence_en": "The <b>night-flowering jasmine</b> bloomed brightly in the garden."
+      }
+    ]
   },
   "nightingale": {
     "word_en": "nightingale",
@@ -8902,6 +9735,14 @@
     "sentence_ta": "உணவில் <b>வெங்காயம்</b> சேர்த்துக் கொள்வது உடல் நலத்திற்கு நல்லது.",
     "complexity": 1
   },
+  "online": {
+    "word_en": "online",
+    "word_ta": "இணையவழி",
+    "image_word": "online",
+    "sentence_en": "Students attend their Tamil class <b>online</b> from home.",
+    "sentence_ta": "மாணவர்கள் வீட்டிலிருந்தே <b>இணையவழி</b> தமிழ் வகுப்பில் படிக்கிறார்கள்.",
+    "complexity": 1
+  },
   "open": {
     "word_en": "open",
     "word_ta": "திற",
@@ -8909,6 +9750,22 @@
     "sentence_en": "The door is <b>open</b> now.",
     "sentence_ta": "கதவு <b>திறந்திருக்கிறது</b>.",
     "complexity": 1
+  },
+  "open-theater": {
+    "word_en": "open theater",
+    "word_ta": "திறந்தவெளி திரையரங்கம்",
+    "image_word": "open theater",
+    "sentence_en": "Our town held a film night at the <b>open theater</b>.",
+    "sentence_ta": "எங்கள் ஊரில் <b>திறந்தவெளி திரையரங்கம்</b> ஒன்றில் படம் திரையிடப்பட்டது.",
+    "complexity": 2
+  },
+  "opposition-party": {
+    "word_en": "opposition party",
+    "word_ta": "எதிர்க்கட்சி",
+    "image_word": "opposition party",
+    "sentence_en": "The <b>opposition party</b> asks questions in the parliament.",
+    "sentence_ta": "<b>எதிர்க்கட்சி</b> நாடாளுமன்றத்தில் மக்களின் கேள்விகளை எழுப்புகிறது.",
+    "complexity": 2
   },
   "orange": {
     "word_en": "orange",
@@ -9032,11 +9889,21 @@
   },
   "paddy-field": {
     "word_en": "paddy field",
-    "word_ta": "[நெல்] வயல்",
     "image_word": "paddy field",
     "sentence_en": "In agriculture, <b>paddy field</b> plays an important role.",
-    "sentence_ta": "வேளாண்மையில் <b>[நெல்] வயல்</b> முக்கியப் பங்கு வகிக்கிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "வேளாண்மையில் <b>[நெல்] வயல்</b> முக்கியப் பங்கு வகிக்கிறது.",
+        "word_ta": "[நெல்] வயல்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "நெல் வயல்",
+        "sentence_ta": "வேளாண்மையில் <b>நெல் வயல்</b> முக்கியப் பங்கு வகிக்கிறது."
+      }
+    ]
   },
   "paint-brush": {
     "word_en": "paint brush",
@@ -9320,11 +10187,20 @@
   },
   "password": {
     "word_en": "password",
-    "word_ta": "கடவுச்சொல்",
     "image_word": "password",
     "sentence_en": "In modern computing, <b>password</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>கடவுச்சொல்</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_ta": "கடவுச்சொல்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "கடசொல்"
+      }
+    ]
   },
   "past-tense": {
     "word_en": "past tense",
@@ -9406,6 +10282,14 @@
     "sentence_ta": "<b>வேர்க்கடலை</b> ஒரு வகை பயறு.",
     "complexity": 1
   },
+  "peanut-groundnut": {
+    "word_en": "peanut/groundnut",
+    "word_ta": "நிலக்கடலை",
+    "image_word": "peanut",
+    "sentence_en": "Roasted <b>peanut</b> is a crunchy evening snack.",
+    "sentence_ta": "வறுத்த <b>நிலக்கடலை</b> ஒரு சுவையான மாலை நேரச் சிற்றுண்டி.",
+    "complexity": 1
+  },
   "pear-tree": {
     "word_en": "pear tree",
     "word_ta": "பேரிக்காய் மரம்",
@@ -9476,6 +10360,14 @@
     "image_word": "peel",
     "sentence_en": "We learned how to use the action word <b>peel</b> in a sentence.",
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>உரி</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
+    "complexity": 1
+  },
+  "peel-cooking": {
+    "word_en": "peel",
+    "word_ta": "தோல் உரி",
+    "image_word": "peel",
+    "sentence_en": "Please <b>peel</b> the ripe banana before eating.",
+    "sentence_ta": "சாப்பிடுவதற்கு முன் பழுத்த வாழைப்பழத்தின் <b>தோல் உரி</b>.",
     "complexity": 1
   },
   "pen": {
@@ -9834,12 +10726,22 @@
     ]
   },
   "please": {
-    "word_en": "please",
     "word_ta": "கெஞ்சுதல்",
     "image_word": "please",
-    "sentence_en": "Her face showed a clear expression of <b>please</b>.",
     "sentence_ta": "அவர் முகத்தில் <b>கெஞ்சுதல்</b> என்ற உணர்வு தெளிவாகத் தெரிந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "please",
+        "sentence_en": "Her face showed a clear expression of <b>please</b>."
+      },
+      {
+        "from": 2027,
+        "word_en": "pleading",
+        "sentence_en": "Her voice had a gentle tone of <b>pleading</b>."
+      }
+    ]
   },
   "pleasure": {
     "word_en": "pleasure",
@@ -9847,6 +10749,14 @@
     "image_word": "pleasure",
     "sentence_en": "Her face showed a clear expression of <b>pleasure</b>.",
     "sentence_ta": "அவர் முகத்தில் <b>இன்பம்</b> என்ற உணர்வு தெளிவாகத் தெரிந்தது.",
+    "complexity": 2
+  },
+  "plot": {
+    "word_en": "plot",
+    "word_ta": "கதையமைப்பு",
+    "image_word": "plot",
+    "sentence_en": "The movie had an exciting and clever <b>plot</b>.",
+    "sentence_ta": "அந்தத் திரைப்படம் விறுவிறுப்பான <b>கதையமைப்பு</b> கொண்டிருந்தது.",
     "complexity": 2
   },
   "plough": {
@@ -9871,6 +10781,14 @@
     "image_word": "plural",
     "sentence_en": "<b>Plural</b> refers to more than one thing.",
     "sentence_ta": "<b>பன்மை</b> என்பது பல பொருட்களை குறிக்கும்.",
+    "complexity": 2
+  },
+  "podcast": {
+    "word_en": "podcast",
+    "word_ta": "வலையொலி",
+    "image_word": "podcast",
+    "sentence_en": "I listen to a Tamil story <b>podcast</b> every morning.",
+    "sentence_ta": "நான் தினமும் காலையில் தமிழ் கதை <b>வலையொலி</b> கேட்கிறேன்.",
     "complexity": 2
   },
   "poem": {
@@ -9904,6 +10822,14 @@
     "sentence_en": "The <b>police</b> helped the people in the emergency.",
     "sentence_ta": "<b>காவலன்</b> மக்களுக்கு உதவினார்.",
     "complexity": 1
+  },
+  "police-department": {
+    "word_en": "police department",
+    "word_ta": "காவல்துறை",
+    "image_word": "police department",
+    "sentence_en": "The <b>police department</b> keeps our neighborhood safe.",
+    "sentence_ta": "<b>காவல்துறை</b> நமது ஊரைப் பாதுகாப்பாக வைத்திருக்கிறது.",
+    "complexity": 2
   },
   "police-station": {
     "word_en": "police station",
@@ -9984,6 +10910,14 @@
     "sentence_en": "We admired the beauty of the <b>pool</b> in nature.",
     "sentence_ta": "இயற்கையில் உள்ள <b>குளம்</b> பார்ப்பதற்கு மிகவும் அழகாக இருந்தது.",
     "complexity": 2
+  },
+  "popcorn": {
+    "word_en": "popcorn",
+    "word_ta": "மக்காச்சோளப்பொரி",
+    "image_word": "popcorn",
+    "sentence_en": "We shared a tub of warm <b>popcorn</b> during the show.",
+    "sentence_ta": "படம் பார்க்கும்போது நாங்கள் சூடான <b>மக்காச்சோளப்பொரி</b> பகிர்ந்து சாப்பிட்டோம்.",
+    "complexity": 1
   },
   "poppy-seed": {
     "word_en": "poppy seed",
@@ -10073,6 +11007,14 @@
     "sentence_ta": "வேளாண்மையில் <b>கோழிப்பண்ணை</b> முக்கியப் பங்கு வகிக்கிறது.",
     "complexity": 2
   },
+  "pound": {
+    "word_en": "pound",
+    "word_ta": "இடி",
+    "image_word": "pound",
+    "sentence_en": "<b>Pound</b> the dry spices in a stone mortar.",
+    "sentence_ta": "காய்ந்த மசாலாவை உரலில் போட்டு நன்றாக <b>இடி</b>.",
+    "complexity": 2
+  },
   "pour": {
     "word_en": "pour",
     "word_ta": "கொட்டு",
@@ -10080,6 +11022,14 @@
     "sentence_en": "We learned how to use the action word <b>pour</b> in a sentence.",
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>கொட்டு</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
     "complexity": 2
+  },
+  "pour-cooking": {
+    "word_en": "pour",
+    "word_ta": "ஊற்று",
+    "image_word": "pour",
+    "sentence_en": "Carefully <b>pour</b> warm milk into the glass.",
+    "sentence_ta": "சூடான பாலைக் குவளையில் கவனமாக <b>ஊற்று</b>.",
+    "complexity": 1
   },
   "practice": {
     "word_en": "practice",
@@ -10176,6 +11126,14 @@
     "sentence_en": "We read about <b>prisoner</b> in our history and civics book.",
     "sentence_ta": "வரலாறு மற்றும் குடிமையியல் பாடத்தில் <b>கைதி</b> பற்றிப் படித்தோம்.",
     "complexity": 1
+  },
+  "producer": {
+    "word_en": "producer",
+    "word_ta": "தயாரிப்பாளர்",
+    "image_word": "producer",
+    "sentence_en": "The <b>producer</b> funded the animated children's film.",
+    "sentence_ta": "குழந்தைகளுக்கான அசைவூட்டப் படத்தைத் <b>தயாரிப்பாளர்</b> உருவாக்கினார்.",
+    "complexity": 2
   },
   "profit": {
     "word_en": "profit",
@@ -10347,11 +11305,29 @@
   },
   "race-car": {
     "word_en": "race car",
-    "word_ta": "பந்தையச் சீருந்து",
     "image_word": "race car",
     "sentence_en": "People use the <b>race car</b> for transportation and travel.",
-    "sentence_ta": "போக்குவரத்திற்கும் பயணத்திற்கும் <b>பந்தையச் சீருந்து</b> பெரிதும் பயன்படுகிறது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "போக்குவரத்திற்கும் பயணத்திற்கும் <b>பந்தையச் சீருந்து</b> பெரிதும் பயன்படுகிறது.",
+        "word_ta": "பந்தையச் சீருந்து"
+      },
+      {
+        "from": 2027,
+        "word_ta": "பந்தயச் சீருந்து",
+        "sentence_ta": "பந்தயத் திடலில் <b>பந்தயச் சீருந்து</b> மிக வேகமாகச் சென்றது."
+      }
+    ]
+  },
+  "racket": {
+    "word_en": "racket",
+    "word_ta": "வலை மட்டை",
+    "image_word": "racket",
+    "sentence_en": "She hit the shuttlecock with her <b>racket</b>.",
+    "sentence_ta": "அவள் தன் <b>வலை மட்டையால்</b> பந்தை அடித்தாள்.",
+    "complexity": 1
   },
   "radio": {
     "word_en": "radio",
@@ -10465,6 +11441,14 @@
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>பெறு</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
     "complexity": 2
   },
+  "recliner": {
+    "word_en": "recliner",
+    "word_ta": "சாய் நாற்காலி",
+    "image_word": "recliner",
+    "sentence_en": "He relaxed in a soft <b>recliner</b> while watching the film.",
+    "sentence_ta": "அவன் வசதியான <b>சாய் நாற்காலியில்</b> அமர்ந்து படம் பார்த்தான்.",
+    "complexity": 2
+  },
   "rectangle": {
     "word_en": "rectangle",
     "word_ta": "செவ்வகம்",
@@ -10559,6 +11543,14 @@
     "image_word": "refuse",
     "sentence_en": "We learned how to use the action word <b>refuse</b> in a sentence.",
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>மறு</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
+    "complexity": 2
+  },
+  "regret": {
+    "word_en": "regret",
+    "word_ta": "வருத்தம்",
+    "image_word": "regret",
+    "sentence_en": "He felt deep <b>regret</b> after speaking harshly.",
+    "sentence_ta": "கடுமையாகப் பேசியதற்காக அவன் மிகுந்த <b>வருத்தம்</b> அடைந்தான்.",
     "complexity": 2
   },
   "rejection": {
@@ -10817,6 +11809,14 @@
     "sentence_ta": "விடுமுறை நாட்களில் குடும்பத்துடன் <b>சாலை வழிப் பயணம்</b> எங்களுக்கு மகிழ்ச்சி அளித்தது.",
     "complexity": 1
   },
+  "roast": {
+    "word_en": "roast",
+    "word_ta": "வறுத்தெடு",
+    "image_word": "roast",
+    "sentence_en": "<b>Roast</b> the cashews gently in a dry pan.",
+    "sentence_ta": "வாணலியில் முந்திரிப் பருப்பை நன்றாக <b>வறுத்தெடு</b>.",
+    "complexity": 2
+  },
   "robbery": {
     "word_en": "robbery",
     "word_ta": "கொள்ளை",
@@ -11065,6 +12065,14 @@
     "sentence_ta": "சனி சூரியனிலிருந்து ஆறாவது கோள்.",
     "complexity": 1
   },
+  "saut": {
+    "word_en": "sauté",
+    "word_ta": "வதக்கு",
+    "image_word": "saute",
+    "sentence_en": "<b>Sauté</b> the chopped onions in a spoon of oil.",
+    "sentence_ta": "நறுக்கிய வெங்காயத்தை ஒரு கரண்டி எண்ணெயில் <b>வதக்கு</b>.",
+    "complexity": 2
+  },
   "save": {
     "word_en": "save",
     "word_ta": "காப்பாற்று",
@@ -11087,6 +12095,14 @@
     "image_word": "scare",
     "sentence_en": "Her face showed a clear expression of <b>scare</b>.",
     "sentence_ta": "அவர் முகத்தில் <b>பயம்</b> என்ற உணர்வு தெளிவாகத் தெரிந்தது.",
+    "complexity": 1
+  },
+  "scene": {
+    "word_en": "scene",
+    "word_ta": "காட்சி",
+    "image_word": "scene",
+    "sentence_en": "The opening <b>scene</b> takes place in a quiet village.",
+    "sentence_ta": "தொடக்கக் <b>காட்சி</b> ஒரு அமைதியான கிராமத்தில் நடக்கிறது.",
     "complexity": 1
   },
   "school": {
@@ -11257,6 +12273,14 @@
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>தேடல்</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
     "complexity": 2
   },
+  "season": {
+    "word_en": "season",
+    "word_ta": "சுவையூட்டு",
+    "image_word": "season",
+    "sentence_en": "<b>Season</b> the vegetable soup with pepper and salt.",
+    "sentence_ta": "காய்கறி சூப்பில் மிளகு மற்றும் உப்பிட்டுச் <b>சுவையூட்டு</b>.",
+    "complexity": 2
+  },
   "seawasp": {
     "word_en": "seawasp",
     "word_ta": "கடல் குளவி",
@@ -11288,6 +12312,14 @@
     "sentence_en": "The runner finished the race in ten <b>seconds</b>.",
     "sentence_ta": "அந்த வீரர் பத்து <b>விநாடிகள்</b> நேரத்தில் ஓட்டத்தை முடித்தார்.",
     "complexity": 2
+  },
+  "secret-service": {
+    "word_en": "secret service",
+    "word_ta": "உளவுத்துறை",
+    "image_word": "secret service",
+    "sentence_en": "The <b>secret service</b> protects national leaders from danger.",
+    "sentence_ta": "<b>உளவுத்துறை</b> நாட்டுத் தலைவர்களை ஆபத்திலிருந்து பாதுகாக்கிறது.",
+    "complexity": 3
   },
   "see": {
     "word_en": "see",
@@ -11339,12 +12371,30 @@
     ]
   },
   "sentence-history-government": {
-    "word_en": "sentence",
     "word_ta": "தண்டனை",
     "image_word": "court_sentence",
-    "sentence_en": "The team will pay the <b>penalty</b> for late submission.",
     "sentence_ta": "தாமதத்திற்கு அணி <b>தண்டனை</b> செலுத்தும்.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "sentence",
+        "sentence_en": "The team will pay the <b>penalty</b> for late submission."
+      },
+      {
+        "from": 2027,
+        "word_en": "punishment",
+        "sentence_en": "The judge gave a fair <b>punishment</b> for the rule violation."
+      }
+    ]
+  },
+  "sequel": {
+    "word_en": "sequel",
+    "word_ta": "தொடர்பகுதி",
+    "image_word": "sequel",
+    "sentence_en": "A fun <b>sequel</b> continued the adventure next year.",
+    "sentence_ta": "அடுத்த ஆண்டில் கதையின் சுவாரசியமான <b>தொடர்பகுதி</b> வெளியானது.",
+    "complexity": 2
   },
   "serial-light": {
     "word_en": "serial light",
@@ -11353,6 +12403,14 @@
     "sentence_en": "The <b>serial light</b> is shining brightly in the room.",
     "sentence_ta": "அறையில் <b>தொடர் விளக்கு</b> பிரகாசமாக எரிகிறது.",
     "complexity": 2
+  },
+  "serve": {
+    "word_en": "serve",
+    "word_ta": "பரிமாறு",
+    "image_word": "serve",
+    "sentence_en": "<b>Serve</b> the hot meal on clean banana leaves.",
+    "sentence_ta": "சூடான உணவைச் சுத்தமான வாழை இலையில் <b>பரிமாறு</b>.",
+    "complexity": 1
   },
   "service": {
     "word_en": "service",
@@ -11560,6 +12618,14 @@
     "image_word": "sidewalk",
     "sentence_en": "The <b>sidewalk</b> is safe for walking.",
     "sentence_ta": "<b>நடைபாதை</b> நடப்பதற்குப் பாதுகாப்பானது.",
+    "complexity": 2
+  },
+  "sieve": {
+    "word_en": "sieve",
+    "word_ta": "சலி",
+    "image_word": "sieve",
+    "sentence_en": "<b>Sieve</b> the flour to remove any small lumps.",
+    "sentence_ta": "கட்டிகளை நீக்க மாவை நன்றாகச் <b>சலி</b>.",
     "complexity": 2
   },
   "silence": {
@@ -11792,6 +12858,14 @@
     "image_word": "so/therefore",
     "sentence_en": "It rained heavily, <b>therefore</b> the plants grew well.",
     "sentence_ta": "மழை நன்றாகப் பெய்தது, <b>எனவே</b> செடிகள் நன்றாக வளர்ந்தன.",
+    "complexity": 1
+  },
+  "soak": {
+    "word_en": "soak",
+    "word_ta": "ஊறவை",
+    "image_word": "soak",
+    "sentence_en": "<b>Soak</b> the rice in water for thirty minutes.",
+    "sentence_ta": "அரிசியை முப்பது நிமிடங்கள் தண்ணீரில் <b>ஊறவை</b>.",
     "complexity": 1
   },
   "soccer": {
@@ -12050,6 +13124,14 @@
     "sentence_ta": "வரலாறு மற்றும் குடிமையியல் பாடத்தில் <b>ஈட்டி</b> பற்றிப் படித்தோம்.",
     "complexity": 1
   },
+  "special-appearance": {
+    "word_en": "special appearance",
+    "word_ta": "சிறப்புத் தோற்றம்",
+    "image_word": "special appearance",
+    "sentence_en": "The famous singer made a brief <b>special appearance</b>.",
+    "sentence_ta": "பிரபல பாடகர் படத்தில் ஒரு சிறிய <b>சிறப்புத் தோற்றம்</b> அளித்தார்.",
+    "complexity": 2
+  },
   "species": {
     "word_en": "species",
     "word_ta": "இனம்",
@@ -12202,6 +13284,14 @@
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>தெளி</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
     "complexity": 2
   },
+  "sprinkle-cooking": {
+    "word_en": "sprinkle",
+    "word_ta": "தூவு",
+    "image_word": "sprinkle",
+    "sentence_en": "<b>Sprinkle</b> a pinch of salt over the salad.",
+    "sentence_ta": "காய்கறித் துண்டுகளின் மேல் சிறிது உப்பைத் <b>தூவு</b>.",
+    "complexity": 1
+  },
   "squabs": {
     "word_en": "squabs",
     "word_ta": "புறாக்குஞ்சு",
@@ -12217,6 +13307,14 @@
     "sentence_en": "The box is a <b>square</b> shape.",
     "sentence_ta": "பெட்டி சதுர வடிவில் உள்ளது.",
     "complexity": 2
+  },
+  "squeeze": {
+    "word_en": "squeeze",
+    "word_ta": "பிழி",
+    "image_word": "squeeze",
+    "sentence_en": "<b>Squeeze</b> half a lemon into the cool water.",
+    "sentence_ta": "குளிர்ந்த நீரில் அரை எலுமிச்சையைப் <b>பிழி</b>.",
+    "complexity": 1
   },
   "squirrel": {
     "word_en": "squirrel",
@@ -12268,11 +13366,21 @@
   },
   "star-glory": {
     "word_en": "star glory",
-    "word_ta": "கெம்பும்ல்லிகை",
     "image_word": "star glory",
     "sentence_en": "The <b>star glory</b> bloomed brightly in the garden.",
-    "sentence_ta": "தோட்டத்தில் <b>கெம்பும்ல்லிகை</b> அழகாகப் பூத்திருந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "தோட்டத்தில் <b>கெம்பும்ல்லிகை</b> அழகாகப் பூத்திருந்தது.",
+        "word_ta": "கெம்பும்ல்லிகை"
+      },
+      {
+        "from": 2027,
+        "word_ta": "மயில் மாணிக்கம்",
+        "sentence_ta": "தோட்டத்தில் <b>மயில் மாணிக்கம்</b> அழகாகப் பூத்திருந்தது."
+      }
+    ]
   },
   "starfish": {
     "word_en": "starfish",
@@ -12306,6 +13414,14 @@
     "sentence_ta": "தமிழ் வாக்கியத்தில் <b>தங்கு</b> என்ற வினைச்சொல்லைப் பயன்படுத்தக் கற்றோம்.",
     "complexity": 1
   },
+  "steam": {
+    "word_en": "steam",
+    "word_ta": "ஆவியில் வேகவை",
+    "image_word": "steam",
+    "sentence_en": "We <b>steam</b> soft idlis every Sunday morning.",
+    "sentence_ta": "நாம் ஞாயிறு தோறும் இட்லியை <b>ஆவியில் வேகவைப்போம்</b>.",
+    "complexity": 1
+  },
   "steam-engine": {
     "word_en": "steam engine",
     "word_ta": "நீராவி இயந்திரம்",
@@ -12329,6 +13445,14 @@
     "sentence_en": "In medical care, knowing about <b>stethoscope</b> is very helpful.",
     "sentence_ta": "மருத்துவத் துறையில் <b>இதயத் துடிப்பு மானி</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
     "complexity": 2
+  },
+  "stir": {
+    "word_en": "stir",
+    "word_ta": "கிளறு",
+    "image_word": "stir",
+    "sentence_en": "<b>Stir</b> the soup slowly with a wooden spoon.",
+    "sentence_ta": "மரக் கரண்டியால் சூப்பை மெதுவாகக் <b>கிளறு</b>.",
+    "complexity": 1
   },
   "stock-exchange": {
     "word_en": "stock exchange",
@@ -12402,6 +13526,22 @@
     "sentence_ta": "இரு புள்ளிகளுக்கு இடையே உள்ள குறைந்தபட்ச தூரம் <b>நேர்க்கோடு</b>.",
     "complexity": 2
   },
+  "strain": {
+    "word_en": "strain",
+    "word_ta": "வடிகட்டு",
+    "image_word": "strain",
+    "sentence_en": "<b>Strain</b> the tea leaves before serving the cup.",
+    "sentence_ta": "தேநீரைப் பரிமாறும் முன் இலைகளை <b>வடிகட்டு</b>.",
+    "complexity": 2
+  },
+  "straw": {
+    "word_en": "straw",
+    "word_ta": "வைக்கோல்",
+    "image_word": "straw",
+    "sentence_en": "The farmer stacked dry <b>straw</b> in the barn.",
+    "sentence_ta": "விவசாயி கொட்டகையில் உலர்ந்த <b>வைக்கோல்</b> குவித்து வைத்தார்.",
+    "complexity": 2
+  },
   "strawberry": {
     "word_en": "strawberry",
     "word_ta": "செம்புற்றுப்பழம்",
@@ -12436,11 +13576,21 @@
   },
   "stroke": {
     "word_en": "stroke",
-    "word_ta": "பக்கவாதம்",
     "image_word": "stroke",
     "sentence_en": "In medical care, knowing about <b>stroke</b> is very helpful.",
-    "sentence_ta": "மருத்துவத் துறையில் <b>பக்கவாதம்</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "மருத்துவத் துறையில் <b>பக்கவாதம்</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
+        "word_ta": "பக்கவாதம்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "மூளைவாதம்",
+        "sentence_ta": "மருத்துவத் துறையில் <b>மூளைவாதம்</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்."
+      }
+    ]
   },
   "stubborn": {
     "word_en": "stubborn",
@@ -12476,11 +13626,21 @@
   },
   "stump": {
     "word_en": "stump",
-    "word_ta": "முக்குச்சி (அடிக்கட்டை)",
     "image_word": "stump",
     "sentence_en": "In sports, <b>stump</b> requires skill and practice.",
-    "sentence_ta": "விளையாட்டுத் துறையில் <b>முக்குச்சி (அடிக்கட்டை)</b> சிறந்த பயிற்சியைக் கொண்டது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "விளையாட்டுத் துறையில் <b>முக்குச்சி (அடிக்கட்டை)</b> சிறந்த பயிற்சியைக் கொண்டது.",
+        "word_ta": "முக்குச்சி (அடிக்கட்டை)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "முக்குச்சி",
+        "sentence_ta": "மட்டைப் பந்தாட்டத்தில் <b>முக்குச்சி</b> முக்கியப் பங்கு வகிக்கிறது."
+      }
+    ]
   },
   "submarine": {
     "word_en": "submarine",
@@ -12488,6 +13648,14 @@
     "image_word": "submarine",
     "sentence_en": "People use the <b>submarine</b> for transportation and travel.",
     "sentence_ta": "போக்குவரத்திற்கும் பயணத்திற்கும் <b>நீர்மூழ்கிக்கப்பல்</b> பெரிதும் பயன்படுகிறது.",
+    "complexity": 2
+  },
+  "subtitle-caption": {
+    "word_en": "subtitle (caption)",
+    "word_ta": "வசன வரிகள்",
+    "image_word": "subtitle",
+    "sentence_en": "Reading the <b>subtitle</b> helps us follow foreign films.",
+    "sentence_ta": "கீழே வரும் <b>வசன வரிகள்</b> பிற மொழிப் படங்களைப் புரிய உதவுகின்றன.",
     "complexity": 2
   },
   "subtract": {
@@ -12610,6 +13778,14 @@
     "sentence_en": "The <b>sunflower seed</b> has a hard outer shell.",
     "sentence_ta": "<b>சூரியகாந்தி விதை</b> கடினமான ஓடு கொண்டது.",
     "complexity": 1
+  },
+  "supporting-actor": {
+    "word_en": "supporting actor",
+    "word_ta": "துணைநடிகர்",
+    "image_word": "supporting actor",
+    "sentence_en": "The <b>supporting actor</b> brought warmth to the story.",
+    "sentence_ta": "<b>துணைநடிகர்</b> தன் நடிப்பால் கதைக்கு வலு சேர்த்தார்.",
+    "complexity": 2
   },
   "supportive": {
     "word_en": "supportive",
@@ -12765,11 +13941,21 @@
   },
   "syringe": {
     "word_en": "syringe",
-    "word_ta": "பீற்றுக் குழல்",
     "image_word": "syringe",
     "sentence_en": "In medical care, knowing about <b>syringe</b> is very helpful.",
-    "sentence_ta": "மருத்துவத் துறையில் <b>பீற்றுக் குழல்</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "மருத்துவத் துறையில் <b>பீற்றுக் குழல்</b> குறித்த விழிப்புணர்வு மிகவும் அவசியம்.",
+        "word_ta": "பீற்றுக் குழல்"
+      },
+      {
+        "from": 2027,
+        "word_ta": "பீற்று குழல்",
+        "sentence_ta": "மருத்துவர் ஊசி போடச் சுத்தமான <b>பீற்று குழல்</b> பயன்படுத்தினார்."
+      }
+    ]
   },
   "table": {
     "word_en": "table",
@@ -12785,6 +13971,10 @@
       {
         "from": 2026,
         "word_ta": "மேசை"
+      },
+      {
+        "from": 2027,
+        "word_ta": "மேசை (மேஜை)"
       }
     ]
   },
@@ -12949,12 +14139,22 @@
     "complexity": 1
   },
   "teeth": {
-    "word_en": "teeth",
     "word_ta": "பல்",
     "image_word": "teeth",
-    "sentence_en": "I brush my <b>teeth</b> every morning.",
     "sentence_ta": "நான் தினமும் காலையில் <b>பல்</b> துலக்குவேன்.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "teeth",
+        "sentence_en": "I brush my <b>teeth</b> every morning."
+      },
+      {
+        "from": 2027,
+        "word_en": "tooth",
+        "sentence_en": "I brush every <b>tooth</b> carefully each morning."
+      }
+    ]
   },
   "telegraph": {
     "word_en": "telegraph",
@@ -12984,16 +14184,22 @@
     "word_en": "television",
     "image_word": "television",
     "sentence_en": "The <b>television</b> is in the living room.",
-    "sentence_ta": "தொலைக்காட்சி பெட்டி வரவேற்பறையில் உள்ளது.",
     "complexity": 2,
     "versions": [
       {
         "from": 2025,
-        "word_ta": "தொலைக்காட்சிப்பெட்டி"
+        "word_ta": "தொலைக்காட்சிப்பெட்டி",
+        "sentence_ta": "தொலைக்காட்சி பெட்டி வரவேற்பறையில் உள்ளது."
       },
       {
         "from": 2026,
-        "word_ta": "தொலைகாட்சிப்பெட்டி"
+        "word_ta": "தொலைகாட்சிப்பெட்டி",
+        "sentence_ta": "தொலைக்காட்சி பெட்டி வரவேற்பறையில் உள்ளது."
+      },
+      {
+        "from": 2027,
+        "sentence_ta": "<b>தொலைக்காட்சிப் பெட்டி</b> வரவேற்பறையில் உள்ளது.",
+        "word_ta": "தொலைக்காட்சிப் பெட்டி"
       }
     ]
   },
@@ -13230,12 +14436,22 @@
     "complexity": 2
   },
   "tired": {
-    "word_en": "tired",
     "word_ta": "சோர்வு",
     "image_word": "tired",
-    "sentence_en": "Her face showed a clear expression of <b>tired</b>.",
     "sentence_ta": "அவர் முகத்தில் <b>சோர்வு</b> என்ற உணர்வு தெளிவாகத் தெரிந்தது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "tired",
+        "sentence_en": "Her face showed a clear expression of <b>tired</b>."
+      },
+      {
+        "from": 2027,
+        "word_en": "tiredness",
+        "sentence_en": "After the long race, his face showed <b>tiredness</b>."
+      }
+    ]
   },
   "toe": {
     "word_en": "toe",
@@ -13380,6 +14596,14 @@
     "sentence_en": "The police are investigating the <b>traffick</b> of animals.",
     "sentence_ta": "விலங்குகள் கடத்தல் குறித்து காவல்துறை விசாரிக்கிறது.",
     "complexity": 2
+  },
+  "trailer": {
+    "word_en": "trailer",
+    "word_ta": "முன்னோட்டம்",
+    "image_word": "trailer",
+    "sentence_en": "The short <b>trailer</b> gave us a glimpse of the story.",
+    "sentence_ta": "சிறிய <b>முன்னோட்டம்</b> கதையின் சுருக்கத்தைக் காட்டியது.",
+    "complexity": 1
   },
   "train": {
     "word_en": "train",
@@ -13590,6 +14814,14 @@
     "sentence_ta": "வாகனத்தைத் திருப்புவதற்கு முன் எப்போதும் <b>திரும்ப சமிக்ஞை</b> விளக்கை பயன்படுத்தவும்.",
     "complexity": 2
   },
+  "turning-point": {
+    "word_en": "turning point",
+    "word_ta": "திருப்புமுனை",
+    "image_word": "turning point",
+    "sentence_en": "Finding the lost map was the story's <b>turning point</b>.",
+    "sentence_ta": "தொலைந்த வரைபடம் கிடைத்ததே கதையின் முக்கியத் <b>திருப்புமுனை</b>.",
+    "complexity": 2
+  },
   "turtle": {
     "word_en": "turtle",
     "word_ta": "ஆமை",
@@ -13671,12 +14903,22 @@
     "complexity": 1
   },
   "update": {
-    "word_en": "update",
     "word_ta": "மேம்படுத்தல்",
     "image_word": "update",
-    "sentence_en": "In modern computing, <b>update</b> is used every day.",
     "sentence_ta": "கணினித் தொழில்நுட்பத்தில் <b>மேம்படுத்தல்</b> அன்றாடம் பயன்படுத்தப்படுகிறது.",
-    "complexity": 1
+    "complexity": 1,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "update",
+        "sentence_en": "In modern computing, <b>update</b> is used every day."
+      },
+      {
+        "from": 2027,
+        "word_en": "update [app]",
+        "sentence_en": "Remember to <b>update</b> the app for the latest features."
+      }
+    ]
   },
   "uphill": {
     "word_en": "uphill",
@@ -13840,12 +15082,22 @@
     "complexity": 2
   },
   "wakeup": {
-    "word_en": "wakeup",
     "word_ta": "விழித்தெழு",
     "image_word": "wakeup",
-    "sentence_en": "Every day, children learn how to <b>wakeup</b> properly.",
     "sentence_ta": "தினமும் குழந்தைகள் <b>விழித்தெழு</b> என்ற செயலைச் சரியாகச் செய்கிறார்கள்.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "word_en": "wakeup",
+        "sentence_en": "Every day, children learn how to <b>wakeup</b> properly."
+      },
+      {
+        "from": 2027,
+        "word_en": "wake up",
+        "sentence_en": "Children should <b>wake up</b> early every morning."
+      }
+    ]
   },
   "walk": {
     "word_en": "walk",
@@ -14184,6 +15436,14 @@
     "sentence_ta": "வரலாறு மற்றும் குடிமையியல் பாடத்தில் <b>சாட்டை</b> பற்றிப் படித்தோம்.",
     "complexity": 1
   },
+  "whisk": {
+    "word_en": "whisk",
+    "word_ta": "அடித்து கலக்கு",
+    "image_word": "whisk",
+    "sentence_en": "<b>Whisk</b> the batter quickly until it turns smooth.",
+    "sentence_ta": "மாவு மென்மையாகும் வரை வேகமாக <b>அடித்து கலக்கு</b>.",
+    "complexity": 2
+  },
   "white": {
     "word_en": "white",
     "word_ta": "வெள்ளை",
@@ -14466,11 +15726,21 @@
   },
   "yellow-sapphire": {
     "word_en": "yellow sapphire",
-    "word_ta": "புஷ்பராகம் (மஞ்சள்கல்)",
     "image_word": "yellow sapphire",
     "sentence_en": "The traditional <b>yellow sapphire</b> looked very neat and graceful.",
-    "sentence_ta": "அந்த அழகான <b>புஷ்பராகம் (மஞ்சள்கல்)</b> பார்ப்பதற்கு மிகவும் நேர்த்தியாக இருந்தது.",
-    "complexity": 2
+    "complexity": 2,
+    "versions": [
+      {
+        "from": 2025,
+        "sentence_ta": "அந்த அழகான <b>புஷ்பராகம் (மஞ்சள்கல்)</b> பார்ப்பதற்கு மிகவும் நேர்த்தியாக இருந்தது.",
+        "word_ta": "புஷ்பராகம் (மஞ்சள்கல்)"
+      },
+      {
+        "from": 2027,
+        "word_ta": "புஷ்பராகம் (மஞ்சள் கல்)",
+        "sentence_ta": "அந்த அழகான <b>புஷ்பராகம் (மஞ்சள் கல்)</b> பார்ப்பதற்கு மிகவும் நேர்த்தியாக இருந்தது."
+      }
+    ]
   },
   "yellow-tuna": {
     "word_en": "yellow tuna",

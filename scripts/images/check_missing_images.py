@@ -1,43 +1,52 @@
-import os
+#!/usr/bin/env python3
+"""Checks which image_word assets in src/data/theni14/words.json are missing on disk."""
+
+from __future__ import annotations
+
 import re
+import sys
+from pathlib import Path
 
-HTML_FILE = 'docs/theni12.html'
-ASSETS_DIR = 'docs/assets/images/theni12'
+ROOT_DIR = Path(__file__).resolve().parents[2]
+ASSETS_DIR = ROOT_DIR / "public" / "assets" / "images" / "theni12"
 
-def get_words_from_html(file_path):
-    with open(file_path, 'r', encoding='utf-8') as f:
-        content = f.read()
-    import html
-    words = re.findall(r'data-word="([^"]+)"', content)
-    words = [html.unescape(w) for w in words]
-    return list(set(words))
+sys.path.insert(0, str(ROOT_DIR / "scripts" / "data"))
+import theni14_source  # noqa: E402
 
-def get_safe_filename(word):
-    safe_filename = "".join([c for c in word if c.isalpha() or c.isdigit() or c in (' ', '-', '_')]).rstrip()
-    safe_filename = safe_filename.replace(' ', '_')
-    return f"{safe_filename}.jpg"
 
-def main():
-    if not os.path.exists(HTML_FILE):
-        print(f"Error: {HTML_FILE} not found.")
+def get_safe_filename(word: str) -> str:
+    """Mirrors Utils.getSafeFilename() in src/js/utils.ts."""
+    clean = re.sub(r"[^a-zA-Z0-9 \-_]", "", word).strip()
+    clean = re.sub(r"\s+", "_", clean).lower()
+    return f"{clean}.jpg"
+
+
+def get_all_image_words() -> list[str]:
+    words = theni14_source.load_words()
+    return sorted({theni14_source.resolve(wid, entry)["image_word"] for wid, entry in words.items()})
+
+
+def main() -> None:
+    if not ASSETS_DIR.exists():
+        print(f"Error: {ASSETS_DIR} not found.")
         return
 
-    words = get_words_from_html(HTML_FILE)
-    print(f"Found {len(words)} unique words in HTML.")
-    
-    missing = []
-    
-    for word in words:
+    image_words = get_all_image_words()
+    print(f"Found {len(image_words)} unique image_word values in Theni 1–4 word bank.")
+
+    existing = set(p.name for p in ASSETS_DIR.iterdir() if p.is_file())
+    missing: list[tuple[str, str]] = []
+    for word in image_words:
         filename = get_safe_filename(word)
-        file_path = os.path.join(ASSETS_DIR, filename)
-        if not os.path.exists(file_path):
-            missing.append(word)
+        if filename not in existing:
+            missing.append((word, filename))
             print(f"Missing: {word} -> {filename}")
-            
+
     print(f"\nTotal Missing: {len(missing)}")
     if missing:
         print("Missing words list:")
-        print(missing)
+        print([w for w, _ in missing])
+
 
 if __name__ == "__main__":
     main()

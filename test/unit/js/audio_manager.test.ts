@@ -288,5 +288,23 @@ describe('AudioManager', () => {
             expect(mockSynth.speak).toHaveBeenCalledTimes(1);
             expect(spokenUtterances[0].text).toBe('காது');
         });
+
+        it('loads static audio manifest with no-cache and populates hashes', async () => {
+            AudioManager.staticAudioHashes = null;
+            AudioManager.staticManifestPromise = null;
+
+            const fetchMock = vi.fn().mockResolvedValue({
+                ok: true,
+                json: async () => ({ hashes: ['abc123', 'def456'] }),
+            });
+            vi.stubGlobal('fetch', fetchMock);
+
+            const hashes = await AudioManager.loadStaticAudioManifest();
+            expect(fetchMock).toHaveBeenCalledTimes(1);
+            expect(fetchMock.mock.calls[0][0]).toContain('assets/audio/ta/manifest.json');
+            expect(fetchMock.mock.calls[0][1]).toEqual({ cache: 'no-cache' });
+            expect(hashes.has('abc123')).toBe(true);
+            expect(hashes.has('def456')).toBe(true);
+        });
     });
 });
