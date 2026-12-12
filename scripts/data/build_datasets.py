@@ -6,7 +6,8 @@ writes registry.json.
   - Theni 1–4: built from the word bank and official lists in src/data/theni14/
     (see theni14_source.py). Each word is resolved to its latest version
     (historical versions remain in words.json for reference).
-  - Theni 5:   split from src/data/theni5_words.json by (year, round).
+  - Theni 5:   built from the word bank and per-round lists in src/data/theni5/
+    (see theni5_source.py).
 
 Re-run whenever source data under src/data/ is updated. Generated files are
 output only; never edit them by hand.
@@ -18,13 +19,12 @@ import hashlib
 import json
 import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 import theni14_source
+import theni5_source
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT_DIR / "src" / "data"
 DATASETS_OUT_DIR = ROOT_DIR / "public" / "assets" / "data" / "datasets"
 
 ROUND_SLUGS = {
@@ -44,31 +44,6 @@ def slugify_round(round_name: str) -> str:
         return ascii_slug
     digest = hashlib.sha256(clean.encode("utf-8")).hexdigest()[:8]
     return f"round_{digest}"
-
-
-def split_dataset(source_path: Path, prefix: str) -> dict[str, str]:
-    rows = json.loads(source_path.read_text(encoding="utf-8"))
-    buckets: dict[str, list[dict]] = defaultdict(list)
-
-    for row in rows:
-        year = str(row.get("year", "")).strip()
-        round_name = (row.get("round") or "முதன்மை").strip()
-        key = f"{year} - {round_name}"
-        buckets[key].append(row)
-
-    mapping: dict[str, str] = {}
-    for key in sorted(buckets.keys()):
-        year, round_name = key.split(" - ", 1)
-        filename = f"{prefix}_{year}_{slugify_round(round_name)}.json"
-        out_path = DATASETS_OUT_DIR / filename
-        out_path.write_text(
-            json.dumps(buckets[key], ensure_ascii=False, separators=(",", ":")),
-            encoding="utf-8",
-        )
-        mapping[key] = filename
-        print(f"Wrote {filename:38s} ({len(buckets[key]):4d} entries) <- {key}")
-
-    return mapping
 
 
 def build_theni14(words: dict[str, dict], lists: list[theni14_source.WordList]) -> dict[str, str]:
@@ -98,12 +73,40 @@ def build_theni14(words: dict[str, dict], lists: list[theni14_source.WordList]) 
     return mapping
 
 
+def build_theni5(words: dict[str, dict], lists: list[theni5_source.Theni5WordList]) -> dict[str, str]:
+    outputs: dict[str, tuple[str, list[dict]]] = {}
+    for wl in lists:
+        rows = theni5_source.build_rows(wl, words)
+        key = f"{wl.year} - {wl.round}"
+        outputs[key] = (f"theni5_{wl.year}_{slugify_round(wl.round)}.json", rows)
+
+    mapping: dict[str, str] = {}
+    for key in sorted(outputs):
+        filename, rows = outputs[key]
+        (DATASETS_OUT_DIR / filename).write_text(
+            json.dumps(rows, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        mapping[key] = filename
+        print(f"Wrote {filename:38s} ({len(rows):4d} entries) <- {key}")
+
+    unused = theni5_source.unused_words(words, lists)
+    if unused:
+        print(f"Note: {len(unused)} Theni 5 word bank entries are not used by any list: {', '.join(unused[:10])}")
+    return mapping
+
+
 def main() -> None:
-    # Validate all Theni 1–4 source data before touching any output
+    # Validate all source data before touching any output
     try:
-        words, lists = theni14_source.load_and_validate()
+        words14, lists14 = theni14_source.load_and_validate()
     except theni14_source.SourceError as exc:
         sys.exit(f"Theni 1–4 source data is invalid: {exc}")
+
+    try:
+        words5, lists5 = theni5_source.load_and_validate()
+    except theni5_source.SourceError as exc:
+        sys.exit(f"Theni 5 source data is invalid: {exc}")
 
     DATASETS_OUT_DIR.mkdir(parents=True, exist_ok=True)
     # Remove stale dataset files before regenerating
@@ -111,8 +114,8 @@ def main() -> None:
         stale.unlink()
 
     registry = {
-        "theni14": build_theni14(words, lists),
-        "theni5": split_dataset(DATA_DIR / "theni5_words.json", "theni5"),
+        "theni14": build_theni14(words14, lists14),
+        "theni5": build_theni5(words5, lists5),
     }
 
     registry_path = DATASETS_OUT_DIR / "registry.json"

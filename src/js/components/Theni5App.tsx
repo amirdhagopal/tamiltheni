@@ -11,6 +11,7 @@ import { Theni5Word } from '../../types/index';
 
 // Subtle pastel background colors for each year
 const YEAR_COLORS: Record<string, string> = {
+    '2027': '#dce8f8', // soft sky
     '2026': '#e8e0f0', // soft lavender
     '2025': '#d9f0e0', // soft mint
     '2024': '#f0e0d9', // soft peach

@@ -29,9 +29,9 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT_DIR / "scripts" / "data"))
 
 import theni14_source  # noqa: E402
+import theni5_source  # noqa: E402
 
 ENV_LOCAL = ROOT_DIR / ".env.local"
-DATA_DIR = ROOT_DIR / "src" / "data"
 AUDIO_OUT_DIR = ROOT_DIR / "public" / "assets" / "audio" / "ta"
 AUDITION_DIR = ROOT_DIR / "public" / "_audition"
 AUDITION_HTML = ROOT_DIR / "public" / "audio_audition.html"
@@ -258,10 +258,9 @@ def collect_all_tamil_strings() -> dict[str, str]:
     for text in theni14_source.iter_tamil_strings(theni14_source.load_words()):
         add(text)
 
-    w5_path = DATA_DIR / "theni5_words.json"
-    if w5_path.exists():
-        for row in json.loads(w5_path.read_text(encoding="utf-8")):
-            add(row.get("word", "") or "")
+    # Theni 5: all Tamil words in the Theni 5 word bank.
+    for text in theni5_source.iter_tamil_strings(theni5_source.load_words()):
+        add(text)
 
     return items
 

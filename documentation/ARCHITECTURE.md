@@ -164,21 +164,24 @@ Master source files remain the single source of truth for offline Python scripts
     - `words.json`: word bank keyed by stable word id (`word_en`, `word_ta`, `image_word`, `sentence_en`, `sentence_ta`, `complexity`). Fields that changed between years (e.g. an updated official translation) are kept in `versions: [{"from": <year>, ...}]` for historical reference; `build_datasets.py` always resolves every list to the latest version.
     - `lists/<year>_<round>.json`: one file per official list — `year`, `round`, and ordered `categories` of `{category, category_ta, D1: [20 ids], D2: [20 ids]}`. Kept verbatim: category order, names, and word order exactly as published.
     - Loading, validation, and resolution live in `scripts/data/theni14_source.py` (see DR-001 in `REQUIREMENTS.md`).
-- `src/data/theni5_words.json`: Theni 5 word list (`id`, `word`, `year`, `round`, `category[]`).
+- `src/data/theni5/`: Theni 5 vocabulary, stored once per Tamil word and referenced by year/round:
+    - `words.json`: Tamil word bank keyed by word (`categories[]` — manual study-filter tags, unioned across rounds).
+    - `lists/<year>_<round>.json`: one file per list — `year`, `round`, optional `expected_count`, and ordered `words[]`.
+    - Loading and validation live in `scripts/data/theni5_source.py`.
 
 ### Per-Round Datasets (`public/assets/data/datasets/`)
 
-`scripts/data/build_datasets.py` validates the source data and generates individual `(Year, Round)` JSON files plus `registry.json` mapping `"Year - Round"` labels to ASCII-safe filenames. Theni 1–4 files are flattened from the word bank and lists (same row format as before); Theni 5 files are split from `theni5_words.json`. These files are generated output — never edit them by hand:
+`scripts/data/build_datasets.py` validates both `src/data/theni14/` and `src/data/theni5/` and generates individual `(Year, Round)` JSON files plus `registry.json` mapping `"Year - Round"` labels to ASCII-safe filenames. These files are generated output — never edit them by hand:
 
 - **Theni 1–4 (`theni14`):** `2027 - முதன்மை` (800 words), `2026 - முதன்மை` (800 words), `2025 - சமன்முறிவு` (1,600 words)
-- **Theni 5 (`theni5`):** `2026 / 2025 / 2024 - முதன்மை` (250 words each), `2026 - சமன்முறிவு` (283 words), `2026 - சமன்முறிவு1` (287 words), `2025 - சமன்முறிவு` (1,600 words)
+- **Theni 5 (`theni5`):** `2026 / 2025 / 2024 - முதன்மை` (250 words each), `2026 - சமன்முறிவு` (351 words), `2025 - சமன்முறிவு` (1,590 words)
 
 ### Word-List Manifests (`public/assets/data/manifests/`)
 
 Each use case or school has a lightweight manifest JSON specifying its display branding and `Year - Round` lists per Theni level:
 
 - **`master.json`** _(default — no query parameter)_: Exposes **only the active official `முதன்மை` round** (`800` words from `2027 - முதன்மை` for Theni 1–4, `250` words / `50` pages from `2026 - முதன்மை` for Theni 5) with neutral Tamil Theni branding.
-- **`peoria.json`** _(loaded via `?list=peoria`)_: Uses `"extends": "master"` to inherit official rounds automatically while adding Peoria's previous official, tie-breaker, and custom rounds (`3,200` words for Theni 1–4, `2,920` words / `584` pages for Theni 5) and Peoria Tamil School branding.
+- **`peoria.json`** _(loaded via `?list=peoria`)_: Uses `"extends": "master"` to inherit official rounds automatically while adding Peoria's previous official, tie-breaker, and custom rounds (`3,200` words for Theni 1–4, `2,691` words / `539` pages for Theni 5) and Peoria Tamil School branding.
 
 #### URL Selection & Navigation Propagation
 
@@ -188,7 +191,7 @@ Each use case or school has a lightweight manifest JSON specifying its display b
 
 #### Adding a New School / Custom List
 
-1. Add the source data with a distinct `year` and `round` — for Theni 1–4, a new `src/data/theni14/lists/<year>_<round>.json` (adding any new words to `words.json`); for Theni 5, entries in `src/data/theni5_words.json` — then run `python3 scripts/data/build_datasets.py`.
+1. Add the source data with a distinct `year` and `round` — for Theni 1–4, a new `src/data/theni14/lists/<year>_<round>.json` (adding any new words to `words.json`); for Theni 5, a new `src/data/theni5/lists/<year>_<round>.json` (adding any new words to `words.json`) — then run `python3 scripts/data/build_datasets.py`.
 2. Create `public/assets/data/manifests/<list-id>.json` (optionally with `"extends": "master"`).
 3. Access immediately via `?list=<list-id>` (and run `scripts/audio/generate_tamil_audio.py --generate` to generate MP3s for any newly added Tamil words).
 

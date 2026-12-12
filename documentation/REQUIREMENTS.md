@@ -216,7 +216,7 @@ The public default view must show **only officially published Tamil Theni words*
 
 ### TR-004: Data & Manifest Format
 
-- [x] Source data in `src/data/`: Theni 1–4 word bank + official lists (`theni14/words.json`, `theni14/lists/*.json`), Theni 5 `theni5_words.json`
+- [x] Source data in `src/data/`: Theni 1–4 (`theni14/words.json`, `theni14/lists/*.json`) and Theni 5 (`theni5/words.json`, `theni5/lists/*.json`)
 - [x] Per-`(Year, Round)` dataset files and `registry.json` in `public/assets/data/datasets/`
 - [x] Per-use-case manifests in `public/assets/data/manifests/` (`master.json`, `peoria.json`)
 
@@ -371,6 +371,13 @@ The public default view must show **only officially published Tamil Theni words*
 }
 ```
 
+### DR-001b: Theni 5 Word Data
+
+**Source (`src/data/theni5/`)** — each Tamil word is stored once and referenced by per-round lists:
+
+- `words.json`: Tamil word bank keyed by word (`categories[]`, manual study-filter tags unioned across rounds).
+- `lists/<year>_<round>.json`: one file per list — `year`, `round`, optional `expected_count` (`250` on official `முதன்மை` lists), and ordered `words[]`. Row `id` (`1..N`) is generated from list order during `build_datasets.py`.
+
 ### DR-002: Data Volume (Current)
 
 | Dataset / Scope                    | Count                                                 |
@@ -378,7 +385,7 @@ The public default view must show **only officially published Tamil Theni words*
 | `master` (Official) — Theni 1–4    | 800 words (`2027 - முதன்மை`)                          |
 | `master` (Official) — Theni 5      | 250 words (`2026 - முதன்மை`)                          |
 | `peoria` (Full School) — Theni 1–4 | 3,200 words (+ `2026 - முதன்மை`, `2025 - சமன்முறிவு`) |
-| `peoria` (Full School) — Theni 5   | 2,920 words (+ tie-breaker rounds)                    |
+| `peoria` (Full School) — Theni 5   | 2,691 words (+ tie-breaker rounds)                    |
 | Categories                         | 20+                                                   |
 | Pre-generated Tamil MP3 clips      | 4,253 (`ta-IN-Chirp3-HD-Aoede`)                       |
 

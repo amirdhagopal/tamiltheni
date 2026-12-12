@@ -5,38 +5,18 @@ import os
 import unicodedata
 
 def clean_tamil_text(text):
-    if not text: return ""
-    
-    # Remove any non-Tamil and non-whitespace/basic punctuation
-    # Tamil range: \u0B80-\u0BFF
-    text = "".join(c for c in text if '\u0B80' <= c <= '\u0BFF' or c.isspace() or c in '(),-')
-    
-    # Fix ghost initials like "ப பொய்" -> "பொய்"
-    words = text.split()
-    new_words = []
-    i = 0
-    while i < len(words):
-        w = words[i]
-        if len(w) == 1 and '\u0B83' <= w <= '\u0BB9':
-            if i + 1 < len(words):
-                next_word = words[i+1]
-                if next_word.startswith(w):
-                    i += 1
-                    continue
-        new_words.append(w)
-        i += 1
-    
-    text = "".join(new_words)
-    
-    # Standard normalization
-    text = re.sub(r'(?:^|\s)[\u0BBE-\u0BD7]+', ' ', text)
-    text = re.sub(r'([\u0B83-\u0BB9])\s?\1', r'\1', text)
-    
-    suffixes = ['லை', 'ளை', 'னை', 'ன', 'ண']
-    for suf in suffixes:
-        text = text.replace(f" {suf}", f"{suf}")
-        
-    text = re.sub(r'\s+', ' ', text)
+    if not text:
+        return ""
+
+    # Keep Tamil letters/marks, whitespace, and basic punctuation
+    text = "".join(c for c in text if "\u0B80" <= c <= "\u0BFF" or c.isspace() or c in "(),-")
+    # Normalize decomposed Tamil two-part vowel signs (e.g. \u0bc6\u0bbe -> \u0bca)
+    text = unicodedata.normalize("NFC", text)
+    # Strip isolated bleed combining marks separated by whitespace/start
+    text = re.sub(r"(?:^|\s)[\u0BBE-\u0BD7]+", " ", text)
+    # Fix MuPDF ghost consonant duplicated before two-part vowels (ொ, ோ, ௌ)
+    text = re.sub(r"([\u0B83-\u0BB9])\n?(\1[\u0BCA-\u0BCC])", r"\2", text)
+    text = re.sub(r"\s+", " ", text)
     return text.strip()
 
 def extract_theni5(pdf_path, output_csv):
