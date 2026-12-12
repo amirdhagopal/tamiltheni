@@ -376,7 +376,7 @@ The public default view must show **only officially published Tamil Theni words*
 | Dataset / Scope                    | Count                                                 |
 | ---------------------------------- | ----------------------------------------------------- |
 | `master` (Official) — Theni 1–4    | 800 words (`2027 - முதன்மை`)                          |
-| `master` (Official) — Theni 5      | 750 words (2024–2026 `முதன்மை`)                       |
+| `master` (Official) — Theni 5      | 250 words (`2026 - முதன்மை`)                          |
 | `peoria` (Full School) — Theni 1–4 | 3,200 words (+ `2026 - முதன்மை`, `2025 - சமன்முறிவு`) |
 | `peoria` (Full School) — Theni 5   | 2,920 words (+ tie-breaker rounds)                    |
 | Categories                         | 20+                                                   |

@@ -177,7 +177,7 @@ Master source files remain the single source of truth for offline Python scripts
 
 Each use case or school has a lightweight manifest JSON specifying its display branding and `Year - Round` lists per Theni level:
 
-- **`master.json`** _(default — no query parameter)_: Exposes **only the active official `முதன்மை` round** (`800` words from `2027 - முதன்மை` for Theni 1–4, `750` words / `150` pages for Theni 5) with neutral Tamil Theni branding.
+- **`master.json`** _(default — no query parameter)_: Exposes **only the active official `முதன்மை` round** (`800` words from `2027 - முதன்மை` for Theni 1–4, `250` words / `50` pages from `2026 - முதன்மை` for Theni 5) with neutral Tamil Theni branding.
 - **`peoria.json`** _(loaded via `?list=peoria`)_: Uses `"extends": "master"` to inherit official rounds automatically while adding Peoria's previous official, tie-breaker, and custom rounds (`3,200` words for Theni 1–4, `2,920` words / `584` pages for Theni 5) and Peoria Tamil School branding.
 
 #### URL Selection & Navigation Propagation
