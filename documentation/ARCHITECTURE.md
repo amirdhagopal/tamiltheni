@@ -63,7 +63,7 @@ Key capabilities include:
 │  └──────────────────────┘    └─────────────────────┘                ▼             │
 │                                                         ┌───────────────────────┐ │
 │  ┌──────────────────────┐                               │  GitHub Pages         │ │
-│  │  Source Data (SSOT)  │──────────────────────────────▶│  (publish -> docs/)   │ │
+│  │  Source Data (SSOT)  │──────────────────────────────▶│  (GitHub Actions)     │ │
 │  │  src/data/*.json     │                               └───────────────────────┘ │
 │  └──────────────────────┘                                                         │
 │                                                                                   │
@@ -97,7 +97,7 @@ tamiltheni/
 ├── config/                    # Vite/Vitest, Playwright, and Prettier configs
 ├── public/                    # Static assets copied to docs/ at build time
 │   └── assets/
-│       ├── audio/ta/          # 4,019 pre-generated Chirp 3 HD Tamil MP3s + manifest.json
+│       ├── audio/ta/          # 4,278 pre-generated Chirp 3 HD Tamil MP3s + manifest.json
 │       ├── data/
 │       │   ├── manifests/     # Word-list manifests (master.json, peoria.json, ...)
 │       │   └── datasets/      # Per-(Year, Round) JSON datasets + registry.json
@@ -126,7 +126,7 @@ tamiltheni/
 │   ├── unit/js/               # Vitest unit tests (audio, manifest, pairing, timer, utils)
 │   └── e2e/                   # Playwright E2E tests across all modules
 ├── index.html                 # Home portal entry point
-└── docs/                      # Production GitHub Pages build output
+└── docs/                      # Local production build output (gitignored; built & deployed by GitHub Actions)
 ```
 
 ### Component Architecture (Declarative Preact UI)
@@ -237,6 +237,7 @@ Each use case or school has a lightweight manifest JSON specifying its display b
 | `scripts/audio/generate_tamil_audio.py`     | Lists Google Tamil voices, builds local audition samples, and batch-generates static MP3s (reads `GOOGLE_TTS_API_KEY` from `.env.local` or env) |
 | `scripts/images/download_theni12_images.py` | Fetches vocabulary images into `public/assets/images/theni12/`                                                                                  |
 | `scripts/images/check_missing_images.py`    | Verifies image coverage against word lists                                                                                                      |
+| `scripts/images/optimize_theni12_images.py` | Resizes/compresses vocabulary images (max 640px JPEG) and prunes orphaned files                                                                 |
 
 ---
 
@@ -244,9 +245,9 @@ Each use case or school has a lightweight manifest JSON specifying its display b
 
 ### GitHub Pages & Workflows
 
-- **Hosting:** Static files served from `docs/` on the `publish` branch.
-- **CI (`.github/workflows/ci.yml`):** Runs on pushes/PRs to `main` and `publish` — checks Prettier formatting, ESLint, Vitest unit tests, production build, and Playwright E2E tests.
-- **Pages Verification (`.github/workflows/deploy.yml`):** Runs on pushes to `publish` — builds the production bundle and verifies all required `docs/` artifacts (`index.html`, `sw.js`, `manifest.webmanifest`, and all `html/*.html` pages).
+- **Hosting:** Static bundle built from `main` and deployed directly via GitHub Actions (`.github/workflows/deploy.yml` using `configure-pages`, `upload-pages-artifact`, and `deploy-pages`) without committing `docs/` to git.
+- **CI (`.github/workflows/ci.yml`):** Runs on pushes/PRs to `main` and `publish` — checks Prettier formatting, ESLint, Vitest unit tests, and production build.
+- **Pages Deployment (`.github/workflows/deploy.yml`):** Runs on pushes to `main` (and manual `workflow_dispatch`) — builds the production bundle into `docs/`, verifies required artifacts (`index.html`, `sw.js`, `manifest.webmanifest`, and all `html/*.html` pages), and publishes via GitHub Pages.
 
 ### Build & PWA Caching (`config/vite.config.ts`)
 
@@ -254,7 +255,7 @@ Each use case or school has a lightweight manifest JSON specifying its display b
 2. **Production:** `npm run build` runs `tsc`, `vite build --config config/vite.config.ts` (outputting to `docs/`), and a cross-platform Node `postbuild` script removing duplicate manifest links from `docs/html/*.html`.
 3. **Workbox Strategy:**
     - **Precache:** Core shell/JS/CSS/HTML only (~`174 KiB`, excluding `assets/icons/`, `assets/audio/`, and `assets/data/`).
-    - **Runtime Cache:** `CacheFirst` for `/assets/audio/` (`tamil-audio-cache-v1`, 600 entries, 60 days); `StaleWhileRevalidate` for `/assets/data/` (`tamil-data-cache-v1`, 50 entries, 30 days) and `/images/` (`images-cache-v3`, 200 entries, 30 days).
+    - **Runtime Cache:** `CacheFirst` for `/assets/audio/` (`tamil-audio-cache-v2`, 2,500 entries, 60 days); `NetworkFirst` (3s timeout) for `assets/audio/ta/manifest.json` (`tamil-audio-manifest-v1`); `StaleWhileRevalidate` for `/assets/data/` (`tamil-data-cache-v1`, 50 entries, 30 days) and `/images/` (`images-cache-v4`, 1,000 entries, 30 days).
 
 ---
 

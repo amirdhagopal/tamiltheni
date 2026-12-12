@@ -110,7 +110,7 @@ PDF exports (`documentation/ARCHITECTURE.pdf`, `documentation/REQUIREMENTS.pdf`)
 │   ├── e2e/                    # Playwright E2E test suites
 │   └── unit/                   # Vitest unit tests
 ├── documentation/              # Architecture & requirements docs (Markdown + PDF)
-├── docs/                       # Production build output deployed to GitHub Pages
+├── docs/                       # Local production build output (gitignored; deployed via GitHub Actions)
 ├── index.html                  # Home page
 ├── tsconfig.json               # TypeScript config
 └── package.json                # Dependencies and scripts
@@ -148,6 +148,7 @@ You can use standard `npm` commands or the provided `Makefile` for convenience.
 | **Download Missing Images** | `make download-images`                          | Download missing images for Theni 1 & 2                           |
 | **Check Missing Images**    | `make check-images`                             | Verify all required word images exist                             |
 | **Fix Bad Images**          | `make fix-images`                               | Convert/validate downloaded images                                |
+| **Optimize Images**         | `make optimize-images`                          | Resize/compress images and prune orphaned files                   |
 
 > **Note:** Audio generation reads `GOOGLE_TTS_API_KEY` from `.env.local` (gitignored). No API keys are bundled into the frontend.
 

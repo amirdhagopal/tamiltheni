@@ -4,7 +4,7 @@ import requests
 import argparse
 
 # Configuration
-ASSETS_DIR = 'docs/assets/images/theni12'
+ASSETS_DIR = 'public/assets/images/theni12'
 
 def get_safe_filename(word):
     # Logic must match download_theni12_images.py and theni12.html JS

@@ -5,7 +5,7 @@ NPM := npm
 RM := rm -rf
 
 # Phony targets
-.PHONY: all install dev build preview lint lint-fix format format-check test test-e2e check clean help
+.PHONY: all install dev build preview lint lint-fix format format-check test test-e2e check optimize-images download-images check-images fix-images clean help
 
 # Default target
 all: help
@@ -68,11 +68,13 @@ check-images:
 fix-images:
 	python3 scripts/images/fix_bad_images.py
 
+# Optimize/resize images and prune unused files
+optimize-images:
+	python3 scripts/images/optimize_theni12_images.py --prune-orphans
+
 # Clean build artifacts
 clean:
-	$(RM) docs/html/*.html
-	git checkout docs/html/*.html 2>/dev/null || true
-	$(RM) dist dev-dist node_modules/.vite
+	$(RM) docs dist dev-dist node_modules/.vite
 
 # Show help
 help:

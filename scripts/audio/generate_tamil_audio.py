@@ -7,6 +7,7 @@ Supports:
   --list-voices     List all available ta-IN voices from Google Cloud TTS
   --audition        Generate side-by-side comparison clips & HTML player for top ta-IN voices
   --generate        Generate static MP3 files for all Tamil words & sentences in src/data/
+  --prune           Remove orphaned MP3s not referenced by src/data/ and sync manifest.json
 """
 
 from __future__ import annotations
@@ -310,11 +311,38 @@ def run_generate(api_key: str, voice_name: str, rate: float, workers: int) -> No
             print(f"  {h} ({txt}): {err}", flush=True)
 
 
+def run_prune() -> None:
+    if not AUDIO_OUT_DIR.exists():
+        print(f"Audio directory not found: {AUDIO_OUT_DIR}")
+        return
+    active = set(collect_all_tamil_strings().keys())
+    orphans = [p for p in sorted(AUDIO_OUT_DIR.glob("*.mp3")) if p.stem not in active]
+    removed_bytes = sum(p.stat().st_size for p in orphans)
+    for p in orphans:
+        p.unlink()
+
+    manifest_path = AUDIO_OUT_DIR / "manifest.json"
+    voice_name = "ta-IN-Chirp3-HD-Aoede"
+    rate = 0.9
+    if manifest_path.exists():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        voice_name = existing.get("voice", voice_name)
+        rate = existing.get("rate", rate)
+
+    available = sorted(p.stem for p in AUDIO_OUT_DIR.glob("*.mp3"))
+    manifest_path.write_text(
+        json.dumps({"voice": voice_name, "rate": rate, "hashes": available}, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    print(f"Pruned {len(orphans)} orphaned MP3s ({removed_bytes / 1024:.1f} KB); manifest synced with {len(available)} clips")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="TamilTheni Google Cloud TTS helper")
     parser.add_argument("--list-voices", action="store_true", help="List available ta-IN voices")
     parser.add_argument("--audition", action="store_true", help="Generate side-by-side audition clips & HTML page")
     parser.add_argument("--generate", action="store_true", help="Generate static MP3s for all Tamil curriculum strings")
+    parser.add_argument("--prune", action="store_true", help="Remove orphaned MP3s and sync manifest.json")
     parser.add_argument(
         "--voices",
         nargs="+",
@@ -330,6 +358,10 @@ def main() -> None:
     parser.add_argument("--rate", type=float, default=0.9, help="Speaking rate (default: 0.9)")
     parser.add_argument("--workers", type=int, default=8, help="Concurrent requests for --generate")
     args = parser.parse_args()
+
+    if args.prune:
+        run_prune()
+        return
 
     api_key = load_api_key()
 

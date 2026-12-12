@@ -2,19 +2,21 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [publish]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: 'pages'
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build-and-verify:
-    name: Build & Verify Pages Bundle
+  build:
+    name: Build Pages Bundle
     runs-on: ubuntu-latest
 
     steps:
@@ -42,3 +44,23 @@ jobs:
           test -f docs/html/theni2.html
           test -f docs/html/theni34.html
           test -f docs/html/theni5.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

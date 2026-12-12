@@ -387,7 +387,7 @@ The public default view must show **only officially published Tamil Theni words*
 | `peoria` (Full School) — Theni 1–4 | 3,200 words (+ `2026 - முதன்மை`, `2025 - சமன்முறிவு`)  |
 | `peoria` (Full School) — Theni 5   | 2,941 words (+ previous official & tie-breaker rounds) |
 | Categories                         | 20+                                                    |
-| Pre-generated Tamil MP3 clips      | 4,306 (`ta-IN-Chirp3-HD-Aoede`)                        |
+| Pre-generated Tamil MP3 clips      | 4,278 (`ta-IN-Chirp3-HD-Aoede`)                        |
 
 ### DR-003: Manifest Schema (`public/assets/data/manifests/*.json`)
 
@@ -459,23 +459,22 @@ The public default view must show **only officially published Tamil Theni words*
 
 ### DP-001: Hosting & CI/CD
 
-- [x] GitHub Pages deployment from `docs/` on `publish` branch
-- [x] Automated CI workflow (`.github/workflows/ci.yml`) running lint, format, unit tests, build, and Playwright E2E
-- [x] Automated Pages verification workflow (`.github/workflows/deploy.yml`) on `publish`
+- [x] GitHub Pages deployment via GitHub Actions (`.github/workflows/deploy.yml`) from `main` without committing `docs/`
+- [x] Automated CI workflow (`.github/workflows/ci.yml`) running lint, format, unit tests, and build
 - [x] HTTPS enabled via GitHub Pages
 
 ### DP-002: Build Artifacts
 
-- [x] Output to `docs/` folder
+- [x] Output to gitignored `docs/` folder during local/CI builds
 - [x] Minified JavaScript & CSS bundles
-- [x] Copied static assets (images, audio MP3 library, manifests, per-round datasets)
+- [x] Uploaded static assets (optimized images, audio MP3 library, manifests, per-round datasets)
 
 ### DP-003: Branching Strategy
 
-| Branch    | Purpose                                         |
-| --------- | ----------------------------------------------- |
-| `publish` | Production-ready code, deployed to GitHub Pages |
-| `main`    | Development branch                              |
+| Branch    | Purpose                                                      |
+| --------- | ------------------------------------------------------------ |
+| `main`    | Primary development & GitHub Actions Pages deployment branch |
+| `publish` | Legacy release branch (kept only during Pages transition)    |
 
 ---
 

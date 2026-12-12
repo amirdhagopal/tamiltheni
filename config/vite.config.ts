@@ -103,9 +103,9 @@ export default defineConfig(({ command, isPreview }) => ({
                         urlPattern: ({ url }) => url.pathname.includes('/images/'),
                         handler: 'StaleWhileRevalidate',
                         options: {
-                            cacheName: 'images-cache-v3',
+                            cacheName: 'images-cache-v4',
                             expiration: {
-                                maxEntries: 200,
+                                maxEntries: 1000,
                                 maxAgeSeconds: 60 * 60 * 24 * 30, // 30 Days
                             },
                         },
@@ -129,7 +129,7 @@ export default defineConfig(({ command, isPreview }) => ({
                         options: {
                             cacheName: 'tamil-audio-cache-v2',
                             expiration: {
-                                maxEntries: 1000,
+                                maxEntries: 2500,
                                 maxAgeSeconds: 60 * 60 * 24 * 60, // 60 Days
                             },
                         },
