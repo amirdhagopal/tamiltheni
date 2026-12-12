@@ -245,9 +245,9 @@ Each use case or school has a lightweight manifest JSON specifying its display b
 
 ### GitHub Pages & Workflows
 
-- **Hosting:** Static bundle built from `main` and deployed directly via GitHub Actions (`.github/workflows/deploy.yml` using `configure-pages`, `upload-pages-artifact`, and `deploy-pages`) without committing `docs/` to git.
+- **Hosting:** Static bundle built from `publish` and deployed directly via GitHub Actions (`.github/workflows/deploy.yml` using `configure-pages`, `upload-pages-artifact`, and `deploy-pages`) without committing `docs/` to git.
 - **CI (`.github/workflows/ci.yml`):** Runs on pushes/PRs to `main` and `publish` — checks Prettier formatting, ESLint, Vitest unit tests, and production build.
-- **Pages Deployment (`.github/workflows/deploy.yml`):** Runs on pushes to `main` (and manual `workflow_dispatch`) — builds the production bundle into `docs/`, verifies required artifacts (`index.html`, `sw.js`, `manifest.webmanifest`, and all `html/*.html` pages), and publishes via GitHub Pages.
+- **Pages Deployment (`.github/workflows/deploy.yml`):** Runs on pushes to `publish` (and manual `workflow_dispatch`) — builds the production bundle into `docs/`, verifies required artifacts (`index.html`, `sw.js`, `manifest.webmanifest`, and all `html/*.html` pages), and publishes via GitHub Pages.
 
 ### Build & PWA Caching (`config/vite.config.ts`)
 

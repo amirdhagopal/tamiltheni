@@ -459,7 +459,7 @@ The public default view must show **only officially published Tamil Theni words*
 
 ### DP-001: Hosting & CI/CD
 
-- [x] GitHub Pages deployment via GitHub Actions (`.github/workflows/deploy.yml`) from `main` without committing `docs/`
+- [x] GitHub Pages deployment via GitHub Actions (`.github/workflows/deploy.yml`) from `publish` without committing `docs/`
 - [x] Automated CI workflow (`.github/workflows/ci.yml`) running lint, format, unit tests, and build
 - [x] HTTPS enabled via GitHub Pages
 
@@ -471,10 +471,10 @@ The public default view must show **only officially published Tamil Theni words*
 
 ### DP-003: Branching Strategy
 
-| Branch    | Purpose                                                      |
-| --------- | ------------------------------------------------------------ |
-| `main`    | Primary development & GitHub Actions Pages deployment branch |
-| `publish` | Legacy release branch (kept only during Pages transition)    |
+| Branch    | Purpose                                                              |
+| --------- | -------------------------------------------------------------------- |
+| `main`    | Development branch                                                   |
+| `publish` | Production release branch triggering GitHub Actions Pages deployment |
 
 ---
 
