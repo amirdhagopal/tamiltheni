@@ -141,13 +141,13 @@ You can use standard `npm` commands or the provided `Makefile` for convenience.
 
 ### Data, Audio & Image Scripts (Python)
 
-| Task                        | Command                                         | Description                                                    |
-| --------------------------- | ----------------------------------------------- | -------------------------------------------------------------- |
-| **Build Manifest Datasets** | `python3 scripts/data/build_datasets.py`        | Split `src/data/*.json` into per-round files & `registry.json` |
-| **Generate Tamil Audio**    | `python3 scripts/audio/generate_tamil_audio.py` | Generate missing Tamil MP3 clips using `GOOGLE_TTS_API_KEY`    |
-| **Download Missing Images** | `make download-images`                          | Download missing images for Theni 1 & 2                        |
-| **Check Missing Images**    | `make check-images`                             | Verify all required word images exist                          |
-| **Fix Bad Images**          | `make fix-images`                               | Convert/validate downloaded images                             |
+| Task                        | Command                                         | Description                                                       |
+| --------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
+| **Build Manifest Datasets** | `python3 scripts/data/build_datasets.py`        | Validate `src/data/` & generate per-round files + `registry.json` |
+| **Generate Tamil Audio**    | `python3 scripts/audio/generate_tamil_audio.py` | Generate missing Tamil MP3 clips using `GOOGLE_TTS_API_KEY`       |
+| **Download Missing Images** | `make download-images`                          | Download missing images for Theni 1 & 2                           |
+| **Check Missing Images**    | `make check-images`                             | Verify all required word images exist                             |
+| **Fix Bad Images**          | `make fix-images`                               | Convert/validate downloaded images                                |
 
 > **Note:** Audio generation reads `GOOGLE_TTS_API_KEY` from `.env.local` (gitignored). No API keys are bundled into the frontend.
 

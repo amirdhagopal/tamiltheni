@@ -5,7 +5,7 @@ flowchart LR
     BUILDER --> HTML[Output HTML]
     
     CSV --> AUGMENT[augment_words.py]
-    AUGMENT --> JSON[theni_words.json]
+    AUGMENT --> JSON["src/data/theni14 (word bank + lists)"]
     
     JSON --> IMAGES[download_images.py]
     IMAGES --> JPEG[Image Assets]

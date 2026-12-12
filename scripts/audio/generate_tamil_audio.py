@@ -18,6 +18,7 @@ import html
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -25,6 +26,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT_DIR / "scripts" / "data"))
+
+import theni14_source  # noqa: E402
+
 ENV_LOCAL = ROOT_DIR / ".env.local"
 DATA_DIR = ROOT_DIR / "src" / "data"
 AUDIO_OUT_DIR = ROOT_DIR / "public" / "assets" / "audio" / "ta"
@@ -249,11 +254,9 @@ def collect_all_tamil_strings() -> dict[str, str]:
             raise RuntimeError(f"Hash collision between {items[h]!r} and {clean!r}")
         items[h] = clean
 
-    w1_path = DATA_DIR / "theni_words.json"
-    if w1_path.exists():
-        for row in json.loads(w1_path.read_text(encoding="utf-8")):
-            add(row.get("word_ta", "") or "")
-            add(row.get("sentence_ta", "") or "")
+    # Theni 1–4: latest resolved Tamil words & sentences from the word bank.
+    for text in theni14_source.iter_tamil_strings(theni14_source.load_words()):
+        add(text)
 
     w5_path = DATA_DIR / "theni5_words.json"
     if w5_path.exists():

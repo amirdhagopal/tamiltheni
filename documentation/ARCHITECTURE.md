@@ -160,12 +160,15 @@ All four study modules and the shared shell run on **Preact + TypeScript**:
 
 Master source files remain the single source of truth for offline Python scripts:
 
-- `src/data/theni_words.json`: Theni 1–4 vocabulary & example sentences (`year`, `round`, `category`, `category_ta`, `difficulty`, `word_en`, `word_ta`, `image_word`, `sentence_en`, `sentence_ta`).
+- `src/data/theni14/`: Theni 1–4 vocabulary, stored once per word and referenced by year (one shared list serves Theni 1, 2, and 3 & 4):
+    - `words.json`: word bank keyed by stable word id (`word_en`, `word_ta`, `image_word`, `sentence_en`, `sentence_ta`, `complexity`). Fields that changed between years (e.g. an updated official translation) are kept in `versions: [{"from": <year>, ...}]` for historical reference; `build_datasets.py` always resolves every list to the latest version.
+    - `lists/<year>_<round>.json`: one file per official list — `year`, `round`, and ordered `categories` of `{category, category_ta, D1: [20 ids], D2: [20 ids]}`. Kept verbatim: category order, names, and word order exactly as published.
+    - Loading, validation, and resolution live in `scripts/data/theni14_source.py` (see DR-001 in `REQUIREMENTS.md`).
 - `src/data/theni5_words.json`: Theni 5 word list (`id`, `word`, `year`, `round`, `category[]`).
 
 ### Per-Round Datasets (`public/assets/data/datasets/`)
 
-`scripts/data/build_datasets.py` splits the master source files into individual `(Year, Round)` JSON files and generates `registry.json` mapping `"Year - Round"` labels to ASCII-safe filenames:
+`scripts/data/build_datasets.py` validates the source data and generates individual `(Year, Round)` JSON files plus `registry.json` mapping `"Year - Round"` labels to ASCII-safe filenames. Theni 1–4 files are flattened from the word bank and lists (same row format as before); Theni 5 files are split from `theni5_words.json`. These files are generated output — never edit them by hand:
 
 - **Theni 1–4 (`theni14`):** `2026 - முதன்மை` (800 words), `2025 - சமன்முறிவு` (1,600 words)
 - **Theni 5 (`theni5`):** `2026 / 2025 / 2024 - முதன்மை` (250 words each), `2026 - சமன்முறிவு` (283 words), `2026 - சமன்முறிவு1` (287 words), `2025 - சமன்முறிவு` (1,600 words)
@@ -185,7 +188,7 @@ Each use case or school has a lightweight manifest JSON specifying its display b
 
 #### Adding a New School / Custom List
 
-1. Add or update entries in `src/data/*.json` with a distinct `year` and `round`, then run `python3 scripts/data/build_datasets.py`.
+1. Add the source data with a distinct `year` and `round` — for Theni 1–4, a new `src/data/theni14/lists/<year>_<round>.json` (adding any new words to `words.json`); for Theni 5, entries in `src/data/theni5_words.json` — then run `python3 scripts/data/build_datasets.py`.
 2. Create `public/assets/data/manifests/<list-id>.json` (optionally with `"extends": "master"`).
 3. Access immediately via `?list=<list-id>` (and run `scripts/audio/generate_tamil_audio.py --generate` to generate MP3s for any newly added Tamil words).
 
@@ -227,7 +230,7 @@ Each use case or school has a lightweight manifest JSON specifying its display b
 
 | Script                                      | Purpose                                                                                                                                         |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/data/build_datasets.py`            | Splits `src/data/*.json` into per-`(Year, Round)` datasets and `registry.json`                                                                  |
+| `scripts/data/build_datasets.py`            | Validates `src/data/` and generates per-`(Year, Round)` datasets and `registry.json`                                                            |
 | `scripts/audio/generate_tamil_audio.py`     | Lists Google Tamil voices, builds local audition samples, and batch-generates static MP3s (reads `GOOGLE_TTS_API_KEY` from `.env.local` or env) |
 | `scripts/images/download_theni12_images.py` | Fetches vocabulary images into `public/assets/images/theni12/`                                                                                  |
 | `scripts/images/check_missing_images.py`    | Verifies image coverage against word lists                                                                                                      |

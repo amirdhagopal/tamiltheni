@@ -216,7 +216,7 @@ The public default view must show **only officially published Tamil Theni words*
 
 ### TR-004: Data & Manifest Format
 
-- [x] Master source JSON files in `src/data/` (`theni_words.json`, `theni5_words.json`)
+- [x] Source data in `src/data/`: Theni 1–4 word bank + official lists (`theni14/words.json`, `theni14/lists/*.json`), Theni 5 `theni5_words.json`
 - [x] Per-`(Year, Round)` dataset files and `registry.json` in `public/assets/data/datasets/`
 - [x] Per-use-case manifests in `public/assets/data/manifests/` (`master.json`, `peoria.json`)
 
@@ -343,11 +343,20 @@ The public default view must show **only officially published Tamil Theni words*
 
 ## Data Requirements
 
-### DR-001: Word Data Schema (`theni_words.json`)
+### DR-001: Theni 1–4 Word Data
+
+**Source (`src/data/theni14/`)** — each word is stored once and referenced by the official lists:
+
+- `words.json`: word bank keyed by stable word id (slug of `word_en`, suffixed with the category when two words share an English spelling, e.g. `nail-polish`, `back-opposites`). Fields that never change sit at the top level; fields that differ between years live in `versions` (`{"from": <year>, ...}`) to preserve historical values for reference, while generated datasets always use the latest version.
+- `lists/<year>_<round>.json`: one file per official list — `year`, `round`, and an ordered `categories` array of `{category, category_ta, D1: [20 ids], D2: [20 ids]}`. Lists are verbatim: category order, category names, and word order are kept exactly as published (typos included).
+
+`build_datasets.py` validates the source (exactly 20 words per D1/D2, known ids, valid `versions` entries) and fails without writing output if anything is wrong.
+
+**Generated row (`public/assets/data/datasets/theni14_*.json`)** — what the app reads:
 
 ```json
 {
-    "id": "number",
+    "id": "number (unique across all Theni 1–4 datasets, numbered newest list first)",
     "year": "number (e.g. 2026)",
     "round": "string (e.g. முதன்மை, சமன்முறிவு)",
     "category": "string (English)",
