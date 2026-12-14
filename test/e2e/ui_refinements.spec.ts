@@ -147,4 +147,49 @@ test.describe('TamilTheni UI Refinements E2E', () => {
         await expect(page.locator('.slide.active .word-ta')).not.toHaveClass(/revealed/);
         await expect(counter).not.toHaveText(startCount);
     });
+
+    /**
+     * Theni 3 & 4: Header badges never overlap or clip multi-line sentences
+     */
+    test('Theni 3 & 4: Header badges never overlap or clip multi-line sentences', async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 680 });
+        await page.goto('/html/theni34.html');
+        await page.waitForSelector('.slide.active .word-en', { state: 'visible' });
+
+        // Filter exclusively to "Computers" (matches the long multi-line slide 1/40)
+        const catBtn = page.locator('#cat-dropdown-btn');
+        await catBtn.click({ force: true });
+        await page.waitForSelector('#categoryMenu.show', { state: 'visible' });
+        await page.locator('#categoryMenu .dropdown-item', { hasText: 'Select All' }).click();
+        await page.locator('#categoryMenu .dropdown-item', { hasText: 'Computers' }).click();
+
+        // Collapse settings panel and reveal Tamil translation
+        await page.mouse.click(680, 650);
+        await expect(page.locator('#controlPanel')).not.toHaveClass(/open/);
+        await page.locator('#nextBtn').click();
+        await expect(page.locator('.slide.active .word-ta')).toHaveClass(/revealed/);
+
+        const containerBox = await page.locator('.slide-container').boundingBox();
+        const headerBox = await page.locator('.slide.active .slide-header').boundingBox();
+        const wordEnBox = await page.locator('.slide.active .word-en').boundingBox();
+        const wordTaBox = await page.locator('.slide.active .word-ta').boundingBox();
+        const navBox = await page.locator('.navigation').boundingBox();
+
+        expect(containerBox).not.toBeNull();
+        expect(headerBox).not.toBeNull();
+        expect(wordEnBox).not.toBeNull();
+        expect(wordTaBox).not.toBeNull();
+        expect(navBox).not.toBeNull();
+
+        if (containerBox && headerBox && wordEnBox && wordTaBox && navBox) {
+            expect(headerBox.y).toBeGreaterThanOrEqual(containerBox.y);
+            expect(wordEnBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+            expect(wordTaBox.y).toBeGreaterThan(wordEnBox.y + wordEnBox.height);
+            expect(wordTaBox.y + wordTaBox.height).toBeLessThanOrEqual(navBox.y);
+        }
+
+        if (process.env.VERIFY_SCREENSHOT_PATH) {
+            await page.screenshot({ path: process.env.VERIFY_SCREENSHOT_PATH });
+        }
+    });
 });

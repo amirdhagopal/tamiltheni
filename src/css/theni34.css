@@ -2,33 +2,36 @@
 /* Ensure height is passed down for centering */
 .slide-container {
     position: relative;
-    /* allow scroll if content overflows card height */
 }
 
 #slides-wrapper {
-    flex: 1;
+    flex: 1 1 auto;
+    min-block-size: 0;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    inline-size: 100%;
     overflow-y: auto;
-    /* Enable scroll */
-    padding-bottom: 120px;
-    /* Navigation island safety */
+    overscroll-behavior: contain;
+    /* .slide-container already reserves padding-bottom: 120px for .navigation */
+    padding-block-end: 0;
 }
 
 /* Focus Card for Sentences */
 .focus-card {
     background: white;
-    padding: 60px 40px;
-    border-radius: 30px;
+    padding: clamp(20px, 3vh, 36px) clamp(18px, 3vw, 32px);
+    border-radius: 28px;
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(0, 0, 0, 0.02);
-    max-width: 80%;
+    inline-size: 100%;
+    max-inline-size: 780px;
     margin: auto;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: clamp(16px, 2.4vh, 26px);
     transition: var(--transition);
 }
 
@@ -36,26 +39,30 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    max-width: 100%;
+    max-inline-size: 100%;
 }
 
 .sentence-row--en {
-    margin-bottom: 28px;
+    margin-block-end: 0;
 }
 
 .word-en {
-    font-size: 2.2rem;
+    font-size: clamp(1.25rem, 0.95rem + 1.25vw, 1.85rem);
     color: #2c3e50;
-    line-height: 1.5;
-    margin-bottom: 0;
+    line-height: 1.48;
+    margin-block-end: 0;
     font-weight: 500;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
 }
 
 .word-ta {
-    font-size: 2.2rem;
+    font-size: clamp(1.25rem, 0.95rem + 1.25vw, 1.85rem);
     color: #e74c3c;
     line-height: 1.5;
     font-weight: 600;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
 }
 
 .word-ta.revealed {
@@ -69,34 +76,37 @@
 }
 
 .slide {
+    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    /* Vertical Center */
-    align-items: center;
-    /* Horizontal Center */
-    padding-top: 50px;
-    /* Top padding to offset header badges */
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 22px 36px 16px;
     text-align: center;
-    /* Text Center */
-    flex: 1;
-    /* Ensure fill height for vertical centering */
-    width: 100%;
-    min-height: 100%;
+    flex: 1 0 auto;
+    inline-size: 100%;
+    min-block-size: 100%;
     box-sizing: border-box;
-    /* Include padding in height calculation */
 }
 
-/* Reusing card-footer from theni1 style but adapting */
-/* Header badges inside the card */
+.slide-content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: center;
+    inline-size: 100%;
+    box-sizing: border-box;
+}
+
+/* Header badges in normal flex flow above sentence card so they never overlap text */
 .slide-header {
-    position: absolute;
-    top: 25px;
-    left: 40px;
-    right: 40px;
+    position: static;
+    flex-shrink: 0;
+    inline-size: 100%;
+    margin-block-end: 12px;
     display: flex;
     justify-content: flex-start;
-    /* Changed from space-between to align all badges to the left */
     align-items: center;
     z-index: 10;
 }
@@ -105,7 +115,20 @@
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-    /* Match Theni 1 .footer-left layout */
+}
+
+@media (max-width: 640px) {
+    .slide {
+        padding: 16px 16px 12px;
+    }
+
+    .focus-card {
+        border-radius: 20px;
+    }
+
+    .sentence-row:has(.speak-btn) {
+        padding-inline: 44px;
+    }
 }
 
 /* Ensure badges look right */
