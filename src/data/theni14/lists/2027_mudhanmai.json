@@ -183,7 +183,7 @@
         "interval",
         "black-board",
         "memorize",
-        "read",
+        "read-school",
         "home-work",
         "certificate",
         "research",
@@ -777,7 +777,7 @@
         "pour-cooking",
         "stir",
         "blend",
-        "fold",
+        "fold-cooking",
         "beat",
         "knead",
         "sieve",
@@ -811,9 +811,9 @@
         "whisk",
         "measure",
         "melt",
-        "clean",
+        "clean-cooking",
         "marinate",
-        "wash",
+        "wash-cooking",
         "pound",
         "baste"
       ]
@@ -870,7 +870,7 @@
       "category": "Computers",
       "category_ta": "கணினி",
       "D1": [
-        "computer",
+        "computer-computers",
         "email-computers",
         "website-computers",
         "file",
